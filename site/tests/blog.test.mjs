@@ -148,3 +148,13 @@ test('missing credentials and upstream failures give usable pages without exposi
   assert.equal((await page('/blog/a')).status,503);
   assert.equal(calls.length,0);
 });
+
+test('registered www project host serves the blog directly with the production canonical', async t => {
+  const {env} = setup(t, () => Response.json({articles:[],total:0}));
+  const index = await worker.fetch(new Request('https://www.sundaibot.com/blog'), env);
+  assert.equal(index.status, 200);
+  assert.match(await index.text(), /rel="canonical" href="https:\/\/sundaibot\.com\/blog"/);
+  const home = await worker.fetch(new Request('https://www.sundaibot.com/'), env);
+  assert.equal(home.status, 308);
+  assert.equal(home.headers.get('location'), origin+'/');
+});
