@@ -67,18 +67,21 @@ const contactDiagnostics = (env) => {
 export default {
   async fetch(request, env) {
     const requestUrl = new URL(request.url);
+    // HeyCatch verifies the exact host registered for this blog, including www.
+    // Serve those pages directly over HTTPS. Their canonical metadata points to the apex.
+    const blogPath = requestUrl.pathname === '/blog' || requestUrl.pathname.startsWith('/blog/');
     // Consolidate public crawling on the canonical origin without replaying
     // submitted forms or affecting Workers preview and development hosts.
     if (['GET', 'HEAD'].includes(request.method)
       && ['sundaibot.com', 'www.sundaibot.com'].includes(requestUrl.hostname)
-      && (requestUrl.protocol === 'http:' || requestUrl.hostname === 'www.sundaibot.com')) {
+      && (requestUrl.protocol === 'http:' || (requestUrl.hostname === 'www.sundaibot.com' && !blogPath))) {
       requestUrl.protocol = 'https:';
       requestUrl.host = 'sundaibot.com';
       return Response.redirect(requestUrl.toString(), 308);
     }
     const path = requestUrl.pathname;
     if (['GET','HEAD'].includes(request.method)) {
-      if (path === '/blog' || path.startsWith('/blog/')) return serveBlog(request, env);
+      if (blogPath) return serveBlog(request, env);
       if (path === '/sitemap.xml') return blogSitemap(request, env);
       if (canonicalArticles.has(path)) {
         // Resolve the provider's extensionless asset internally, retaining the
