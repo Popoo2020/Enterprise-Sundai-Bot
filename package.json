@@ -2,8 +2,12 @@
   "name": "sundai-website",
   "private": true,
   "dependencies": {
+    "@heycatch/sdk": "0.8.5",
     "hast-util-from-html": "2.1.0",
     "hast-util-sanitize": "5.0.2",
     "hast-util-to-html": "9.0.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }
