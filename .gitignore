@@ -1,2 +1,4 @@
 /dist/reference-preview/
 /dist/.reference-preview-*/
+
+/node_modules/

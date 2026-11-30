@@ -10,6 +10,7 @@ on:
       - "SECURITY_DEPLOYMENT.md"
       - "worker.js"
       - "wrangler.jsonc"
+      - "package*.json"
   push:
     branches: [main]
     paths:
@@ -20,6 +21,7 @@ on:
       - "SECURITY_DEPLOYMENT.md"
       - "worker.js"
       - "wrangler.jsonc"
+      - "package*.json"
 
 permissions:
   contents: read
@@ -35,6 +37,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
+      - run: npm ci --ignore-scripts
+      - name: Check the HeyCatch blog
+        run: node --test site/tests/blog.test.mjs
       - name: Check JavaScript syntax
         run: |
           node --check site/assets/site.js

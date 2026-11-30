@@ -135,10 +135,18 @@ export function resourcesSection(lang) {
   return `<div class="kn-home"><section id="articles" class="kn-section"><header><h2>${c.articles}</h2><p>${c.articleIntro}</p></header><div class="kn-articles">${articles}</div><a class="kn-archive" href="${hubUrl(lang)}">${guideIndex[lang].browse}</a></section><section id="faq" class="kn-section kn-faq"><header><h2>${c.faq}</h2><p>${c.faqIntro}</p></header><div>${faqs}</div></section></div>`;
 }
 
-function readingPage(lang, title, description, options, main, toolAssets = false) {
+function readingPage(lang, title, description, options, main, toolAssets = false, blogShell = false) {
   const css = ['shell','frame','knowledge'].map(file => `<link rel="stylesheet" href="/assets/brand-home/${file}.css">`).join('');
   const toolFiles = toolAssets ? '<link rel="stylesheet" href="/assets/brand-home/editorial-tools.css"><script defer src="/assets/brand-home/editorial-tools.js"></script>' : '';
-  return `<!doctype html><html lang="${lang}" dir="${lang === 'he' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escape(title)} | SundAI</title><meta name="description" content="${escape(description)}"><link rel="icon" href="/assets/favicon.svg">${css}${toolFiles}<script defer src="/assets/brand-home/frame.js"></script></head><body><a class="fr-skip" href="#main">${guideIndex[lang].skip}</a>${renderHeader(lang,options)}${main}${renderFooter(lang,options)}</body></html>`;
+  const head = blogShell
+    ? '<link rel="stylesheet" href="/assets/brand-home/blog.css"><!--blog:head--><title>SundAI Blog</title><!--blog:end-->'
+    : `<meta name="robots" content="noindex,nofollow"><title>${escape(title)} | SundAI</title><meta name="description" content="${escape(description)}">`;
+  return `<!doctype html><html lang="${lang}" dir="${lang === 'he' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" href="/assets/favicon.svg">${css}${toolFiles}<script defer src="/assets/brand-home/frame.js"></script></head><body><a class="fr-skip" href="#main">${guideIndex[lang].skip}</a>${renderHeader(lang,options)}${main}${renderFooter(lang,options)}</body></html>`;
+}
+
+export function renderBlogShell() {
+  const main = '<!--blog:main--><main id="main" class="kn-home kn-hub"><div class="kn-section"><h1>Blog</h1><p>No articles yet.</p></div></main><!--blog:end-->';
+  return readingPage('en', 'Blog', '', {innerPage:true}, main, false, true);
 }
 
 function collectionSection(id, heading, items, index, label, contentLang) {

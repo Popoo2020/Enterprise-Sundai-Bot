@@ -72,7 +72,7 @@ async function writeDiscoveryDirectory(target, articlesFor) {
 export async function buildReferencePreview(isPublic = false) {
   const output = path.join(dist, isPublic ? 'brand-public' : 'reference-preview');
   const routes = [];
-  const {renderArticle, renderHub, articlesFor} = await import('./brand-home/knowledge.mjs');
+  const {renderArticle, renderHub, renderBlogShell, articlesFor} = await import('./brand-home/knowledge.mjs');
   const {articleSlugs} = await import('./brand-home/knowledge-data.mjs');
   const {renderCallPage} = await import('./brand-home/call-page.mjs');
   const {renderHome} = await import('./brand-home/render.mjs');
@@ -90,6 +90,9 @@ export async function buildReferencePreview(isPublic = false) {
         await cp(path.join(source, entry.name), path.join(assetDir, entry.name));
       }
     }
+
+    await mkdir(path.join(staging, 'blog'), {recursive:true});
+    await writeFile(path.join(staging, 'blog', 'index.html'), renderBlogShell());
 
     for (const locale of ['en', 'he', 'sv', 'da']) {
       const prefix = locale === 'en' ? '' : locale;
