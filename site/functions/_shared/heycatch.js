@@ -23,7 +23,7 @@ class ApiError extends Error {
 async function getJson(key, path, query) {
   const url = new URL(api + path);
   url.search = new URLSearchParams({key, ...query});
-  const get = () => fetch(url, {redirect:'error', signal:AbortSignal.timeout(6000)});
+  const get = () => fetch(url, {redirect:'manual', signal:AbortSignal.timeout(6000)});
   let response = await get();
   if (response.status === 429) {
     const after = response.headers.get('Retry-After') || '1';
