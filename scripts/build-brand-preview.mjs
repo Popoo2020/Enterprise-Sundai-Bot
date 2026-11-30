@@ -9,7 +9,8 @@ import { guideFeed } from './brand-home/guide-feed.mjs';
 import { archiveLibrary, rebrandLegacyArchive } from './brand-home/legacy-archive.mjs';
 import { resourceLibrary, rebrandLegacyResources } from './brand-home/legacy-resources.mjs';
 import { legacyGuideCards, legacyGuideHubPath, legacyGuideLabel, legacyGuideSlugs, renderLegacyGuide, rebrandLegacyAssessment } from './brand-home/legacy-guides.mjs';
-import {cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile} from 'node:fs/promises';
+import {build as bundle} from 'esbuild';
+import {cp, glob, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 const repository = path.resolve(import.meta.dirname, '..');
@@ -138,6 +139,17 @@ export async function buildReferencePreview(isPublic = false) {
     await rebrandLegacyPages(staging, isPublic);
     await writeFile(path.join(staging,'sitemap-sundai.xml'), sitemap(routes));
     if (isPublic) {
+      await bundle({
+        entryPoints: [path.join(repository, 'scripts/analytics/client.js')],
+        outfile: path.join(staging, 'assets/heycatch-analytics.js'),
+        bundle: true, minify: true, format: 'esm', platform: 'browser', target: 'es2020'
+      });
+      const analyticsTags = '<link rel="stylesheet" href="/assets/analytics-consent.css"><script type="module" src="/assets/heycatch-analytics.js"></script>';
+      for await (const name of glob('**/*.html', {cwd:staging})) {
+        const file = path.join(staging, name);
+        const html = await readFile(file, 'utf8');
+        await writeFile(file, html.replace(/<\/head>/i, analyticsTags+'</head>'));
+      }
       await writeDiscoveryDirectory(staging, articlesFor);
       const robots = await readFile(path.join(staging,'robots.txt'),'utf8');
       await writeFile(path.join(staging,'robots.txt'), robots.trimEnd()+'\nSitemap: https://sundaibot.com/sitemap-sundai.xml\n');

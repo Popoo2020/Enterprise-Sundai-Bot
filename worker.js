@@ -67,20 +67,27 @@ const contactDiagnostics = (env) => {
 export default {
   async fetch(request, env) {
     const requestUrl = new URL(request.url);
+    const path = requestUrl.pathname;
+    const readOnly = request.method === 'GET' || request.method === 'HEAD';
+    const publicHost = ['sundaibot.com', 'www.sundaibot.com'].includes(requestUrl.hostname);
+    if (readOnly && /^\/[a-z0-9]$/.test(path)) {
+      const landing = new URL('/', publicHost ? 'https://sundaibot.com' : requestUrl);
+      landing.searchParams.set('utm_source', 'heycatch');
+      landing.searchParams.set('utm_campaign', path.slice(1));
+      return Response.redirect(landing, 302);
+    }
     // HeyCatch verifies the exact host registered for this blog, including www.
     // Serve those pages directly over HTTPS. Their canonical metadata points to the apex.
     const blogPath = requestUrl.pathname === '/blog' || requestUrl.pathname.startsWith('/blog/');
     // Consolidate public crawling on the canonical origin without replaying
     // submitted forms or affecting Workers preview and development hosts.
-    if (['GET', 'HEAD'].includes(request.method)
-      && ['sundaibot.com', 'www.sundaibot.com'].includes(requestUrl.hostname)
+    if (readOnly && publicHost
       && (requestUrl.protocol === 'http:' || (requestUrl.hostname === 'www.sundaibot.com' && !blogPath))) {
       requestUrl.protocol = 'https:';
       requestUrl.host = 'sundaibot.com';
       return Response.redirect(requestUrl.toString(), 308);
     }
-    const path = requestUrl.pathname;
-    if (['GET','HEAD'].includes(request.method)) {
+    if (readOnly) {
       if (blogPath) return serveBlog(request, env);
       if (path === '/sitemap.xml') return blogSitemap(request, env);
       if (canonicalArticles.has(path)) {

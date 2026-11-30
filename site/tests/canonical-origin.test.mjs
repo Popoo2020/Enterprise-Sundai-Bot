@@ -94,3 +94,20 @@ test('POST and OPTIONS API requests preserve existing validation instead of redi
     assert.equal(postReadOnly.headers.get('location'), null);
   }
 });
+
+test('HeyCatch short links preserve the channel on every public origin', async () => {
+  for (const code of 'abcdefghijklmnopqrstuvwxyz0123456789') {
+    for (const origin of ['https://sundaibot.com', 'https://www.sundaibot.com']) {
+      for (const method of ['GET', 'HEAD']) {
+        const response = await worker.fetch(new Request(origin + '/' + code, {method}), {});
+        assert.equal(response.status, 302);
+        assert.equal(response.headers.get('location'),
+          'https://sundaibot.com/?utm_source=heycatch&utm_campaign=' + code);
+      }
+    }
+  }
+  for (const path of ['/X', '/ab', '/x/']) {
+    const response = await worker.fetch(new Request('https://sundaibot.com' + path), assets().env);
+    assert.equal(response.headers.get('location'), null);
+  }
+});
