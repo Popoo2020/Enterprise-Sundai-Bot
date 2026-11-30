@@ -11,6 +11,9 @@ import {publicCatalog,bundleQuote,packages,priceFor,isLaunch,launch,launchState}
 import {labels} from './scripts/upgrade-labels.mjs';
 import {canonicalArticlePaths} from './site/functions/_shared/article-routes.js';
 
+import {serveBlog, blogSitemap, blogLink} from './site/functions/_shared/blog-page.js';
+import {blogPresence} from './site/functions/_shared/heycatch.js';
+
 const canonicalArticles=new Set(canonicalArticlePaths);
 
 const money=(price,lang)=>new Intl.NumberFormat(lang,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(price);
@@ -30,7 +33,15 @@ async function quote(request){
 export function currentSchema(schema){const forbidden=new Set(['price','priceCurrency','lowPrice','highPrice','priceSpecification','offers','hasOfferCatalog']);function clean(value){if(Array.isArray(value))return value.map(clean).filter(x=>x!==null);if(value&&typeof value==='object'){if(['Offer','AggregateOffer','OfferCatalog','PriceSpecification'].includes(value['@type']))return null;return Object.fromEntries(Object.entries(value).filter(([key])=>!forbidden.has(key)).map(([key,item])=>[key,clean(item)]));}return value;}return clean(schema);}
 async function serveAssets(request,env,assetRequest=request){const response=await env.ASSETS.fetch(assetRequest);if(request.method==='HEAD'||!response.headers.get('content-type')?.includes('text/html'))return response;if(typeof HTMLRewriter==='undefined')return response;
  const pathname=new URL(request.url).pathname,lang=pathname.startsWith('/da/')?'da':pathname.startsWith('/sv/')?'sv':'en';const now=new Date();
- const result=new HTMLRewriter().on('[data-price]',{element(el){const html=renderCurrentPrice(el.getAttribute('data-price'),lang,now);if(html)el.setInnerContent(html,{html:true});}}).on('[data-launch-banner]',{element(el){el.setInnerContent(launchState(now)==='upcoming'?labels[lang].launchUpcoming:isLaunch(now)?labels[lang].offer:labels[lang].launchExpired);}}).on('script[data-upgrade-schema]',{
+ let presence;
+ const result=new HTMLRewriter().on('template[data-blog-label]', {
+   async element(el) {
+     presence ??= blogPresence(env);
+     const state = await presence;
+     if (state.value === true) el.replace(blogLink(el.getAttribute('data-blog-label')), {html:true});
+     else el.remove();
+   }
+ }).on('[data-price]',{element(el){const html=renderCurrentPrice(el.getAttribute('data-price'),lang,now);if(html)el.setInnerContent(html,{html:true});}}).on('[data-launch-banner]',{element(el){el.setInnerContent(launchState(now)==='upcoming'?labels[lang].launchUpcoming:isLaunch(now)?labels[lang].offer:labels[lang].launchExpired);}}).on('script[data-upgrade-schema]',{
    text(chunk){this.value=(this.value||'')+chunk.text;chunk.remove();if(chunk.lastInTextNode){try{chunk.after(JSON.stringify(currentSchema(JSON.parse(this.value),now)).replaceAll('<','\\u003c'),{html:true});}catch{ /* Preserve valid published schema if a chunk boundary is unusual. */ chunk.after(this.value,{html:true});}this.value='';}}
  }).transform(response);
  const headers=new Headers(result.headers);headers.set('cache-control','public, max-age=0, must-revalidate');return new Response(result.body,{status:result.status,headers});
@@ -67,6 +78,8 @@ export default {
     }
     const path = requestUrl.pathname;
     if (['GET','HEAD'].includes(request.method)) {
+      if (path === '/blog' || path.startsWith('/blog/')) return serveBlog(request, env);
+      if (path === '/sitemap.xml') return blogSitemap(request, env);
       if (canonicalArticles.has(path)) {
         // Resolve the provider's extensionless asset internally, retaining the
         // established .html public URL and its matching canonical metadata.
