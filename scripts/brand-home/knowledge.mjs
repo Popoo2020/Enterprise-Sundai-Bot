@@ -193,7 +193,12 @@ export function renderArticle(lang, slug) {
     const refs = (a.sectionSources?.[sectionIndex] ?? []).map(i =>
       `<a href="#reference-${i+1}" aria-label="${escape(c.sources+' · '+a.sources[i].name)}">[${i+1}]</a>`
     ).join(' ');
-    return `<section><h2>${escape(heading)}</h2><p>${escape(paragraph)}${refs ? ' <small class="kn-refs" dir="ltr">'+refs+'</small>' : ''}</p>${list}</section>`;
+    const paragraphs = Array.isArray(paragraph) ? paragraph : [paragraph];
+    const referenceLinks = refs ? ' <small class="kn-refs" dir="ltr">'+refs+'</small>' : '';
+    const prose = paragraphs.map((part, i) =>
+      '<p>'+escape(part)+(i === paragraphs.length - 1 ? referenceLinks : '')+'</p>'
+    ).join('');
+    return `<section><h2>${escape(heading)}</h2>${prose}${list}</section>`;
   }).join('');
   const adoptionTopic = ({
     'ai-token-waste-architecture-audit': 'secure-ai-automation',
@@ -220,7 +225,7 @@ export function renderArticle(lang, slug) {
   const action = tool ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'secure-ai-automation',slug)}">${escape(actions[1])}</a></p>` : '';
   const main = `<main id="main" class="kn-reading"><article>
     <a class="kn-back" href="${hubUrl(lang)}">${c.browse}</a>
-    <header><h1>${escape(a.title)}</h1>${byline}<p class="kn-lead">${escape(a.summary)}</p>${tool ? '<a class="kn-work-jump" href="#work-tool">'+escape(actions[0])+'</a>' : ''}</header>
+    <header><h1>${escape(a.title)}</h1>${byline}<p class="kn-lead">${escape(a.intro ?? a.summary)}</p>${tool ? '<a class="kn-work-jump" href="#work-tool">'+escape(actions[0])+'</a>' : ''}</header>
     ${body}${consultation}${tool}<aside><h2>${knowledge[lang].apply}</h2><p>${escape(a.exercise)}</p>${action}</aside>
     <section class="kn-sources"><h2>${c.sources}</h2><${sourceList}>${sources}</${sourceList}></section>
     <nav aria-label="${knowledge[lang].further}"><h2>${knowledge[lang].further}</h2><a href="${base(lang) + a.related}">${c.services[a.related]}</a>${shopifyLink}${evidenceLink}<a href="${articleUrl(lang, next.slug)}">${escape(next.title)}</a></nav>
