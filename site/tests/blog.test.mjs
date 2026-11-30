@@ -19,6 +19,7 @@ function setup(t, api, key = 'fixture') {
     assert.equal(url.origin,'https://api.heycatch.ai');
     assert.equal(url.searchParams.get('key'),key);
     assert.equal(init?.headers, undefined);
+    assert.equal(init.redirect, 'manual');
     calls.push(url);
     return api(url);
   });
