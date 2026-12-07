@@ -69,10 +69,20 @@ async function probe() {
       await toggle(menu);
       const links = [...menu.querySelectorAll('a[hreflang]')].filter(a => a.getClientRects().length);
       check(links.length === 4 && links.every(a => a.hash === '#example-onboarding'), 'language switch lost case');
+      // A sticky menu can pull the viewport up between opening it and following a link.
+      win.scrollTo({top:0, behavior:'instant'});
+      const refresh = () => links[0].dispatchEvent(new win.MouseEvent('contextmenu', {bubbles:true}));
+      refresh();
+      check(links.every(a => a.hash === '#example-onboarding'), 'menu focus lost the selected example');
+      win.dispatchEvent(new win.WheelEvent('wheel', {deltaY:-200}));
+      refresh();
+      check(links.every(a => a.hash !== '#example-onboarding'), 'kept a case after scrolling away');
       await toggle(mobile ? drawer : menu);
       const next = get('#example-enquiries');
       await toggle(next);
       check(next.open && next.querySelector('.biz-measure').getBoundingClientRect().height > 0, 'second case not visible');
+      refresh();
+      check(links.every(a => a.hash === '#example-enquiries'), 'manual selection lost on language change');
       for (const item of doc.querySelectorAll('.biz-case')) {
         if (!item.open) await toggle(item);
         check(item.querySelector('.biz-measure').getBoundingClientRect().height > 0, 'missing metric ' + item.id);

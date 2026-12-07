@@ -24,22 +24,41 @@
 
   const cases = [...examples.querySelectorAll('details.biz-case[id]')];
   const sections = [...document.querySelectorAll('main section[id], main aside[id], #examples')].reverse();
-  let latest;
+  let latest, selected;
   for (const item of cases) {
     item.addEventListener('toggle', () => {
-      if (item.open) latest = item;
+      if (item.open) latest = selected = item;
+      else if (selected === item) selected = null;
+    });
+  }
+
+  // Focusing the sticky language menu can scroll the selected case off screen.
+  // Keep that choice until the visitor moves on or follows a different anchor.
+  const release = () => { selected = null; };
+  for (const event of ['wheel', 'touchmove']) {
+    window.addEventListener(event, release, {passive:true});
+  }
+  window.addEventListener('keydown', event => {
+    if (event.key === ' ' && event.target.closest?.('summary, button')) return;
+    if (['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].includes(event.key)) release();
+  });
+  for (const event of ['pointerdown', 'focusin']) {
+    window.addEventListener(event, ({target}) => {
+      if (selected && !header.contains(target) && !selected.contains(target)) release();
     });
   }
 
   // Let native fragment navigation handle scrolling, focus and history.
   function openLinkedCase() {
     const item = cases.find(el => '#' + el.id === location.hash);
+    selected = item;
     if (item) item.open = true;
   }
   openLinkedCase();
   window.addEventListener('hashchange', openLinkedCase);
 
   function readingContext() {
+    if (selected?.open) return selected;
     const top = header.getBoundingClientRect().bottom;
     const visible = item => {
       const rect = item.getBoundingClientRect();
