@@ -28,6 +28,21 @@ async function probe() {
       await doc.fonts.ready;
       check(doc.documentElement.lang === lang && win.innerWidth === width, 'wrong locale or viewport');
       check(get('#example-onboarding').open, 'linked case did not open');
+      const controls = [...doc.querySelectorAll('#sd-hero-pills [aria-controls]')];
+      check(controls.map(el => el.getAttribute('aria-controls')).join(' ') ===
+        'sd-demo-governance sd-demo-assistant sd-demo-school', 'demo order');
+      check(!get('#sd-demo-governance').hidden && controls[0].getAttribute('aria-pressed') === 'true', 'governance must be first');
+      for (let step = 1; step <= 3; step++) {
+        get('[data-governance]').click();
+        check(get('[data-gov-step]').textContent === step + '/3', 'governance step ' + step);
+      }
+      controls[1].click();
+      get('[data-source]').click();
+      check(!get('#sd-demo-assistant').hidden && get('[data-sd-source-msg]').textContent.includes('2'), 'missing source');
+      controls[2].click();
+      get('[data-reveal-frame]').click();
+      check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
+      controls[0].click();
       const lines = box('#biz-title').height / parseFloat(win.getComputedStyle(get('#biz-title')).lineHeight);
       check(lines > 0 && lines < 3.1, 'business title lines ' + lines.toFixed(1));
       if (width <= 800) check(box('.biz-identity').bottom <= box('.biz-actions .fr-action').top + 1, 'CTA before founder');
@@ -58,6 +73,10 @@ async function probe() {
       const next = get('#example-enquiries');
       await toggle(next);
       check(next.open && next.querySelector('.biz-measure').getBoundingClientRect().height > 0, 'second case not visible');
+      for (const item of doc.querySelectorAll('.biz-case')) {
+        if (!item.open) await toggle(item);
+        check(item.querySelector('.biz-measure').getBoundingClientRect().height > 0, 'missing metric ' + item.id);
+      }
       checkWidth();
       passed++;
     } catch (error) {

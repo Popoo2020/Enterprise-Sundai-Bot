@@ -13,7 +13,7 @@ const locales = {
     auto:'Secure AI Automation', automation:'Measure staff time and AI cost per enquiry.', rag:'Private AI assistants', knowledge:'Get an answer with the source and access controls.',
     guides:'Free guides', guidesSub:'Practical resources you can use before a project.', trust:'Evidence & trust', trustSub:'Inspect the work, the platform choices and the methods.',
     about:'About SundAI', aboutSub:'Meet the people behind the training and project work.', menu:'Menu', language:'Language', pilot:'School pilot', talk:'Talk to us', nav:'Main navigation',
-    studentEg:'The student project', studentLine:'Which offer really costs less?', studentLink:'See the school programmes', orgEg:'From our work', orgLine:'From the kitchen to the workflow.', orgLink:'Explore our work',
+    studentEg:'The student project', studentLine:'Which offer really costs less?', studentLink:'See the school programmes', orgEg:'From our work', orgLine:'Can AI close a security incident?',orgLink:'See the Sentinel example',
     footerH:'What would you like to try?',footerP:'Start with one class or bring one real workflow. We’ll help you pick a useful first step.',
     schoolLong:'A pilot for my school',orgLong:'A call about my organisation',pilotSub:'90 minutes with one group.',callSub:'A free 20-minute fit call.', privacy:'Privacy',terms:'Terms',a11y:'Accessibility',toTop:'Back to top',four:'All courses', legalName:'Operated by RIIMON HOLDINGS LTD', begin:'Skip to navigation destination'
   },
@@ -25,7 +25,7 @@ const locales = {
     auto:'אוטומציה מאובטחת עם AI',automation:'מודדים זמן עבודה ועלות AI לכל פנייה.',rag:'עוזרי AI פרטיים',knowledge:'תשובה עם קישור למסמך שהעובד רשאי לקרוא.',
     guides:'מדריכים ללא תשלום',guidesSub:'חומרי עבודה שאפשר להיעזר בהם כבר לפני תחילת הפרויקט.',trust:'ניסיון ושיטות עבודה',trustSub:'הכירו את הפרויקטים, הכלים ושיטות הבדיקה שלנו.',
     about:'אודות SundAI (באנגלית)',aboutSub:'הכירו את מי שמוביל את ההדרכות והפרויקטים.',menu:'תפריט',language:'שפה',pilot:'פיילוט לבית ספר',talk:'שיחת היכרות',nav:'ניווט ראשי',
-    studentEg:'פרויקט התלמידים',studentLine:'איזו הצעה באמת זולה יותר?',studentLink:'למסלולי בתי הספר',orgEg:'מהעבודה שלנו',orgLine:'כך מתכננים משמרת ב־Ariel’s Pizza.',orgLink:'לפרויקט לדוגמה',
+    studentEg:'פרויקט התלמידים',studentLine:'איזו הצעה באמת זולה יותר?',studentLink:'למסלולי בתי הספר',orgEg:'מהעבודה שלנו',orgLine:'האם AI יכול לסגור אירוע אבטחה?',orgLink:'לדוגמה של Microsoft Sentinel',
     footerH:'מה תרצו לנסות?',footerP:'אפשר להתחיל מכיתה אחת או להביא תהליך עבודה מהארגון. יחד נבחר צעד ראשון ששווה לבדוק.',
     schoolLong:'פיילוט לבית הספר שלנו',orgLong:'שיחת היכרות לארגון שלנו',pilotSub:'90 דקות עם קבוצה אחת.',callSub:'20 דקות, ללא תשלום.',privacy:'פרטיות',terms:'תנאי שימוש',a11y:'נגישות',toTop:'חזרה לראש העמוד',four:'לכל הקורסים',legalName:'מופעל על ידי RIIMON HOLDINGS LTD',begin:'דלגו ליעד בתפריט'
   },
@@ -37,7 +37,7 @@ const locales = {
     auto:'Säker AI-automatisering',automation:'Mät arbetstid och AI-kostnad per ärende.',rag:'Privata AI-assistenter',knowledge:'Få svar med källhänvisningar och rätt behörigheter.',
     guides:'Kostnadsfria guider',guidesSub:'Praktiska underlag som ni kan använda redan före projektstart.',trust:'Erfarenhet och arbetssätt',trustSub:'Ta del av våra exempel, verktygsval och metoder.',
     about:'Om SundAI',aboutSub:'Möt personerna bakom utbildningarna och projekten.',menu:'Meny',language:'Språk',pilot:'Skolpilot',talk:'Kontakta oss',nav:'Huvudmeny',
-    studentEg:'Elevprojektet',studentLine:'Vilket erbjudande är egentligen billigast?',studentLink:'Utforska skolprogrammen',orgEg:'Från våra uppdrag',orgLine:'Från köket till arbetsflödet.',orgLink:'Utforska våra uppdrag',
+    studentEg:'Elevprojektet',studentLine:'Vilket erbjudande är egentligen billigast?',studentLink:'Utforska skolprogrammen',orgEg:'Från våra uppdrag',orgLine:'Kan AI avsluta en säkerhetsincident?',orgLink:'Se exemplet med Microsoft Sentinel',
     footerH:'Vad vill ni prova?',footerP:'Börja med en klass eller ta med ett konkret arbetsflöde. Tillsammans väljer vi ett första steg.',
     schoolLong:'En pilot för min skola',orgLong:'Ett samtal för min organisation',pilotSub:'90 minuter med en grupp.',callSub:'Ett kostnadsfritt samtal på 20 minuter.',privacy:'Integritet',terms:'Villkor',a11y:'Tillgänglighet',toTop:'Till sidans början',four:'Alla kurser',legalName:'Drivs av RIIMON HOLDINGS LTD',begin:'Hoppa till menyval'
   },
@@ -49,7 +49,7 @@ const locales = {
     auto:'Sikker AI-automatisering',automation:'Mål arbejdstid og AI-omkostninger pr. sag.',rag:'Private AI-assistenter',knowledge:'Få svar med kilder og adgangskontrol.',
     guides:'Gratis vejledninger',guidesSub:'Praktisk materiale, I kan bruge allerede før et projekt.',trust:'Erfaring og metoder',trustSub:'Læs om vores projekter, værktøjer og arbejdsmetoder.',
     about:'Om SundAI',aboutSub:'Mød folkene bag undervisningen og projekterne.',menu:'Menu',language:'Sprog',pilot:'Skolepilot',talk:'Kontakt os',nav:'Hovedmenu',
-    studentEg:'Elevprojektet',studentLine:'Hvilket tilbud er faktisk billigst?',studentLink:'Se skoleforløbene',orgEg:'Fra vores projekter',orgLine:'Fra køkkenet til arbejdsgangen.',orgLink:'Se vores projekter',
+    studentEg:'Elevprojektet',studentLine:'Hvilket tilbud er faktisk billigst?',studentLink:'Se skoleforløbene',orgEg:'Fra vores projekter',orgLine:'Må AI lukke en sikkerhedssag?',orgLink:'Se eksemplet med Microsoft Sentinel',
     footerH:'Hvad vil I afprøve?',footerP:'Start med én klasse, eller tag en konkret arbejdsgang med. Vi hjælper jer med at vælge første skridt.',
     schoolLong:'Et pilotforløb til min skole',orgLong:'En samtale for min organisation',pilotSub:'90 minutter med én gruppe.',callSub:'En gratis samtale på 20 minutter.',privacy:'Privatliv',terms:'Vilkår',a11y:'Tilgængelighed',toTop:'Til toppen',four:'Alle kurser',legalName:'Drives af RIIMON HOLDINGS LTD',begin:'Gå til menupunkt'
   }
@@ -93,7 +93,7 @@ function displayDemo(kind){
 }
 function desktopMega(label,panel,kind,w,local,extra=''){
   const school=kind==='school';
-  const mainLink=local(school?'schools':'evidence');
+  const mainLink=local(school?'schools':'example-incidents');
   return '<details class="fr-mega fr-group" data-fr-mega><summary>'+label+chevron+'</summary><div class="fr-drop"><div class="fr-drop-list">'+rows(panel)+extra+'</div>'+displayDemo(school?'school':'org')+'<a class="fr-proof" href="'+mainLink+'"><small>'+(school?w.studentEg:w.orgEg)+'</small><strong>'+(school?w.studentLine:w.orgLine)+'</strong><span>'+(school?w.studentLink:w.orgLink)+' ↗</span></a></div></details>';
 }
 function mobileGroup(label,items,more){return '<details class="fr-group" data-fr-accordion><summary>'+label+chevron+'</summary><div class="fr-mobile-links">'+rows(items)+more+'</div></details>';}

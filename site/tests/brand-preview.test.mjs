@@ -414,9 +414,11 @@ test('public pages use localized trust links and publish discoverable guides and
   for (const lang of languages) {
     const home = main(await publicPage(routeFor(lang)));
     const article = home.match(/<article class="pc-service [^"]*">[\s\S]*?<\/article>/g)?.find(card => hrefs(card).includes(routeFor(lang,'services','secure-ai-automation')));
-    assert.ok(article?.includes('Ariel’s Pizza') && article.includes('WhatsApp'), lang + ' evidence inside the automation card');
-    const caseLink = article.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>(.*?)<\/a>/s);
-    assert.ok(caseLink, lang + ' direct case link inside the card');
+    assert.ok(article && hrefs(article).includes('#example-enquiries'), lang + ' automation links to the relevant workflow');
+    const onboarding = home.match(/<details [^>]*id="example-onboarding"[\s\S]*?<\/details>/)?.[0];
+    assert.ok(onboarding?.includes('Ariel’s Pizza') && onboarding.includes('WhatsApp'), lang + ' operations example retains real project evidence');
+    const caseLink = onboarding.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>(.*?)<\/a>/s);
+    assert.ok(caseLink, lang + ' direct case link inside the operations example');
     const expectedLang = lang === 'he' ? 'en' : lang;
     const casePath = new URL(caseLink[1], canonical('/')).pathname;
     const evidence = home.match(/<section\b[^>]*id="evidence"[\s\S]*?<\/section>/)?.[0];
@@ -575,9 +577,9 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
-    const project = {en:'/case-studies/ariels-pizza/',he:'/case-studies/ariels-pizza/',sv:'/sv/fallstudier/ariels-pizza/',da:'/da/cases/ariels-pizza/'}[lang];
-    assert.ok(hrefs(founder).includes(project), lang + ' founder links directly to the restaurant project');
-    assert.ok(!founder.includes('github.com'), lang + ' keep technical proof with the relevant example');
+    assert.ok(founder.includes('Microsoft Sentinel'), lang + ' lead with verifiable IT work');
+    assert.ok(hrefs(founder).some(href => /^https:\/\/github\.com\/Popoo2020\/Sentinel-AI-AutoTriage\/blob\/[0-9a-f]{40}\/tests\/test_auto_triage\.py#L102-L165$/.test(href)), lang + ' direct comparison of approval tests');
+    assert.doesNotMatch(founder, /Pizza|restaurant|restaurang|מסעדה/i);
     const approvalCase = page.match(/id="example-approvals">([\s\S]*?)<\/details>/)?.[1];
     assert.ok(hrefs(approvalCase).includes('https://github.com/Popoo2020/Secure-Agent-Control-Plane'), lang + ' agent approval evidence');
     for (const width of [300, 540]) {

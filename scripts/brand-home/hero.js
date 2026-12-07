@@ -8,24 +8,24 @@
     en:{
       pills:['AI for Schools','AI Governance','Private AI Assistants'], group:'Choose a demonstration', pause:'Pause automatic rotation', play:'Play automatic rotation',
       schoolTitle:'Outside the frame', question:'Is this balloon alone in the sky?', answer:'There’s a yellow balloon, too. Which detail changed your answer?', reveal:'Show the full photo', crop:'Back to the close-up', altCrop:'A close-up of a red and cream hot-air balloon.', altWide:'Two hot-air balloons, one red and cream and one yellow, above a rocky valley.',
-      review:'Check AI access',gov:['Read access only','Manager approval','Decision logged'],ragTitle:'Ask your AI assistant',ragQuestion:'Who can approve a refund exception?',ragSource:'Refund policy · §2',inspect:'Check the source',source:'§2 · A manager approves exceptions.'
+      review:'Check AI access',gov:['Read access only','Team lead approval','Decision logged'],ragTitle:'Ask your AI assistant',ragQuestion:'Who approves incident closure?',ragSource:'Incident policy · §2',inspect:'Check the source',source:'§2 · The security team lead.'
     },
     he:{
       pills:['AI לבתי ספר','ממשל AI ותקינה','עוזרי AI פרטיים'],group:'בחירת הדגמה',pause:'השהיית המעבר האוטומטי',play:'הפעלת המעבר האוטומטי',
         answer:'עכשיו רואים גם כדור פורח צהוב. מה בתמונה גרם לכם לחשוב אחרת?',  crop:'חזרה לתקריב',  altWide:'שני כדורים פורחים מעל עמק סלעי. אחד באדום ושמנת והשני צהוב.',
-      gov:['קריאה בלבד','אישור מנהל','ההחלטה תועדה'],source:'סעיף 2 · מנהל מאשר חריגים.'
+      gov:['קריאה בלבד','אישור ראש צוות','ההחלטה תועדה'],source:'סעיף 2 · ראש צוות האבטחה.'
     },
     sv:{
       pills:['AI för skolan','AI-styrning','Privata AI-assistenter'],group:'Välj demonstration',pause:'Pausa automatiskt byte',play:'Starta automatiskt byte',
       answer:'Nu syns en gul ballong också. Vilken detalj fick dig att tänka om?', crop:'Tillbaka till närbilden', altWide:'Två luftballonger över en klippig dal. Den ena är röd och gräddvit, den andra gul.',
-      review:'Granska AI:s åtkomst',ragTitle:'Fråga din AI-assistent',ragQuestion:'Vem godkänner undantag från returvillkoren?',ragSource:'Returvillkor · §2',inspect:'Kontrollera källan',
-      gov:['Endast läsbehörighet','Chefen godkänner','Beslutet loggas'],source:'§2 · En chef godkänner undantag.'
+      review:'Granska AI:s åtkomst',ragTitle:'Fråga din AI-assistent',ragQuestion:'Vem får avsluta en säkerhetsincident?',ragSource:'Incidentrutin · §2',inspect:'Kontrollera källan',
+      gov:['Endast läsbehörighet','Chefen godkänner','Beslutet loggas'],source:'§2 · Säkerhetschefen.'
     },
     da:{
       pills:['AI i skolen','AI-governance','Private AI-assistenter'],group:'Vælg demonstration',pause:'Sæt automatisk skift på pause',play:'Start automatisk skift',
       answer:'Nu kan du også se en gul ballon. Hvilken detalje ændrede dit svar?', crop:'Tilbage til nærbilledet', altWide:'To luftballoner over en klippedal. Den ene er rød og cremefarvet, den anden gul.',
-      review:'Tjek AI-adgang',ragTitle:'Spørg din AI-assistent',ragQuestion:'Hvem godkender undtagelser fra returreglerne?',ragSource:'Returregler · §2',inspect:'Tjek kilden',
-      gov:['Kun læseadgang','Lederen godkender','Beslutningen logges'],source:'§2 · En leder godkender undtagelser.'
+      review:'Tjek AI-adgang',ragTitle:'Spørg din AI-assistent',ragQuestion:'Hvem må lukke en sikkerhedssag?',ragSource:'Sikkerhedsprocedure · §2',inspect:'Tjek kilden',
+      gov:['Kun læseadgang','Lederen godkender','Beslutningen logges'],source:'§2 · Sikkerhedschefen.'
     }
   };
   for (const element of art.querySelectorAll('[data-he-key]')) {
