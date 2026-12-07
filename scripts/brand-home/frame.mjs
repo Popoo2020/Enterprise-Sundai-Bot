@@ -24,7 +24,7 @@ const locales = {
     gov:'ממשל AI ותקינה',governance:'בדיקה של החלטה אחת והמלצה בכתב.',sec:'אבטחת AI וענן',security:'בודקים למי יש גישה ומה חשוב לתקן תחילה.',
     auto:'אוטומציה מאובטחת עם AI',automation:'מודדים זמן עבודה ועלות AI לכל פנייה.',rag:'עוזרי AI פרטיים',knowledge:'תשובה עם קישור למסמך שהעובד רשאי לקרוא.',
     guides:'מדריכים ללא תשלום',guidesSub:'חומרי עבודה שאפשר להיעזר בהם כבר לפני תחילת הפרויקט.',trust:'ניסיון ושיטות עבודה',trustSub:'הכירו את הפרויקטים, הכלים ושיטות הבדיקה שלנו.',
-    about:'אודות SundAI',aboutSub:'הכירו את מי שמוביל את ההדרכות והפרויקטים.',menu:'תפריט',language:'שפה',pilot:'פיילוט לבית ספר',talk:'שיחת היכרות',nav:'ניווט ראשי',
+    about:'אודות SundAI (באנגלית)',aboutSub:'הכירו את מי שמוביל את ההדרכות והפרויקטים.',menu:'תפריט',language:'שפה',pilot:'פיילוט לבית ספר',talk:'שיחת היכרות',nav:'ניווט ראשי',
     studentEg:'פרויקט התלמידים',studentLine:'איזו הצעה באמת זולה יותר?',studentLink:'למסלולי בתי הספר',orgEg:'מהעבודה שלנו',orgLine:'כך מתכננים משמרת ב־Ariel’s Pizza.',orgLink:'לפרויקט לדוגמה',
     footerH:'מה תרצו לנסות?',footerP:'אפשר להתחיל מכיתה אחת או להביא תהליך עבודה מהארגון. יחד נבחר צעד ראשון ששווה לבדוק.',
     schoolLong:'פיילוט לבית הספר שלנו',orgLong:'שיחת היכרות לארגון שלנו',pilotSub:'90 דקות עם קבוצה אחת.',callSub:'20 דקות, ללא תשלום.',privacy:'פרטיות',terms:'תנאי שימוש',a11y:'נגישות',toTop:'חזרה לראש העמוד',four:'לכל הקורסים',legalName:'מופעל על ידי RIIMON HOLDINGS LTD',begin:'דלגו ליעד בתפריט'
@@ -92,8 +92,8 @@ function displayDemo(kind){
   return '<div class="fr-picture fr-pic-chip" aria-hidden="true"><b>SundAI</b></div>';
 }
 function desktopMega(label,panel,kind,w,local,extra=''){
-  const school=kind==='school', org=kind==='org';
-  const mainLink=local(school?'schools':org?'organisations':'evidence');
+  const school=kind==='school';
+  const mainLink=local(school?'schools':'evidence');
   return '<details class="fr-mega fr-group" data-fr-mega><summary>'+label+chevron+'</summary><div class="fr-drop"><div class="fr-drop-list">'+rows(panel)+extra+'</div>'+displayDemo(school?'school':'org')+'<a class="fr-proof" href="'+mainLink+'"><small>'+(school?w.studentEg:w.orgEg)+'</small><strong>'+(school?w.studentLine:w.orgLine)+'</strong><span>'+(school?w.studentLink:w.orgLink)+' ↗</span></a></div></details>';
 }
 function mobileGroup(label,items,more){return '<details class="fr-group" data-fr-accordion><summary>'+label+chevron+'</summary><div class="fr-mobile-links">'+rows(items)+more+'</div></details>';}
