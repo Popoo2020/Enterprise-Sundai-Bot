@@ -585,3 +585,29 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     assert.ok(hrefs(page).includes(routeFor(lang, 'intro-call') + '?topic=organisations&via=service'), lang);
   }
 });
+
+test('business examples pair a buyer question with project evidence and a local call in every language', async () => {
+  const topics = {
+    onboarding: 'private-ai-agents-rag', enquiries: 'secure-ai-automation',
+    orders: 'shopify-first-order', briefings: 'secure-ai-automation',
+    incidents: 'cloud-security', access: 'cloud-security',
+    approvals: 'private-ai-agents-rag', 'evidence-review': 'compliance-ai-governance'
+  };
+  const headings = new Set();
+  for (const lang of languages) {
+    const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
+    assert.ok(hrefs(page).includes('#it-providers'), lang);
+    assert.ok(page.includes('id="examples" role="region" aria-labelledby="examples-title"'), lang);
+    const cases = [...page.matchAll(/<details class="pc-course biz-case" id="example-([^"]+)">([\s\S]*?)<\/details>/g)];
+    assert.deepEqual(cases.map(([,key]) => key), Object.keys(topics));
+    for (const [,key,body] of cases) {
+      const question = body.match(/<summary><strong>([^<]+)<\/strong>/)?.[1];
+      assert.ok(question && !headings.has(question), lang + ' unique local question ' + key);
+      headings.add(question);
+      assert.ok(body.includes('class="biz-measure"'), lang + ' metric for ' + key);
+      const [call, evidence] = hrefs(body);
+      assert.equal(call, routeFor(lang, 'intro-call') + '?topic=' + topics[key] + '&via=example-' + key);
+      assert.ok(key === 'onboarding' ? evidence.endsWith('/ariels-pizza/') : evidence.startsWith('https://github.com/Popoo2020/'), lang + ' proof for ' + key);
+    }
+  }
+});

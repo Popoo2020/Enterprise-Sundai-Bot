@@ -200,3 +200,33 @@
 .pc-partner-action svg { width: 1rem; height: 1rem; flex: none; }
 [dir=rtl] .pc-partner-action svg { transform: scaleX(-1); }
 @media(max-width:750px) { .pc-training-partners { grid-template-columns: minmax(0,1fr); gap: 1rem; } }
+/* Native disclosures follow the course list, with one independent column per audience. */
+.pc-business .biz-partner,.biz-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:.22em}
+.pc-business .biz-partner:hover,.biz-links a:hover{color:var(--brand-hover)}
+.biz-heading .biz-actions{column-gap:1.35rem;row-gap:.25rem;margin-block-start:1.35rem}
+.biz-examples{margin-block:clamp(2.25rem,4vw,4.5rem);border-block-start:1px solid #d9dce5;padding-block-start:clamp(1.75rem,3vw,3rem)}
+.biz-examples h3{font-size:clamp(1.75rem,2.9vw,2.75rem);line-height:1.12;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
+.biz-examples .biz-intro{font-size:1.05rem;line-height:1.5;margin-block-start:.65rem;color:#454855;text-wrap:pretty}
+.biz-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,4.5vw,4.5rem);margin-block-start:1.85rem}
+.biz-group h4{font-weight:600;font-size:1rem;color:var(--brand-ink);line-height:1.4;margin:0;padding-block-end:.75rem;border-bottom:1px solid #d2d4d9}
+.biz-case summary{min-height:4rem;padding-block:.85rem;gap:.8rem}
+.biz-case summary strong{font-size:clamp(1.09rem,1.5vw,1.29rem);line-height:1.27;letter-spacing:-.022em;text-wrap:pretty;overflow-wrap:anywhere}
+.biz-case:is([open],:hover) summary{color:var(--brand-ink)}
+.biz-case:is([open],:hover) summary i{background:var(--brand-pale);border-color:var(--brand-ring)}
+.biz-case .pc-course-body{padding-block-end:.85rem}
+.biz-case .pc-course-body p{font-size:1rem;color:#454855;line-height:1.55;margin:0 0 .65rem;text-wrap:pretty}
+.biz-case .biz-measure b{display:block;font-weight:600;color:var(--ink)}
+.biz-links{display:flex;gap:0 1.4rem;flex-wrap:wrap}
+.biz-links a:last-child{font-weight:500;color:#454855}
+.biz-examples:lang(he) :is(h3,summary strong){letter-spacing:-.012em}
+@media(max-width:800px){
+  .biz-groups{grid-template-columns:minmax(0,1fr)}
+  .biz-case summary{min-height:3.625rem}
+  .biz-heading .biz-actions{margin-block-start:1rem}
+}
+@media(max-width:620px){
+  .biz-heading .biz-actions{justify-content:center}
+  .biz-heading{gap:1rem}
+  .biz-examples .biz-intro{font-size:1rem}
+  .biz-case summary strong{font-size:1.1rem}
+}

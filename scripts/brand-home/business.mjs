@@ -1,3 +1,4 @@
+import { workflowExamples } from './workflow-examples.mjs';
 import { providerCollaboration } from './provider-collaboration.mjs';
 import { agentWorkflowLink } from './agent-workflows.mjs';
 import { callUrl } from './call.mjs';
@@ -7,63 +8,67 @@ const serviceSlugs = ['secure-ai-automation','compliance-ai-governance','private
 const copy = {
   en: {
     category: 'Governance, risk and compliance (GRC)',
-    title: ['Two clients.', 'One AI assistant.', 'Who can see what?'],
+    title: ["How do new hires", "find answers", "on day one?"],
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
-    experience: 'Over a decade building businesses and leading teams.',
-    lead: 'I help IT providers and developers keep each client’s data separate. We define what AI can read and who approves sensitive actions, then test those limits before launch.',
-    demo: 'See my AI permissions prototype on GitHub',
+    experience: "I’ve spent over a decade running businesses and leading teams. At my restaurant, I built an AI assistant for new staff.",
+    lead: "I help support teams answer routine questions faster. AI finds your refund policy and drafts a reply. Your manager approves the refund. We measure handling time, including corrections.",
+    demo: "See how I test AI permissions on GitHub",
     services: [
       ['Secure AI automation', 'AI drafts a reply. An authorised colleague checks and sends it. We measure time and cost per enquiry, including review.', 'WhatsApp shift planning at Ariel’s Pizza'],
       ['AI governance and vendor reviews', 'A vendor wants access to your entire inbox. Get a written review of the risks, the access it needs and who should sign off.', 'Get a quote for a review'],
       ['AI assistants for internal documents', 'Could an assistant show someone a file they cannot open directly? We test with fictional client data and document the results.', 'Explore custom AI agents'],
       ['Cybersecurity and cloud', 'Your assistant needs to read orders. Can it delete them too? We restrict access to reading and check encryption and activity logs.', 'Explore cloud security']
     ],
-    call: 'Talk to Eric · 20 minutes, free'
+    call: "Map one task with Eric · 20 min, free",
+    partner: "For IT providers"
   },
   he: {
     category: 'ממשל, ניהול סיכונים וציות (GRC)',
-    title: ['שני לקוחות.', 'עוזר AI אחד.', 'מי רואה מה?'],
+    title: ["איך עובד חדש", "מוצא תשובות", "כבר ביום הראשון?"],
     name: 'אריק אריאל רימון', role: 'מייסד SundAI',
-    experience: 'יותר מעשור של ניסיון ביזמות ובניהול צוותים.',
-    lead: 'אני עוזר לחברות IT ולצוותי פיתוח להפריד בין נתוני הלקוחות. יחד נגדיר מה עוזר ה־AI רשאי לקרוא ומי מאשר פעולות רגישות. לפני ההשקה נבדוק שהמערכת אוכפת את ההרשאות.',
-    demo: 'הדגמת הרשאות לסוכני AI ב־GitHub',
+    experience: "כבר יותר מעשור אני מנהל עסקים וצוותים. במסעדה שלי בניתי עוזר AI שליווה עובדים חדשים.",
+    lead: "אני עוזר לצוותי שירות ותפעול לקצר את הטיפול בפניות חוזרות. לקוח ביקש החזר? ה־AI מאתר את הנוהל שלכם ומנסח תשובה. המנהל מאשר את ההחזר. יחד נמדוד את זמן הטיפול, כולל התיקונים.",
+    demo: "כך בדקתי הרשאות של סוכני AI ב־GitHub",
     services: [
       ['אוטומציה מאובטחת', 'ה־AI מכין טיוטת תשובה ללקוח. נציג מוסמך בודק ושולח אותה. נמדוד זמן ועלות לכל פנייה, כולל הבדיקה.', 'תכנון משמרות ב־<bdi>WhatsApp</bdi> במסעדת <bdi>Ariel’s Pizza</bdi> (באנגלית)'],
       ['ממשל AI ובדיקת ספקים', 'ספק מבקש גישה לכל תיבת הדואר. תקבלו הערכת סיכונים בכתב והמלצה לאיזה מידע לתת גישה ומי צריך לאשר אותה.', 'לקבלת הצעת מחיר לבדיקה'],
       ['עוזרי AI לידע ארגוני', 'האם העוזר יכול להציג לעובד מסמך שאין לו הרשאה לפתוח? נבדוק זאת בעזרת נתוני דמה ונתעד את התוצאות.', 'לפיתוח סוכני AI מותאמים'],
       ['סייבר ואבטחת ענן', 'העוזר צריך לקרוא הזמנות. האם הוא יכול גם למחוק אותן? נגדיר גישה לקריאה בלבד ונבדוק את ההצפנה ואת תיעוד הפעולות.', 'לבדיקת אבטחת הענן']
     ],
-    call: 'שיחת היכרות עם אריק · 20 דקות ללא עלות'
+    call: "מיפוי משימה עם אריק · 20 דקות ללא עלות",
+    partner: "לספקי IT"
   },
   sv: {
     category: 'Styrning, riskhantering och regelefterlevnad (GRC)',
-    title: ['Två kunder.', 'En AI-assistent.', 'Vem får se vad?'],
+    title: ["Hur hittar", "nyanställda svar", "första dagen?"],
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
-    experience: 'Över tio års erfarenhet av att driva företag och leda team.',
-    lead: 'Jag hjälper it-leverantörer och utvecklare att hålla kundernas uppgifter åtskilda. Vi bestämmer vad AI får läsa och vem som godkänner känsliga åtgärder. Före lanseringen testar vi att behörigheterna fungerar.',
-    demo: 'Se min prototyp för AI-behörigheter på GitHub',
+    experience: "Jag har drivit företag och lett team i över tio år. På min restaurang byggde jag en AI-assistent för nyanställda.",
+    lead: "Jag hjälper er att svara snabbare på vanliga kundfrågor. AI hittar era returvillkor och föreslår ett svar. En chef godkänner återbetalningen. Vi mäter tiden per ärende, inklusive rättelser.",
+    demo: "Se hur jag testar AI-behörigheter på GitHub",
     services: [
       ['Säker AI-automatisering', 'AI skriver ett svarsutkast. En behörig medarbetare granskar och skickar det. Vi mäter tid och kostnad per ärende, inklusive granskningen.', 'Så planerar Ariel’s Pizza arbetspass i WhatsApp'],
       ['AI-styrning och leverantörer', 'En leverantör vill läsa hela inkorgen. Ni får en skriftlig riskbedömning och ett förslag på vilken åtkomst ni bör ge och vem som ska godkänna den.', 'Begär offert på en granskning'],
       ['AI för interna dokument', 'Kan AI visa en fil som du saknar behörighet att läsa? Vi testar med fiktiva kunduppgifter och dokumenterar resultatet.', 'Utforska anpassade AI-agenter'],
       ['Cybersäkerhet i molnet', 'Assistenten ska kunna läsa beställningar. Kan den också radera dem? Vi ger den bara läsbehörighet och granskar kryptering och loggar.', 'Läs om molnsäkerhet']
     ],
-    call: 'Boka 20 minuter med Eric utan kostnad'
+    call: "Gå igenom en uppgift med Eric · 20 min gratis",
+    partner: "För it-leverantörer"
   },
   da: {
     category: 'Styring, risikohåndtering og compliance (GRC)',
-    title: ['To kunder.', 'Én AI-assistent.', 'Hvem må se hvad?'],
+    title: ["Hvordan finder", "nyansatte svar", "på første dag?"],
     name: 'Eric Ariel Rimón', role: 'Stifter af SundAI',
-    experience: 'Over ti års erfaring med at drive virksomheder og lede teams.',
-    lead: 'Jeg hjælper it-leverandører og udviklere med at holde kundernes data adskilt. Vi aftaler, hvad AI må læse, og hvem der godkender følsomme handlinger. Før lanceringen tester vi, at adgangsreglerne virker.',
-    demo: 'Se min prototype til adgangskontrol på GitHub',
+    experience: "Jeg har drevet virksomheder og ledet teams i over ti år. På min restaurant byggede jeg en AI-assistent til nye medarbejdere.",
+    lead: "Jeg hjælper jer med at besvare typiske kundespørgsmål hurtigere. AI finder jeres returregler og foreslår et svar. En leder godkender tilbagebetalingen. Vi måler tiden pr. sag inklusive rettelser.",
+    demo: "Se, hvordan jeg tester AI-adgang på GitHub",
     services: [
       ['Sikker AI-automatisering', 'AI skriver et udkast til et svar. En medarbejder med de rette rettigheder tjekker og sender det. Vi måler tid og pris pr. sag inklusive kontrol.', 'Vagtplanlægning i WhatsApp hos Ariel’s Pizza'],
       ['AI-styring og leverandører', 'En leverandør vil læse hele indbakken. I får en skriftlig risikovurdering og et forslag til, hvilken adgang I bør give, og hvem der skal godkende den.', 'Få et tilbud på en vurdering'],
       ['AI til interne dokumenter', 'Kan AI vise dig en fil, du ikke har adgang til? Vi afprøver det med fiktive kundedata og dokumenterer resultatet.', 'Se skræddersyede AI-agenter'],
       ['Cybersikkerhed i skyen', 'Assistenten skal kunne læse ordrer. Kan den også slette dem? Vi giver den kun læseadgang og tjekker kryptering og adgangslogge.', 'Læs om sikkerhed i skyen']
     ],
-    call: 'Book 20 minutter med Eric gratis'
+    call: "Gennemgå en opgave med Eric · 20 min. gratis",
+    partner: "For it-leverandører"
   }
 };
 
@@ -98,6 +103,10 @@ export function businessSection(locale, base) {
           <div class="biz-question">
             <p class="biz-category">${c.category}</p>
             <h2 id="biz-title">${c.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
+            <div class="biz-actions">
+              <a class="fr-action" href="${callUrl(locale,'organisations','service')}">${c.call}</a>
+              <a class="biz-partner" href="#it-providers">${c.partner}</a>
+            </div>
           </div>
           <div class="biz-founder">
             <img src="/assets/brand-home/eric-ariel-rimon-300.webp"
@@ -113,8 +122,8 @@ export function businessSection(locale, base) {
             <a class="biz-demo" href="https://github.com/Popoo2020/Secure-Agent-Control-Plane" hreflang="en">${c.demo}&nbsp;<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
           </div>
         </header>
+        ${workflowExamples(locale)}
         <div class="biz-grid">${cards.join('')}</div>
-        <div class="biz-actions"><a class="fr-action" href="${callUrl(locale,'organisations','service')}">${c.call}</a></div>
       </div>
     </section>
     ${providerCollaboration(locale)}
