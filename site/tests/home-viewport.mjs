@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {mkdtemp, readFile, rm} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {promisify} from 'node:util';
+
+const run = promisify(execFile);
+
+// This function runs only in the test harness. The iframes load unmodified preview pages.
+async function probe() {
+  const failures = [];
+  let passed = 0;
+  async function visit(lang, width) {
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = 844;
+    frame.src = (lang === 'en' ? '/' : '/' + lang + '/') + '#example-onboarding';
+    const loaded = new Promise(resolve => { frame.onload = resolve; });
+    document.body.append(frame);
+    try {
+      await loaded;
+      const doc = frame.contentDocument, win = frame.contentWindow;
+      const get = selector => doc.querySelector(selector);
+      const box = selector => get(selector).getBoundingClientRect();
+      const check = (ok, label) => { if (!ok) throw Error(label); };
+      await doc.fonts.ready;
+      check(doc.documentElement.lang === lang && win.innerWidth === width, 'wrong locale or viewport');
+      check(get('#example-onboarding').open, 'linked case did not open');
+      const controls = [...doc.querySelectorAll('#sd-hero-pills [aria-controls]')];
+      check(controls.map(el => el.getAttribute('aria-controls')).join(' ') ===
+        'sd-demo-governance sd-demo-assistant sd-demo-school', 'demo order');
+      check(!get('#sd-demo-governance').hidden && controls[0].getAttribute('aria-pressed') === 'true', 'governance must be first');
+      for (let step = 1; step <= 3; step++) {
+        get('[data-governance]').click();
+        check(get('[data-gov-step]').textContent === step + '/3', 'governance step ' + step);
+      }
+      controls[1].click();
+      get('[data-source]').click();
+      check(!get('#sd-demo-assistant').hidden && get('[data-sd-source-msg]').textContent.includes('2'), 'missing source');
+      controls[2].click();
+      get('[data-reveal-frame]').click();
+      check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
+      controls[0].click();
+      const lines = box('#biz-title').height / parseFloat(win.getComputedStyle(get('#biz-title')).lineHeight);
+      check(lines > 0 && lines < 3.1, 'business title lines ' + lines.toFixed(1));
+      if (width <= 800) check(box('.biz-identity').bottom <= box('.biz-actions .fr-action').top + 1, 'CTA before founder');
+      const checkWidth = () => {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('#biz-title, .biz-heading, .biz-case[open], .biz-links, .biz-grid, .msp-inner')]) {
+          check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
+        }
+      };
+      checkWidth();
+      // Wait for each native toggle, including the mobile drawer's default group.
+      const toggle = el => new Promise(resolve => {
+        el.addEventListener('toggle', resolve, {once:true});
+        el.querySelector('summary').click();
+      });
+      get('#example-onboarding').scrollIntoView({behavior:'instant'});
+      const drawer = get('[data-fr-mobile]');
+      const mobile = drawer.getClientRects().length > 0;
+      if (mobile) {
+        await toggle(drawer);
+        const initial = drawer.querySelector('[data-fr-accordion][open]');
+        if (initial) await toggle(initial);
+      }
+      const menu = get(mobile ? '.fr-drawer .fr-langs' : '.fr-utilities .fr-langs').closest('details');
+      await toggle(menu);
+      const links = [...menu.querySelectorAll('a[hreflang]')].filter(a => a.getClientRects().length);
+      check(links.length === 4 && links.every(a => a.hash === '#example-onboarding'), 'language switch lost case');
+      await toggle(mobile ? drawer : menu);
+      const next = get('#example-enquiries');
+      await toggle(next);
+      check(next.open && next.querySelector('.biz-measure').getBoundingClientRect().height > 0, 'second case not visible');
+      for (const item of doc.querySelectorAll('.biz-case')) {
+        if (!item.open) await toggle(item);
+        check(item.querySelector('.biz-measure').getBoundingClientRect().height > 0, 'missing metric ' + item.id);
+      }
+      checkWidth();
+      passed++;
+    } catch (error) {
+      failures.push(lang + '@' + width + ' ' + error.message);
+    } finally {
+      frame.remove();
+    }
+  }
+  for (const width of [320, 390, 768, 801, 1024, 1440]) {
+    await Promise.all(['en','he','sv','da'].map(lang => visit(lang, width)));
+  }
+  document.querySelector('output').textContent = failures.length ? failures.join(' | ') : 'passed ' + passed;
+}
+
+export async function checkHomeViewports(target, t) {
+  let chrome;
+  for (const candidate of ['google-chrome', 'chromium', 'chromium-browser']) {
+    try { await run(candidate, ['--version']); chrome = candidate; break; } catch {}
+  }
+  if (!chrome && !process.env.GITHUB_ACTIONS) return t.skip('Chrome is not installed');
+  assert.ok(chrome, 'GitHub runner needs Google Chrome');
+  const mime = {html:'text/html; charset=utf-8', css:'text/css', js:'text/javascript', svg:'image/svg+xml', woff2:'font/woff2', webp:'image/webp', png:'image/png', jpg:'image/jpeg'};
+  const server = createServer(async (req, res) => {
+    const route = new URL(req.url, 'http://127.0.0.1').pathname;
+    if (route === '/probe') {
+      res.writeHead(200, {'Content-Type':mime.html});
+      return res.end('<!doctype html><body><output>incomplete</output><script>(' + probe + ')()</script>');
+    }
+    if (!/^\/(?:[a-z]{2}\/|(?:assets|brand)\/[\w./-]+)?$/.test(route)) return res.writeHead(404).end();
+    const file = route.endsWith('/') ? route + 'index.html' : route;
+    try {
+      const bytes = await readFile(path.join(target, file));
+      res.writeHead(200, {'Content-Type':mime[file.split('.').pop()] || 'application/octet-stream', 'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'"}).end(bytes);
+    } catch { res.writeHead(404).end(); }
+  });
+  const profile = await mkdtemp(path.join(tmpdir(), 'sundai-viewport-'));
+  try {
+    await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+    const {stdout} = await run(chrome, ['--headless', '--disable-background-networking', '--no-first-run', '--hide-scrollbars',
+      '--force-prefers-reduced-motion', '--user-data-dir=' + profile, '--virtual-time-budget=30000', '--dump-dom',
+      'http://127.0.0.1:' + server.address().port + '/probe'], {timeout:90000, maxBuffer:2**20});
+    const result = stdout.match(/<output>([^<]*)<\/output>/)?.[1];
+    assert.equal(result, 'passed 24', result || 'Missing browser test output');
+    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including expanded examples and language menus.');
+  } finally {
+    server.close();
+    server.closeAllConnections();
+    await rm(profile, {recursive:true, force:true, maxRetries:3});
+  }
+}

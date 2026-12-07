@@ -25,9 +25,9 @@ const copy = {
     discuss: "Discuss this task",
     items: {
       "onboarding": [
-        "What gets missed between shifts?",
+        "Do new hires ask the same questions?",
         "At Ariel’s Pizza, I connected shifts and daily tasks to WhatsApp. New staff could ask the AI assistant how to do a job.",
-        "In a warehouse, the next shift could see unfinished stock checks and refer exceptions to the supervisor.",
+        "In a warehouse, a new hire could ask how to check stock, follow the approved steps and flag a discrepancy for a supervisor.",
         "Missed tasks and calls to a supervisor per shift."
       ],
       "enquiries": [
@@ -49,9 +49,9 @@ const copy = {
         "Minutes spent preparing the update and corrections after sending."
       ],
       "incidents": [
-        "Who reviews a suspicious sign-in?",
-        "My Microsoft Sentinel prototype summarises an incident, masks sensitive details and requires approval before closure.",
-        "An analyst could review an unusual sign-in, pass the evidence to the next shift and record why the case stayed open.",
+        "Who decides when an incident can be closed?",
+        "I built a Microsoft Sentinel prototype that summarises incidents and masks sensitive details. In an offline test, a simulated AI recommendation alone could not close the case.",
+        "Your analysts could review the summary of a suspicious sign-in and pass the evidence to the next shift. We’d check the decision log before any rollout.",
         "Time to the first reviewed decision and cases reopened."
       ],
       "access": [
@@ -84,9 +84,9 @@ const copy = {
     discuss: "לשיחה על המשימה",
     items: {
       "onboarding": [
-        "מה נופל בין המשמרות?",
+        "עובדים חדשים חוזרים על אותן שאלות?",
         "במסעדה שלי, Ariel’s Pizza, חיברתי את סידור העבודה והמשימות היומיות ל־WhatsApp. עובדים חדשים יכלו לשאול את עוזר ה־AI איך לבצע משימה.",
-        "במחסן, למשל, אפשר להציג למשמרת הבאה אילו בדיקות מלאי נשארו פתוחות ולהעביר חריגים לאחראי.",
+        "במחסן, למשל, עובד חדש יוכל לשאול איך סופרים מלאי, לקבל את ההנחיות שאישרתם ולדווח לאחראי על פער בכמויות.",
         "מספר המשימות שהתפספסו והפניות לאחראי בכל משמרת."
       ],
       "enquiries": [
@@ -108,13 +108,13 @@ const copy = {
         "זמן הכנת התדריך ומספר התיקונים אחרי ההפצה."
       ],
       "incidents": [
-        "מי בודק כניסה חשודה לחשבון?",
-        "אב־הטיפוס שבניתי ל־Microsoft Sentinel מסכם אירוע, מסתיר פרטים רגישים ודורש אישור לפני סגירה.",
-        "צוות האבטחה יכול לבחון כניסה חריגה, להעביר את הממצאים למשמרת הבאה ולתעד למה האירוע נשאר פתוח.",
+        "מי מוסמך לסגור אירוע אבטחה?",
+        "פיתחתי אב־טיפוס ל־Microsoft Sentinel שמסכם אירועים ומסתיר פרטים רגישים. בסימולציה, המלצת ה־AI לבדה לא הספיקה כדי לסגור אירוע.",
+        "במקרה של כניסה חשודה לחשבון, צוות האבטחה יוכל לבדוק את התקציר ולהעביר את הממצאים למשמרת הבאה. לפני ההטמעה נבדוק גם איך ההחלטה תועדה.",
         "זמן עד להחלטה ראשונה שנבדקה ומספר האירועים שנפתחו מחדש."
       ],
       "access": [
-        "העובד עבר תפקיד. מה נשאר פתוח?",
+        "אילו הרשאות נשארו אחרי מעבר תפקיד?",
         "בסימולציה שבניתי, כשל בהסרת הרשאה אחת עצר מתן שלוש הרשאות חדשות.",
         "כשעובד עובר מתפעול לכספים, אפשר לבדוק אילו הרשאות נשארו לו ב־Microsoft Entra, ב־AWS וב־Google Cloud לפני שנותנים לו גישה חדשה.",
         "מספר ההרשאות הישנות שנותרו פעילות אחרי המעבר."
@@ -143,9 +143,9 @@ const copy = {
     discuss: "Prata om uppgiften",
     items: {
       "onboarding": [
-        "Får arbetsledaren samma frågor varje pass?",
+        "Får ni samma frågor från nyanställda?",
         "På min restaurang Ariel’s Pizza kopplade jag schemat och arbetsuppgifterna till WhatsApp. Nyanställda kunde fråga AI-assistenten om våra rutiner.",
-        "I butik eller lager skulle personalen kunna få en daglig checklista och arbetsledaren en lista över avvikelser.",
+        "På ett lager kan en nyanställd fråga hur inventeringen går till, följa era rutiner och rapportera avvikelser till arbetsledaren.",
         "Avbrott för arbetsledaren per pass och missade uppgifter."
       ],
       "enquiries": [
@@ -167,9 +167,9 @@ const copy = {
         "Tid för sammanställningen och antal rättelser efter utskick."
       ],
       "incidents": [
-        "Vilket larm ska nästa skift ta först?",
-        "Min prototyp för Microsoft Sentinel sammanfattar incidenter och döljer känsliga uppgifter i en testmiljö. En person måste godkänna att ärendet avslutas.",
-        "Vi skulle kunna prioritera en ovanlig inloggning och lämna över ärendet till nästa skift.",
+        "Vem får avsluta en säkerhetsincident?",
+        "Jag byggde en prototyp för Microsoft Sentinel som sammanfattar incidenter och döljer känsliga uppgifter. I ett simulerat test räckte AI:s rekommendation inte för att avsluta ärendet.",
+        "Vid en misstänkt inloggning kan en analytiker granska sammanfattningen och lämna över underlaget till nästa skift. Vi kontrollerar hur beslutet loggas innan ni börjar använda systemet.",
         "Tid till första beslut efter granskning och antal återöppnade ärenden."
       ],
       "access": [
@@ -194,7 +194,7 @@ const copy = {
   },
   da: {
     heading: "Hvad tager tid i jeres hverdag?",
-    intro: "Vælg en opgave, og se, hvad jeg har bygget, og hvad vi kunne måle hos jer.",
+    intro: "Vælg en opgave. Se, hvad jeg har bygget, og hvad vi kan måle hos jer.",
     measure: "Det kan vi måle",
     source: "Se projektet",
     language: "på engelsk",
@@ -202,9 +202,9 @@ const copy = {
     discuss: "Tal om opgaven",
     items: {
       "onboarding": [
-        "Gentager vagtlederen de samme instruktioner?",
+        "Stiller nyansatte de samme spørgsmål?",
         "På min restaurant Ariel’s Pizza koblede jeg vagtplanen og arbejdsopgaverne til WhatsApp. Nye medarbejdere kunne spørge AI-assistenten om vores rutiner.",
-        "I butikken eller på lageret kunne personalet få en daglig tjekliste og lederen besked om afvigelser.",
+        "På et lager kan en ny medarbejder spørge, hvordan man tæller varer, følge jeres vejledning og melde afvigelser til den ansvarlige.",
         "Afbrydelser pr. vagt for vagtlederen og antal glemte opgaver."
       ],
       "enquiries": [
@@ -220,19 +220,19 @@ const copy = {
         "Dækningsbidrag pr. ordre og antal dobbeltbestillinger."
       ],
       "briefings": [
-        "Hvem samler morgenens overblik?",
+        "Hvem laver morgenrapporten?",
         "Til Denmark in 5 byggede jeg et forløb, der samler kildemateriale og sender den udgave, som redaktøren har godkendt.",
         "En teamleder kan samle vagtnoter i en morgenbriefing, tjekke kilderne og godkende teksten før udsendelse.",
         "Tid til forberedelse og antal rettelser efter udsendelse."
       ],
       "incidents": [
-        "Hvilken alarm skal næste vagt tage først?",
-        "Min prototype til Microsoft Sentinel opsummerer hændelser og skjuler følsomme oplysninger i et testmiljø. En medarbejder skal godkende, at sagen lukkes.",
-        "Vi kunne prioritere et usædvanligt login og overdrage sagen til næste vagt.",
+        "Hvem må lukke en sikkerhedssag?",
+        "Jeg byggede en prototype til Microsoft Sentinel, der opsummerer hændelser og skjuler følsomme oplysninger. I en simulering var en anbefaling fra AI ikke nok til at lukke sagen.",
+        "Ved et mistænkeligt login kan en analytiker gennemgå resuméet og give oplysningerne videre til næste vagt. Inden I tager løsningen i brug, tjekker vi, hvordan beslutningen bliver logget.",
         "Tid til første beslutning efter gennemgang og antal genåbnede sager."
       ],
       "access": [
-        "Hvem har stadig adgang efter et jobskifte?",
+        "Hvem har stadig adgang efter et rolleskift?",
         "I min demo blev tre nye adgangsrettigheder blokeret, da en gammel ikke kunne fjernes.",
         "Når nogen skifter rolle eller stopper, kan vi tjekke adgangsrettigheder og godkendelser i Azure, AWS og Google Cloud.",
         "Antal rettigheder, der skulle være fjernet."

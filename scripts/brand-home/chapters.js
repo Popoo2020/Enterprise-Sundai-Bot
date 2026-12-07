@@ -15,3 +15,57 @@
   window.addEventListener('sundai:locale',translate);
   translate();
 })();
+
+// The homepage uses the same section and example IDs in every language.
+(() => {
+  const examples = document.getElementById('examples');
+  const header = document.querySelector('.fr-header');
+  if (!examples || !header) return;
+
+  const cases = [...examples.querySelectorAll('details.biz-case[id]')];
+  const sections = [...document.querySelectorAll('main section[id], main aside[id], #examples')].reverse();
+  let latest;
+  for (const item of cases) {
+    item.addEventListener('toggle', () => {
+      if (item.open) latest = item;
+    });
+  }
+
+  // Let native fragment navigation handle scrolling, focus and history.
+  function openLinkedCase() {
+    const item = cases.find(el => '#' + el.id === location.hash);
+    if (item) item.open = true;
+  }
+  openLinkedCase();
+  window.addEventListener('hashchange', openLinkedCase);
+
+  function readingContext() {
+    const top = header.getBoundingClientRect().bottom;
+    const visible = item => {
+      const rect = item.getBoundingClientRect();
+      return rect.bottom > top && rect.top < window.innerHeight;
+    };
+    if (latest?.open && visible(latest)) return latest;
+    const open = cases.find(item => item.open && visible(item));
+    if (open) return open;
+    // Prefer a nested section once it reaches the upper part of the page.
+    const line = top + (window.innerHeight - top) * 0.25;
+    return sections.find(section => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= line && rect.bottom > line;
+    });
+  }
+
+  for (const list of header.querySelectorAll('.fr-langs')) {
+    const menu = list.closest('details');
+    function updateLinks() {
+      const id = readingContext()?.id || '';
+      for (const link of list.querySelectorAll('a[hreflang]')) link.hash = id;
+    }
+    menu.addEventListener('toggle', () => { if (menu.open) updateLinks(); });
+    // Recheck when navigating in case the user scrolled with the menu open.
+    list.addEventListener('click', updateLinks);
+    list.addEventListener('auxclick', updateLinks);
+    list.addEventListener('contextmenu', updateLinks);
+  }
+})();
