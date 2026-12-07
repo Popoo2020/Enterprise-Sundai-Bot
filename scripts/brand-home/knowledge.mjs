@@ -124,12 +124,18 @@ function articleCard(lang, slug, title, summary) {
   return `<article><h3><a href="${articleUrl(lang, slug)}">${escape(title)}</a></h3>${description}</article>`;
 }
 
+// Short link text for the homepage. The reading hub keeps full titles and summaries.
+const featuredTitles = {
+  en: ['Secure deployment of language models', 'Finding where sign-ups stall', 'Checking a video before sharing it'],
+  he: ['הטמעה מאובטחת של מודלי שפה', 'איתור השלב שבו משתמשים נוטשים את ההרשמה', 'בדיקת אמינות של סרטון לפני שיתוף'],
+  sv: ['Säker driftsättning av språkmodeller', 'Hitta avbrott i registreringen', 'Granska en video innan du delar den'],
+  da: ['Sikker udrulning af sprogmodeller', 'Find ud af, hvor brugerne falder fra', 'Tjek en video, før du deler den']
+};
+
 export function resourcesSection(lang) {
   const c = knowledge[lang];
-  const feature = secureLlmGuide.text[lang];
-  const articles = articleCard(lang, secureLlmGuide.slug, feature.title)
-    + articleCard(lang, signupEvidenceGuide.slug, signupEvidenceGuide.text[lang].title)
-    + articleCard(lang, legacyArticleSlugs[1], c.a[1][0]);
+  const articles = [secureLlmGuide.slug, signupEvidenceGuide.slug, legacyArticleSlugs[1]]
+    .map((slug, index) => articleCard(lang, slug, featuredTitles[lang][index])).join('');
   const market = searchCopy[lang];
   const faqs = [...c.q, starting[lang], literacyQuestion(lang), [market.marketQ, market.marketA]]
     .map(([question, answer]) => `<details name="homepage-faq"><summary>${question}</summary><p>${answer}</p></details>`).join('');
