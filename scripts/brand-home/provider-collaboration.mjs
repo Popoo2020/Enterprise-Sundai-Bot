@@ -3,7 +3,7 @@ import { callUrl } from './call.mjs';
 const copy = {
   en: {
     title: 'Building AI for a client?',
-    model: 'You keep the client relationship. I work with your team or IT provider to limit what a compromised account can expose. You get a permissions map, test results and a list of fixes ranked by risk, with an owner for each one.',
+    model: 'You keep the client relationship. I help your team test whether an AI assistant for one client can retrieve another client’s files. You get a permissions map, test results and a list of fixes ranked by risk, each with a named owner.',
     practice: 'What staff practise in a workshop',
     exercises: [
       ['Protect your account', 'Use a password manager and multi-factor authentication. What would you do if someone asked for your login code?'],
@@ -13,7 +13,7 @@ const copy = {
   },
   he: {
     title: 'מפתחים פתרון AI ללקוח?',
-    model: 'אתם מנהלים את הקשר עם הלקוח. אני עובד עם הצוות שלכם או עם ספק ה־IT שלכם כדי לצמצם את היקף המידע שעלול להיחשף אם חשבון נפרץ. תקבלו מפת הרשאות, תוצאות בדיקה ורשימת תיקונים לפי רמת הסיכון, עם אחראי לכל משימה.',
+    model: 'אתם מנהלים את הקשר עם הלקוח. אני בודק עם הצוות שלכם אם עוזר AI של לקוח אחד יכול לשלוף מסמך של לקוח אחר. תקבלו מפת הרשאות, תוצאות בדיקה ורשימת תיקונים לפי רמת הסיכון, עם אחראי לכל משימה.',
     practice: 'מה העובדים מתרגלים בסדנה?',
     exercises: [
       ['הגנה על החשבון', 'מתרגלים שימוש במנהל סיסמאות ובאימות רב־שלבי. איך תגיבו אם מישהו יבקש מכם את קוד הכניסה לחשבון?'],
@@ -23,7 +23,7 @@ const copy = {
   },
   sv: {
     title: 'Utvecklar ni AI åt en kund?',
-    model: 'Ni behåller kundkontakten. Jag arbetar med ert team eller er it-leverantör för att begränsa skadan vid ett kontointrång. Ni får en behörighetsöversikt, testresultat och en prioriterad åtgärdslista där det framgår vem som ansvarar för vad.',
+    model: 'Ni behåller kundkontakten. Tillsammans med ert team testar jag om en kunds AI-assistent kan hämta en annan kunds filer. Ni får en behörighetsöversikt, testresultat och en prioriterad åtgärdslista med en ansvarig för varje punkt.',
     practice: 'Det här får medarbetarna öva på',
     exercises: [
       ['Skydda ditt konto', 'Använd en lösenordshanterare och flerfaktorsautentisering. Vad gör du om någon ber om din inloggningskod?'],
@@ -33,7 +33,7 @@ const copy = {
   },
   da: {
     title: 'Udvikler I AI til en kunde?',
-    model: 'I beholder kontakten til kunden. Jeg hjælper jeres team eller it-leverandør med at begrænse skaden, hvis en konto bliver misbrugt. I får et overblik over adgangsrettigheder, testresultater og en prioriteret liste over rettelser med en ansvarlig for hver opgave.',
+    model: 'I beholder kontakten til kunden. Sammen med jeres team tester jeg, om én kundes AI-assistent kan hente en anden kundes filer. I får et overblik over rettigheder, testresultater og en prioriteret liste over rettelser med en ansvarlig for hver opgave.',
     practice: 'Det øver vi på workshoppen',
     exercises: [
       ['Beskyt din konto', 'Brug en passwordmanager og flerfaktorgodkendelse. Hvad gør du, hvis nogen beder om din engangskode?'],
