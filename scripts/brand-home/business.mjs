@@ -11,7 +11,7 @@ const copy = {
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
     experience: 'Over a decade building businesses and leading teams.',
     lead: 'I help IT providers and developers keep each client’s data separate. We define what AI can read and who approves sensitive actions, then test those limits before launch.',
-    demo: 'See my AI access control prototype on GitHub',
+    demo: 'See my AI permissions prototype on GitHub',
     services: [
       ['Secure AI automation', 'AI drafts a reply. An authorised colleague checks and sends it. We measure time and cost per enquiry, including review.', 'WhatsApp shift planning at Ariel’s Pizza'],
       ['AI governance and vendor reviews', 'A vendor wants access to your entire inbox. Get a written review of the risks, the access it needs and who should sign off.', 'Get a quote for a review'],
@@ -26,7 +26,7 @@ const copy = {
     name: 'אריק אריאל רימון', role: 'מייסד SundAI',
     experience: 'יותר מעשור של ניסיון ביזמות ובניהול צוותים.',
     lead: 'אני עוזר לחברות IT ולצוותי פיתוח להפריד בין נתוני הלקוחות. יחד נגדיר מה עוזר ה־AI רשאי לקרוא ומי מאשר פעולות רגישות. לפני ההשקה נבדוק שהמערכת אוכפת את ההרשאות.',
-    demo: 'הדגמה שלי ב־GitHub לבקרת הרשאות של סוכני AI',
+    demo: 'הדגמת הרשאות לסוכני AI ב־GitHub',
     services: [
       ['אוטומציה מאובטחת', 'ה־AI מכין טיוטת תשובה ללקוח. נציג מוסמך בודק ושולח אותה. נמדוד זמן ועלות לכל פנייה, כולל הבדיקה.', 'תכנון משמרות ב־<bdi>WhatsApp</bdi> במסעדת <bdi>Ariel’s Pizza</bdi> (באנגלית)'],
       ['ממשל AI ובדיקת ספקים', 'ספק מבקש גישה לכל תיבת הדואר. תקבלו הערכת סיכונים בכתב והמלצה לאיזה מידע לתת גישה ומי צריך לאשר אותה.', 'לקבלת הצעת מחיר לבדיקה'],
@@ -41,7 +41,7 @@ const copy = {
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
     experience: 'Över tio års erfarenhet av att driva företag och leda team.',
     lead: 'Jag hjälper it-leverantörer och utvecklare att hålla kundernas uppgifter åtskilda. Vi bestämmer vad AI får läsa och vem som godkänner känsliga åtgärder. Före lanseringen testar vi att behörigheterna fungerar.',
-    demo: 'Se min prototyp för behörighetskontroll på GitHub',
+    demo: 'Se min prototyp för AI-behörigheter på GitHub',
     services: [
       ['Säker AI-automatisering', 'AI skriver ett svarsutkast. En behörig medarbetare granskar och skickar det. Vi mäter tid och kostnad per ärende, inklusive granskningen.', 'Så planerar Ariel’s Pizza arbetspass i WhatsApp'],
       ['AI-styrning och leverantörer', 'En leverantör vill läsa hela inkorgen. Ni får en skriftlig riskbedömning och ett förslag på vilken åtkomst ni bör ge och vem som ska godkänna den.', 'Begär offert på en granskning'],
@@ -110,7 +110,7 @@ export function businessSection(locale, base) {
               <p class="biz-experience">${c.experience}</p>
             </div>
             <p class="biz-lead">${c.lead}</p>
-            <a class="biz-demo" href="https://github.com/Popoo2020/Secure-Agent-Control-Plane" hreflang="en">${c.demo} <span aria-hidden="true">↗</span></a>
+            <a class="biz-demo" href="https://github.com/Popoo2020/Secure-Agent-Control-Plane" hreflang="en">${c.demo}&nbsp;<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
           </div>
         </header>
         <div class="biz-grid">${cards.join('')}</div>
