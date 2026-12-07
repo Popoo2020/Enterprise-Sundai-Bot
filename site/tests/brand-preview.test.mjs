@@ -565,3 +565,23 @@ test('secure AI adoption headline and editorial series stay localised and action
     }
   }
 });
+
+test('each homepage pairs the founder with a localised IT offer, proof and two workshop exercises', async () => {
+  for (const lang of languages) {
+    const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
+    const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
+    assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
+    assert.ok(founder.includes('https://github.com/Popoo2020/Secure-Agent-Control-Plane'), lang);
+    for (const width of [300, 540]) {
+      const src = '/assets/brand-home/eric-ariel-rimon-' + width + '.webp';
+      assert.ok(founder.includes(src + ' ' + width + 'w'), lang);
+      const image = await readFile(publicFile(src));
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+      assert.ok(image.length < 50000, 'lightweight portrait');
+    }
+    const partners = page.match(/<section id="it-providers"[\s\S]*?<\/section>/)?.[0];
+    assert.equal(partners?.match(/class="msp-exercise"/g)?.length, 2, lang);
+    assert.ok(hrefs(partners).includes(routeFor(lang, 'intro-call') + '?topic=it-provider&via=partner'), lang);
+    assert.ok(hrefs(page).includes(routeFor(lang, 'intro-call') + '?topic=organisations&via=service'), lang);
+  }
+});
