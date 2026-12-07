@@ -89,9 +89,14 @@ async function probe() {
       for (const item of doc.querySelectorAll('.biz-case[open]')) await toggle(item);
       const library = get('.biz-library');
       await toggle(library);
-      check(!library.open && !next.getClientRects().length, 'closed project list');
+      // A closed native details element can retain layout boxes for its hidden descendants.
+      const summaryHeight = box('#examples-title').height;
+      check(!library.open && box('.biz-library').height <= summaryHeight + 1, 'project list should collapse to one row');
+      const linked = new Promise(resolve => win.addEventListener('hashchange', resolve, {once:true}));
       get('a[href="#example-enquiries"]').click();
-      check(library.open && next.open && next.getClientRects().length, 'service card opens matching example');
+      await linked;
+      check(library.open && next.open && box('.biz-library').height > summaryHeight &&
+        box('#example-enquiries .biz-measure').height > 0, 'service card opens matching example');
       await toggle(library);
       check(doc.querySelectorAll('.biz-founder').length === 1, 'founder repeated');
       const courses = [...doc.querySelectorAll('.pc-course-list > details')];
