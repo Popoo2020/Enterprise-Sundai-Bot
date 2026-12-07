@@ -37,7 +37,7 @@ const copy = {
       ['עוזרי AI לידע ארגוני', 'האם העוזר יכול להציג לעובד מסמך שאין לו הרשאה לפתוח? נבדוק זאת בעזרת נתוני דמה ונתעד את התוצאות.', 'לפיתוח סוכני AI מותאמים'],
       ['סייבר ואבטחת ענן', 'העוזר צריך לקרוא הזמנות. האם הוא יכול גם למחוק אותן? נגדיר גישה לקריאה בלבד ונבדוק את ההצפנה ואת תיעוד הפעולות.', 'לבדיקת אבטחת הענן']
     ],
-    call: "תכנון בדיקת הרשאות ל־AI · 20 דקות ללא עלות",
+    call: "שיחת תכנון לבדיקת הרשאות · 20 דקות חינם",
     partner: "לספקי IT"
   },
   sv: {
@@ -54,7 +54,7 @@ const copy = {
       ['AI för interna dokument', 'Kan AI visa en fil som du saknar behörighet att läsa? Vi testar med fiktiva kunduppgifter och dokumenterar resultatet.', 'Utforska anpassade AI-agenter'],
       ['Cybersäkerhet i molnet', 'Assistenten ska kunna läsa beställningar. Kan den också radera dem? Vi ger den bara läsbehörighet och granskar kryptering och loggar.', 'Läs om molnsäkerhet']
     ],
-    call: "Planera ett behörighetstest · 20 min gratis",
+    call: "Planera ett behörighetstest · Gratis samtal (20 min)",
     partner: "För it-leverantörer"
   },
   da: {
@@ -71,7 +71,7 @@ const copy = {
       ['AI til interne dokumenter', 'Kan AI vise dig en fil, du ikke har adgang til? Vi afprøver det med fiktive kundedata og dokumenterer resultatet.', 'Se skræddersyede AI-agenter'],
       ['Cybersikkerhed i skyen', 'Assistenten skal kunne læse ordrer. Kan den også slette dem? Vi giver den kun læseadgang og tjekker kryptering og adgangslogge.', 'Læs om sikkerhed i skyen']
     ],
-    call: "Planlæg en adgangstest · 20 min. gratis",
+    call: "Planlæg en adgangstest · Gratis samtale (20 min.)",
     partner: "For it-leverandører"
   }
 };
