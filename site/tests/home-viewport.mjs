@@ -27,7 +27,7 @@ async function probe() {
       const check = (ok, label) => { if (!ok) throw Error(label); };
       await doc.fonts.ready;
       check(doc.documentElement.lang === lang && win.innerWidth === width, 'wrong locale or viewport');
-      check(get('#example-onboarding').open, 'linked case did not open');
+      check(get('.biz-library').open && get('#example-onboarding').open, 'linked case did not open');
       const controls = [...doc.querySelectorAll('#sd-hero-pills [aria-controls]')];
       check(controls.map(el => el.getAttribute('aria-controls')).join(' ') ===
         'sd-demo-governance sd-demo-assistant sd-demo-school', 'demo order');
@@ -44,7 +44,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('#biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('#biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -87,13 +87,28 @@ async function probe() {
       checkWidth();
       // A report moves focus away from the selected example. Test the offers after the case journey.
       for (const item of doc.querySelectorAll('.biz-case[open]')) await toggle(item);
+      const library = get('.biz-library');
+      await toggle(library);
+      check(!library.open && !next.getClientRects().length, 'closed project list');
+      get('a[href="#example-enquiries"]').click();
+      check(library.open && next.open && next.getClientRects().length, 'service card opens matching example');
+      await toggle(library);
+      check(doc.querySelectorAll('.biz-founder').length === 1, 'founder repeated');
+      const courses = [...doc.querySelectorAll('.pc-course-list > details')];
+      check(courses.length === 6 && courses.every(item => !item.open), 'training should start collapsed');
+      for (const course of courses) {
+        await toggle(course);
+        check(courses.filter(item => item.open).length === 1, 'only one training panel at a time');
+        checkWidth();
+      }
+      await toggle(courses.at(-1));
       const report = get('#access-report');
       for (const id of ['#organisations', '#it-providers']) {
-        const heading = id + ' .biz-heading h2';
+        const heading = id === '#organisations' ? '#biz-title' : '#msp-title';
         const lines = box(heading).height / parseFloat(win.getComputedStyle(get(heading)).lineHeight);
         check(lines > 0 && lines < 3.1, id + ' title lines ' + lines.toFixed(1));
         const action = box(id + ' .biz-actions .fr-action');
-        if (width <= 800) check(box(id + ' .biz-founder').bottom <= action.top + 1, id + ' CTA before founder');
+        if (id === '#organisations' && width <= 800) check(box(id + ' .biz-founder').bottom <= action.top + 1, id + ' CTA before founder');
         check(action.height >= 44 && box(id + ' .biz-demo').height >= 44, id + ' tap target');
         get(id).scrollIntoView({behavior:'instant'});
         const trigger = get(id + ' .biz-demo');

@@ -12,13 +12,14 @@ const copy = {
     offer: "I help IT and service teams test one AI workflow before launch. You get a report showing what passed, what failed and what to fix first.",
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
     experience: "I build and test AI access controls. I’ve spent over a decade leading businesses and teams, including a team of 45+ in Finland’s public sector.",
-    lead: "“Is weekend support included?” We check whether your AI can cite the right contract without revealing another client’s rates.",
+    lead: "For a weekend support request, I test whether AI can cite the right contract without revealing another client’s rates.",
     demo: "See a sample access report",
+    servicesTitle: "Business services", planner: "Plan a workflow",
     services: [
-      ['Secure AI automation', 'AI drafts a reply. An authorised colleague checks and sends it. We measure time and cost per enquiry, including review.', 'See the quote approval workflow'],
-      ['AI governance and vendor reviews', 'A vendor wants access to your entire inbox. Get a written review of the risks, the access it needs and who should sign off.', 'Get a quote for a review'],
-      ['AI assistants for internal documents', 'Could an assistant show someone a file they cannot open directly? We test with fictional client data and document the results.', 'Explore custom AI agents'],
-      ['Cybersecurity and cloud', 'Your assistant needs to read orders. Can it delete them too? We restrict access to reading and check encryption and activity logs.', 'Explore cloud security']
+      ["Secure AI automation", "Prepare a quote from an enquiry and send it to a colleague for approval.", "See the quote workflow"],
+      ["AI governance", "Review a supplier’s access and document who approves it.", "Request a review"],
+      ["Internal AI assistants", "Find the right procedure in documents the employee can read.", "Explore AI assistants"],
+      ["Cloud security", "Limit AI to read-only access and check activity logs.", "Explore cloud security"]
     ],
     call: "Plan an AI access test · Free 20-min call",
     partner: "For IT providers"
@@ -29,13 +30,14 @@ const copy = {
     offer: "אני בודק עם צוותי שירות ו־IT תהליך עבודה אחד לפני השקת עוזר ה־AI. תקבלו דוח שמראה מה עבד, מה נכשל ומה כדאי לתקן קודם.",
     name: 'אריק אריאל רימון', role: 'מייסד SundAI',
     experience: "אני מפתח ובודק מנגנוני הרשאות למערכות AI. יש לי יותר מעשור של ניסיון עסקי, כולל ניהול צוות של יותר מ־45 עובדים בשירות הציבורי בפינלנד.",
-    lead: "״האם התמיכה בסוף השבוע כלולה במחיר?״ נבדוק אם עוזר ה־AI שלכם מפנה לסעיף הנכון בחוזה בלי לחשוף תעריפים של לקוח אחר.",
+    lead: "כשלקוח שואל על תמיכה בסוף השבוע, אני בודק אם העוזר מפנה לסעיף הנכון בחוזה בלי לחשוף תעריפים של לקוח אחר.",
     demo: "לדוח בדיקת הרשאות לדוגמה",
+    servicesTitle: "שירותים לארגונים", planner: "לתכנון תהליך עבודה (באנגלית)",
     services: [
-      ['אוטומציה מאובטחת', 'ה־AI מכין טיוטת תשובה ללקוח. נציג מוסמך בודק ושולח אותה. נמדוד זמן ועלות לכל פנייה, כולל הבדיקה.', 'כך מכינים הצעת מחיר לאישור'],
-      ['ממשל AI ובדיקת ספקים', 'ספק מבקש גישה לכל תיבת הדואר. תקבלו הערכת סיכונים בכתב והמלצה לאיזה מידע לתת גישה ומי צריך לאשר אותה.', 'לקבלת הצעת מחיר לבדיקה'],
-      ['עוזרי AI לידע ארגוני', 'האם העוזר יכול להציג לעובד מסמך שאין לו הרשאה לפתוח? נבדוק זאת בעזרת נתוני דמה ונתעד את התוצאות.', 'לפיתוח סוכני AI מותאמים'],
-      ['סייבר ואבטחת ענן', 'העוזר צריך לקרוא הזמנות. האם הוא יכול גם למחוק אותן? נגדיר גישה לקריאה בלבד ונבדוק את ההצפנה ואת תיעוד הפעולות.', 'לבדיקת אבטחת הענן']
+      ["אוטומציה מאובטחת", "הכנת הצעת מחיר מפניית לקוח והעברתה לאישור לפני השליחה.", "לדוגמה של הצעת מחיר"],
+      ["ממשל AI ובדיקת ספקים", "בדיקת הגישה שספק מבקש ותיעוד הגורם שמאשר אותה.", "להצעת מחיר לבדיקה"],
+      ["עוזרי AI לידע ארגוני", "איתור הנוהל הנכון במסמכים שהעובד רשאי לקרוא.", "להיכרות עם עוזרי AI"],
+      ["אבטחת ענן", "הגבלת הגישה של העוזר לקריאה בלבד ובדיקת יומן הפעולות.", "לשירותי אבטחת ענן"]
     ],
     call: "שיחת תכנון לבדיקת הרשאות · 20 דקות חינם",
     partner: "לספקי IT"
@@ -46,13 +48,14 @@ const copy = {
     offer: "Jag testar ett AI-flöde med ert it- eller serviceteam före lansering. Rapporten visar vad som fungerade, vad som brast och vad ni bör åtgärda först.",
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
     experience: "Jag utvecklar och testar behörighetskontroller för AI. Jag har över tio års erfarenhet av företagande och har lett en enhet med fler än 45 medarbetare i Finlands offentliga sektor.",
-    lead: "”Ingår support på helgerna?” Vi testar om er AI-assistent kan hänvisa till rätt avsnitt i avtalet utan att visa en annan kunds priser.",
+    lead: "När en kund frågar om helgsupport testar jag om AI hänvisar till rätt avsnitt i avtalet utan att visa en annan kunds priser.",
     demo: "Se ett exempel på en testrapport",
+    servicesTitle: "Tjänster för företag", planner: "Planera ett arbetsflöde",
     services: [
-      ['Säker AI-automatisering', 'AI skriver ett svarsutkast. En behörig medarbetare granskar och skickar det. Vi mäter tid och kostnad per ärende, inklusive granskningen.', 'Så kan ni granska och godkänna offerter'],
-      ['AI-styrning och leverantörer', 'En leverantör vill läsa hela inkorgen. Ni får en skriftlig riskbedömning och ett förslag på vilken åtkomst ni bör ge och vem som ska godkänna den.', 'Begär offert på en granskning'],
-      ['AI för interna dokument', 'Kan AI visa en fil som du saknar behörighet att läsa? Vi testar med fiktiva kunduppgifter och dokumenterar resultatet.', 'Utforska anpassade AI-agenter'],
-      ['Cybersäkerhet i molnet', 'Assistenten ska kunna läsa beställningar. Kan den också radera dem? Vi ger den bara läsbehörighet och granskar kryptering och loggar.', 'Läs om molnsäkerhet']
+      ["Säker AI-automatisering", "Skapa ett offertutkast från en förfrågan och låt en kollega godkänna det.", "Se hur offerten godkänns"],
+      ["AI-styrning", "Granska leverantörens åtkomst och dokumentera vem som godkänner den.", "Begär offert på en granskning"],
+      ["Interna AI-assistenter", "Hitta rätt rutin i dokument som medarbetaren får läsa.", "Utforska AI-assistenter"],
+      ["Molnsäkerhet", "Ge AI enbart läsbehörighet och kontrollera aktivitetsloggarna.", "Läs om molnsäkerhet"]
     ],
     call: "Planera ett behörighetstest · Gratis samtal (20 min)",
     partner: "För it-leverantörer"
@@ -63,13 +66,14 @@ const copy = {
     offer: "Jeg tester én arbejdsgang med AI sammen med jeres it- eller serviceteam før lancering. Rapporten viser, hvad der virkede, hvad der gik galt, og hvad I bør rette først.",
     name: 'Eric Ariel Rimón', role: 'Stifter af SundAI',
     experience: "Jeg udvikler og tester adgangskontrol til AI. Jeg har over ti års erfaring med at lede virksomheder og har ledet et team på over 45 medarbejdere i den offentlige sektor i Finland.",
-    lead: "”Er support i weekenden med i prisen?” Vi tester, om jeres AI-assistent kan henvise til det rigtige sted i aftalen uden at vise en anden kundes priser.",
+    lead: "Når en kunde spørger om weekendsupport, tester jeg, om AI henviser til det rette afsnit i aftalen uden at vise en anden kundes priser.",
     demo: "Se et eksempel på en testrapport",
+    servicesTitle: "Ydelser til virksomheder", planner: "Planlæg en arbejdsgang",
     services: [
-      ['Sikker AI-automatisering', 'AI skriver et udkast til et svar. En medarbejder med de rette rettigheder tjekker og sender det. Vi måler tid og pris pr. sag inklusive kontrol.', 'Se, hvordan I kan godkende tilbud'],
-      ['AI-styring og leverandører', 'En leverandør vil læse hele indbakken. I får en skriftlig risikovurdering og et forslag til, hvilken adgang I bør give, og hvem der skal godkende den.', 'Få et tilbud på en vurdering'],
-      ['AI til interne dokumenter', 'Kan AI vise dig en fil, du ikke har adgang til? Vi afprøver det med fiktive kundedata og dokumenterer resultatet.', 'Se skræddersyede AI-agenter'],
-      ['Cybersikkerhed i skyen', 'Assistenten skal kunne læse ordrer. Kan den også slette dem? Vi giver den kun læseadgang og tjekker kryptering og adgangslogge.', 'Læs om sikkerhed i skyen']
+      ["Sikker AI-automatisering", "Lav et tilbud ud fra en forespørgsel, og få det godkendt af en kollega.", "Se, hvordan tilbuddet godkendes"],
+      ["AI-styring", "Gennemgå leverandørens adgang, og dokumentér, hvem der godkender den.", "Få et tilbud på en gennemgang"],
+      ["Interne AI-assistenter", "Find den rette vejledning i dokumenter, som medarbejderen må læse.", "Udforsk AI-assistenter"],
+      ["Cloudsikkerhed", "Giv kun AI læseadgang, og gennemgå aktivitetsloggene.", "Læs om cloudsikkerhed"]
     ],
     call: "Planlæg en adgangstest · Gratis samtale (20 min.)",
     partner: "For it-leverandører"
@@ -83,11 +87,11 @@ const icons = {
   'private-ai-agents-rag': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14a2 2 0 0 1 2 2v8H9l-6 4V4Zm5 4h6m-6 3h4m1 7h4l4 3V9"/></svg>'
 };
 
-function offerHeading(c, id, call) {
+function offerHeading(c, call) {
   return `<header class="biz-heading">
   <div class="biz-question">
     <p class="biz-category">${c.category}</p>
-    <h2 id="${id}">${c.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
+    <h2 id="biz-title">${c.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
     <p class="biz-offer">${c.offer}</p>
   </div>
   <div class="biz-founder">
@@ -105,12 +109,14 @@ function offerHeading(c, id, call) {
   </div>
   <div class="biz-actions">
     <a class="fr-action" href="${call}">${c.call}</a>
-    ${c.partner ? `<a class="biz-partner" href="#it-providers">${c.partner}</a>` : ''}
+    <a class="biz-partner" href="#it-providers">${c.partner}</a>
   </div>
 </header>`;
 }
 
-export function businessSection(locale, base) {
+export function businessSection(locale, base, providerArt) {
+  const plannerLang = locale === 'he' ? 'en' : locale;
+  const plannerPath = {en:'tools/project-brief', sv:'sv/tjanster', da:'da/ydelser'}[plannerLang];
   const c = copy[locale];
   const cards = c.services.map(([name, example, result], i) => {
     const slug = serviceSlugs[i];
@@ -129,12 +135,16 @@ export function businessSection(locale, base) {
   return `<div class="pc-sections pc-business">
     <section class="pc-catalogue" id="organisations" aria-labelledby="biz-title">
       <div class="pc-wrap">
-        ${offerHeading(c, 'biz-title', callUrl(locale, 'organisations', 'service'))}
+        ${offerHeading(c, callUrl(locale, 'organisations', 'service'))}
+        <div class="biz-services-head">
+          <h2 id="services-title">${c.servicesTitle}</h2>
+          <a href="https://sundaibot.com/${plannerPath}/secure-ai-automation/#planner" hreflang="${plannerLang}">${c.planner}</a>
+        </div>
+        <div class="biz-grid" role="group" aria-labelledby="services-title">${cards.join('')}</div>
         ${workflowExamples(locale)}
-        <div class="biz-grid">${cards.join('')}</div>
       </div>
     </section>
-    ${providerCollaboration(locale, c, offerHeading)}
+    ${providerCollaboration(locale, c, providerArt)}
     ${accessReport(locale)}
   </div>`;
 }

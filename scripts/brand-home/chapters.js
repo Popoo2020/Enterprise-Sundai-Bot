@@ -20,10 +20,11 @@
 (() => {
   const examples = document.getElementById('examples');
   const header = document.querySelector('.fr-header');
-  if (!examples || !header) return;
+  const library = examples?.querySelector('.biz-library');
+  if (!library || !header) return;
 
   const cases = [...examples.querySelectorAll('details.biz-case[id]')];
-  const sections = [...document.querySelectorAll('main section[id], main aside[id], #examples')].reverse();
+  const sections = [...document.querySelectorAll('main section[id]:not(#evidence), main aside[id], #examples')].reverse();
   let latest, selected;
   for (const item of cases) {
     item.addEventListener('toggle', () => {
@@ -48,28 +49,37 @@
     });
   }
 
-  // Let native fragment navigation handle scrolling, focus and history.
-  function openLinkedCase() {
-    const item = cases.find(el => '#' + el.id === location.hash);
+  // Open both levels before native fragment scrolling, including repeated links.
+  function openLinkedCase(hash) {
+    const target = hash === '#evidence' ? '#example-onboarding' : hash;
+    const item = cases.find(el => '#' + el.id === target);
     selected = item;
+    if (item || target === '#examples') library.open = true;
     if (item) item.open = true;
   }
-  openLinkedCase();
-  window.addEventListener('hashchange', openLinkedCase);
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    openLinkedCase(link.hash);
+  });
+  openLinkedCase(location.hash);
+  window.addEventListener('hashchange', () => openLinkedCase(location.hash));
+  library.addEventListener('toggle', () => { if (!library.open) release(); });
 
   function readingContext() {
-    if (selected?.open) return selected;
+    if (library.open && selected?.open) return selected;
     const top = header.getBoundingClientRect().bottom;
     const visible = item => {
       const rect = item.getBoundingClientRect();
       return rect.bottom > top && rect.top < window.innerHeight;
     };
-    if (latest?.open && visible(latest)) return latest;
-    const open = cases.find(item => item.open && visible(item));
+    if (library.open && latest?.open && visible(latest)) return latest;
+    const open = library.open && cases.find(item => item.open && visible(item));
     if (open) return open;
     // Prefer a nested section once it reaches the upper part of the page.
     const line = top + (window.innerHeight - top) * 0.25;
     return sections.find(section => {
+      if (section === examples && !library.open) return false;
       const rect = section.getBoundingClientRect();
       return rect.top <= line && rect.bottom > line;
     });
