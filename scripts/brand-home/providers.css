@@ -1,22 +1,35 @@
 .msp-section{background:#fff;color:#171820}
-.msp-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(2rem,5vw,4.5rem);padding-block:clamp(2.5rem,4vw,4rem);border-top:1px solid #dee1ec}
-.msp-copy h2{font-size:clamp(1.8rem,3vw,3.1rem);font-weight:600;line-height:1.09;letter-spacing:-.045em;text-wrap:balance}
-.msp-copy p,.msp-exercise dd{color:#454855;font-size:1rem;line-height:1.55;text-wrap:pretty}
-.msp-copy h2+p{margin-block-start:.875rem;max-width:60ch}
-.pc-sections .msp-call{display:inline-flex;align-items:center;margin-block-start:.6rem;min-height:44px;color:var(--brand-ink,#243d99);font-weight:600;text-decoration:underline;text-underline-offset:.22em}
-.msp-call:hover{color:var(--brand-hover)}
-.msp-practice h3{font-size:1.2rem;line-height:1.35;font-weight:600;letter-spacing:-.015em}
-.msp-exercises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.9rem 0 0}
-.msp-exercise{border:1px solid #dadde8;border-radius:14px;padding:clamp(1rem,1.4vw,1.4rem);background:#fff;overflow-wrap:anywhere;hyphens:auto}
-.msp-exercise dt{font-size:1.1rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
-.msp-exercise dd{margin:.5rem 0 0}
-[dir=rtl] .msp-copy h2{letter-spacing:-.024em}
+.msp-inner{padding-block:clamp(2.5rem,4vw,4rem);border-top:1px solid #dee1ec}
+.msp-practice{border-block-start:1px solid #dee1ec;padding-block-start:clamp(1.5rem,2.5vw,2.25rem)}
+.msp-practice h3{font-size:clamp(1.35rem,2vw,1.85rem);line-height:1.2;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.msp-exercises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0 0}
+.msp-exercise{border:1px solid #dadde8;border-radius:14px;padding:clamp(1rem,1.6vw,1.5rem);background:#fff;overflow-wrap:anywhere;hyphens:auto}
+.msp-exercise dt{font-size:1.15rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.msp-exercise dd{margin:.5rem 0 0;color:#454855;font-size:1rem;line-height:1.55;text-wrap:pretty}
 [dir=rtl] :is(.msp-practice h3,.msp-exercise dt){letter-spacing:normal}
-@media(max-width:1000px){
-  .msp-inner{grid-template-columns:minmax(0,1fr);gap:1.5rem}
-  .msp-copy h2+p{max-width:72ch}
-}
-@media(max-width:580px){
-  .msp-exercises{grid-template-columns:1fr;gap:.75rem}
-  .msp-inner{gap:1.25rem}
+@media(max-width:650px){.msp-exercises{grid-template-columns:1fr;gap:.75rem}}
+
+html:has(.access-report[open]){overflow:hidden}
+.access-report{--inset:clamp(1rem,3vw,2rem);margin:auto;border:0;border-radius:16px;width:min(45rem,100% - 1.25rem);max-width:none;max-height:90vh;max-height:90dvh;padding:0;color:#141518;background:#fff;overscroll-behavior:contain;box-shadow:0 15px 60px #03081738}
+.access-report:not([open]){display:none}
+.access-report::backdrop{background:rgba(10,14,26,.62)}
+.access-head{position:sticky;inset-block-start:0;display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#fff;border-bottom:1px solid #dee1ec;padding:.85rem var(--inset);z-index:1}
+.access-head h2{font-size:clamp(1.2rem,4vw,1.8rem);font-weight:600;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.access-head button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#f1f4fc;font-weight:400;color:var(--brand-ink);font-size:1.65rem;line-height:1;cursor:pointer}
+.access-head button:hover{background:var(--brand-pale)}
+.access-body{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.15rem var(--inset);font-size:1rem;line-height:1.48;color:#34363e}
+.access-body table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:start;font-size:.97rem;line-height:1.35}
+.access-body th,.access-body td{padding:.55rem .3rem;border-block-end:1px solid #d9dce5;overflow-wrap:anywhere;hyphens:auto;text-align:start}
+.access-body th:first-child{width:46%;padding-inline-start:0}
+.access-body tbody th{font-weight:400}
+.access-body thead th{color:var(--brand-ink);font-weight:600}
+.access-changed td{font-weight:600;color:#a23814}
+.access-changed td:last-child{color:#006452}
+.access-body .access-scope{font-size:.94rem;background:#f1f5ff;border-inline-start:3px solid var(--brand-blue);padding:.75rem 1rem}
+.pc-business .access-body a{width:fit-content;display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:520px){
+  .access-body table{font-size:.9rem}
+  .access-body th:first-child{width:42%}
+  .access-body th,.access-body td{padding:.5rem .2rem}
+  .access-head{padding-block:.6rem}
 }

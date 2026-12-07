@@ -110,12 +110,13 @@
 .pc-business section[id],.pc-sections .pc-proof[id]{scroll-margin-top:0}
 .pc-business .pc-catalogue{padding-block:clamp(2.5rem,4.5vw,4.5rem) clamp(2.5rem,4vw,4rem)}
 .biz-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;column-gap:clamp(2rem,4vw,4rem);row-gap:1.25rem;margin-block-end:clamp(2rem,3.4vw,3.25rem)}
-.biz-question{align-self:end}
+.biz-question{align-self:end;container-type:inline-size}
+.biz-question .biz-offer{margin-block-start:1rem;font-size:clamp(1rem,1.28vw,1.125rem);line-height:1.48;color:#34363e;text-wrap:pretty;max-width:62ch}
 .biz-actions{grid-area:2/1;align-self:start}
 .biz-founder{grid-area:1/2/3/3}
 .biz-question .biz-category{border-inline-start:3px solid var(--brand-blue);padding-inline-start:.75rem;font-weight:600;color:var(--brand-ink);line-height:1.4;margin-block-end:1.15rem;text-wrap:balance}
-.biz-heading h2{font-size:clamp(2.75rem,4.55vw,4.35rem);font-weight:600;line-height:1.08;letter-spacing:-.04em}
-.biz-heading h2 span{display:block;text-wrap:balance}
+.biz-heading h2{font-size:clamp(1.55rem,3.5vw,3.125rem);font-size:clamp(1.55rem,8.75cqi,3.25rem);font-weight:650;line-height:1.08;letter-spacing:-.042em}
+.biz-heading h2 span{display:block;text-wrap:balance;overflow-wrap:break-word}
 .biz-founder{display:grid;grid-template-columns:clamp(8rem,11vw,9.75rem) minmax(0,1fr);column-gap:clamp(1rem,1.8vw,1.6rem);row-gap:.65rem;align-items:start}
 .biz-founder img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 36%;border-radius:14px;grid-row:1/3;background:#f0eeec}
 .biz-identity h3{font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.14;letter-spacing:-.03em;font-weight:600}
@@ -151,16 +152,14 @@
 @media(max-width:1100px){
   .biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .biz-grid .biz-result{min-height:0}
-  .biz-founder{grid-template-columns:7.25rem minmax(0,1fr);align-items:center}
+  .biz-founder{grid-template-columns:7.25rem minmax(0,1fr);align-items:start}
   .biz-founder img{grid-row:1}
   .biz-founder .biz-lead,.pc-business .biz-demo{grid-column:1/-1}
   .biz-heading{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
-  .biz-heading h2{font-size:clamp(2.15rem,4.35vw,3.1rem)}
 }
 @media(max-width:800px){
   .biz-heading{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .biz-heading :is(.biz-founder,.biz-actions){grid-area:auto}
-  .biz-heading h2{font-size:clamp(2.1rem,9.25vw,3.6rem)}
   .biz-question .biz-category{font-size:.95rem;margin-block-end:.9rem}
   .biz-founder{grid-template-columns:8rem minmax(0,1fr);row-gap:.75rem}
   .biz-founder img{grid-row:1/3}
@@ -184,7 +183,6 @@
   .biz-identity h3{font-size:1.3rem}
   .biz-identity .biz-experience{font-size:.96rem}
   .biz-lead{font-size:1rem}
-  .biz-heading h2{font-size:clamp(1.9rem,9.1vw,3rem)}
   .biz-question .biz-category{text-wrap:pretty}
 }
 .pc-courses header p.biz-language{margin-block-start:1rem}
@@ -233,4 +231,15 @@
   .biz-heading .biz-actions{row-gap:.125rem}
   .biz-examples .biz-intro{font-size:1rem}
   .biz-case summary strong{font-size:1.1rem}
+}
+
+
+/* Match the portrait to the name on narrow screens and keep the bio at full reading width. */
+@media(max-width:520px),(min-width:801px) and (max-width:980px){
+  .biz-founder{grid-template-columns:clamp(4.5rem,21vw,5.75rem) minmax(0,1fr);row-gap:0;align-items:start}
+  .biz-founder img{grid-row:1/3;align-self:center}
+  .biz-identity{display:contents}
+  .biz-identity h3{align-self:end}
+  .biz-identity .biz-experience,.biz-founder .biz-lead{grid-column:1/-1;margin-block-start:.8rem;font-size:1rem;line-height:1.48}
+  .pc-business .biz-demo{margin-block-start:.2rem}
 }

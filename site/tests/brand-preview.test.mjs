@@ -577,8 +577,14 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
-    assert.ok(founder.includes('Microsoft Sentinel'), lang + ' lead with verifiable IT work');
-    assert.ok(hrefs(founder).some(href => /^https:\/\/github\.com\/Popoo2020\/Sentinel-AI-AutoTriage\/blob\/[0-9a-f]{40}\/tests\/test_auto_triage\.py#L102-L165$/.test(href)), lang + ' direct comparison of approval tests');
+    const reportUrl = '/assets/brand-home/SundAI_Access_Test.pdf';
+    assert.ok(founder.includes('45') && hrefs(founder).includes(reportUrl), lang + ' founder evidence and printable report');
+    assert.equal((await readFile(publicFile(reportUrl))).toString('ascii', 0, 5), '%PDF-');
+    const report = page.match(/<dialog id="access-report"[\s\S]*?<\/dialog>/)?.[0];
+    assert.equal(report?.match(/<th scope="row">/g)?.length, 7, lang + ' seven access scenarios');
+    assert.equal(report?.match(/class="access-changed"/g)?.length, 3, lang + ' two cross-client requests and one unknown document');
+    assert.equal(page.match(/aria-controls="access-report"/g)?.length, 2, lang + ' report available from both routes');
+    assert.ok(page.match(/id="example-incidents">([\s\S]*?)<\/details>/)?.[1].includes('Sentinel-AI-AutoTriage'), lang + ' keep Sentinel in the incident example');
     assert.doesNotMatch(founder, /Pizza|restaurant|restaurang|מסעדה/i);
     const approvalCase = page.match(/id="example-approvals">([\s\S]*?)<\/details>/)?.[1];
     assert.ok(hrefs(approvalCase).includes('https://github.com/Popoo2020/Secure-Agent-Control-Plane'), lang + ' agent approval evidence');
@@ -590,6 +596,9 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
       assert.ok(image.length < 50000, 'lightweight portrait');
     }
     const partners = page.match(/<section id="it-providers"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(hrefs(partners).includes(reportUrl) && !hrefs(partners).includes('#it-providers'), lang + ' provider report without a self-link');
+    assert.ok(page.includes(({en:'Answer clients faster.', he:'עונים ללקוחות מהר יותר.', sv:'Svara kunderna snabbare.', da:'Svar kunderne hurtigere.'})[lang]));
+    assert.ok(partners.includes(({en:'another client’s contract?', he:'לחשוף חוזה של לקוח אחר?', sv:'en annan kunds avtal?', da:'en anden kundes aftale?'})[lang]));
     assert.equal(partners?.match(/class="msp-exercise"/g)?.length, 2, lang);
     assert.ok(hrefs(partners).includes(routeFor(lang, 'intro-call') + '?topic=it-provider&via=partner'), lang);
     assert.ok(hrefs(page).includes(routeFor(lang, 'intro-call') + '?topic=organisations&via=service'), lang);
