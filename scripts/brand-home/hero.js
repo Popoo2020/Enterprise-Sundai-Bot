@@ -8,22 +8,24 @@
     en:{
       pills:['AI for Schools','AI Governance','Private AI Assistants'], group:'Choose a demonstration', pause:'Pause automatic rotation', play:'Play automatic rotation',
       schoolTitle:'Outside the frame', question:'Is this balloon alone in the sky?', answer:'There’s a yellow balloon, too. Which detail changed your answer?', reveal:'Show the full photo', crop:'Back to the close-up', altCrop:'A close-up of a red and cream hot-air balloon.', altWide:'Two hot-air balloons, one red and cream and one yellow, above a rocky valley.',
-      review:'Review a decision',gov:['Access checked','Owner assigned','Decision recorded'],ragTitle:'Ask your knowledge',ragQuestion:'Who approves a refund?',ragSource:'Refund policy · §2',inspect:'Inspect source',source:'§2 · A manager approves exceptions.'
+      review:'Check AI access',gov:['Read access only','Manager approval','Decision logged'],ragTitle:'Ask your AI assistant',ragQuestion:'Who can approve a refund exception?',ragSource:'Refund policy · §2',inspect:'Check the source',source:'§2 · A manager approves exceptions.'
     },
     he:{
       pills:['AI לבתי ספר','ממשל AI ותקינה','עוזרי AI פרטיים'],group:'בחירת הדגמה',pause:'השהיית המעבר האוטומטי',play:'הפעלת המעבר האוטומטי',
         answer:'עכשיו רואים גם כדור פורח צהוב. מה בתמונה גרם לכם לחשוב אחרת?',  crop:'חזרה לתקריב',  altWide:'שני כדורים פורחים מעל עמק סלעי. אחד באדום ושמנת והשני צהוב.',
-      gov:['ההרשאה נבדקה','נקבע גורם אחראי','ההחלטה תועדה'],source:'סעיף 2 · מנהל מאשר חריגים.'
+      gov:['קריאה בלבד','אישור מנהל','ההחלטה תועדה'],source:'סעיף 2 · מנהל מאשר חריגים.'
     },
     sv:{
       pills:['AI för skolan','AI-styrning','Privata AI-assistenter'],group:'Välj demonstration',pause:'Pausa automatiskt byte',play:'Starta automatiskt byte',
       answer:'Nu syns en gul ballong också. Vilken detalj fick dig att tänka om?', crop:'Tillbaka till närbilden', altWide:'Två luftballonger över en klippig dal. Den ena är röd och gräddvit, den andra gul.',
-      review:'Granska ett beslut',gov:['Åtkomst kontrollerad','Ansvarig utsedd','Beslut dokumenterat'],ragTitle:'Fråga kunskapsstödet',ragQuestion:'Vem godkänner återköp?',ragSource:'Returpolicy · §2',inspect:'Kontrollera källan',source:'§2 · En chef godkänner undantag.'
+      review:'Granska AI:s åtkomst',ragTitle:'Fråga din AI-assistent',ragQuestion:'Vem godkänner undantag från returvillkoren?',ragSource:'Returvillkor · §2',inspect:'Kontrollera källan',
+      gov:['Endast läsbehörighet','Chefen godkänner','Beslutet loggas'],source:'§2 · En chef godkänner undantag.'
     },
     da:{
       pills:['AI i skolen','AI-governance','Private AI-assistenter'],group:'Vælg demonstration',pause:'Sæt automatisk skift på pause',play:'Start automatisk skift',
       answer:'Nu kan du også se en gul ballon. Hvilken detalje ændrede dit svar?', crop:'Tilbage til nærbilledet', altWide:'To luftballoner over en klippedal. Den ene er rød og cremefarvet, den anden gul.',
-      review:'Gennemgå en beslutning',gov:['Adgang kontrolleret','Ansvarlig udpeget','Beslutning registreret'],ragTitle:'Spørg din AI-assistent',ragQuestion:'Hvem godkender en refundering?',ragSource:'Returpolitik · §2',inspect:'Undersøg kilden',source:'§2 · En leder godkender undtagelser.'
+      review:'Tjek AI-adgang',ragTitle:'Spørg din AI-assistent',ragQuestion:'Hvem godkender undtagelser fra returreglerne?',ragSource:'Returregler · §2',inspect:'Tjek kilden',
+      gov:['Kun læseadgang','Lederen godkender','Beslutningen logges'],source:'§2 · En leder godkender undtagelser.'
     }
   };
   for (const element of art.querySelectorAll('[data-he-key]')) {
@@ -32,20 +34,23 @@
       if (value) words[code][element.dataset.heKey] = value;
     }
   }
-  let language = 'en', current = 0, elapsed = 0, last = 0, frame = 0, onScreen = !('IntersectionObserver' in window), hover = false, focus = false;
+  // Preserve the scene IDs used by the artwork. Start with the visible server-rendered panel.
+  const demos = Array.from(art.querySelectorAll('[data-demo]'));
+  const first = demos.findIndex(demo => !demo.hidden);
+  let language = 'en', current = first, elapsed = 0, last = 0, frame = 0, onScreen = !('IntersectionObserver' in window), hover = false, focus = false;
   let photoRevealed = false, govStep = -1, sourceOpen = false;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduced.matches;
   const interval = 6800;
   const pills = [];
-  const demos = Array.from(art.querySelectorAll('[data-demo]'));
   controls.setAttribute('role','group');
-  for (let i=0; i<3; i++) {
+  for (let step=0; step<demos.length; step++) {
+    const i=(first+step)%demos.length;
     const b=document.createElement('button');
     b.type='button'; b.className='sd-pill'; b.setAttribute('aria-controls', demos[i].id);
     b.innerHTML='<span class="sd-star" aria-hidden="true"></span><span></span>';
     b.addEventListener('click',()=>{paused=true; switchTo(i);});
-    controls.append(b); pills.push(b);
+    controls.append(b); pills[i]=b;
   }
   const pause = document.createElement('button');
   pause.type='button'; pause.className='sd-pause';
@@ -141,6 +146,8 @@
     msg('frame-action').textContent = photoRevealed ? w.crop : w.reveal;
     selection('[data-reveal-frame]').setAttribute('aria-expanded', String(photoRevealed));
     msg('gov-msg').textContent=govStep<0?w.review:w.gov[govStep];
+    const progress = selection('[data-gov-step]');
+    if (progress) progress.textContent=govStep<0?'+':(govStep+1)+'/'+w.gov.length;
     demos[2].toggleAttribute('data-inspected', sourceOpen);
     selection('.sd-source-reserve').textContent = w.source;
     msg('source-msg').textContent=sourceOpen?w.source:w.inspect;
@@ -149,7 +156,7 @@
   function renderControls(){
     const w=words[language];
     controls.setAttribute('aria-label',w.group);
-    for(let i=0;i<3;i++){
+    for(let i=0;i<demos.length;i++){
       pills[i].lastElementChild.textContent=w.pills[i];
       pills[i].setAttribute('aria-pressed',String(i===current));
       pills[i].style.setProperty('--ratio',String(i===current?(paused ? 1 : Math.max(.07,elapsed/interval)):0));
@@ -171,7 +178,7 @@
     frame=0;
     if(!canRotate())return;
     if(last)elapsed+=Math.min(125,now-last);last=now;
-    if(elapsed>=interval){switchTo((current+1)%3);return}
+    if(elapsed>=interval){switchTo((current+1)%demos.length);return}
     pills[current].style.setProperty('--ratio',String(Math.max(.07,elapsed/interval)));
     schedule();
   }

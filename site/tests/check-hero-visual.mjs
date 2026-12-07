@@ -24,8 +24,13 @@ for (const lang of ['en', 'he', 'sv', 'da']) {
   const home = renderHome(lang);
   const governance = home.slice(home.indexOf('id="sd-demo-governance"'), home.indexOf('id="sd-demo-assistant"'));
   assert.match(governance, /class="sd-character sd-gov-mark" aria-hidden="true" data-motion="\/brand\/crew\/v2\/mark-motion\.webp"/);
-  assert.match(governance, /<img data-poster="\/brand\/crew\/v2\/mark\.webp" alt=""/);
+  assert.match(home, /id="sd-hero-art"[^>]*data-scene="1"/);
+  assert.match(home, /id="sd-demo-school"[^>]*\bhidden\b/);
+  assert.match(home, /id="sd-demo-assistant"[^>]*\bhidden\b/);
+  assert.doesNotMatch(governance, /^id="sd-demo-governance"[^>]*\bhidden\b/);
+  assert.match(governance, /<img src="\/brand\/crew\/v2\/mark\.webp"[^>]+fetchpriority="high"[^>]+alt=""/);
   assert.match(governance, /<button[^>]* data-governance>/);
-  assert.doesNotMatch(governance, /\bsrc="[^"]*(?:mark|mark-motion)\.webp"/, lang + ' inactive scene must not download the portrait');
+  assert.doesNotMatch(home, /\bsrc="[^"]*-motion\.webp"/, lang + ' animations must wait for motion preferences');
+  assert.doesNotMatch(home.slice(home.indexOf('id="sd-demo-assistant"'), home.indexOf('</section>', home.indexOf('id="sd-demo-assistant"'))), /\bsrc="[^"]*(?:mark|bot)\.webp"/, lang + ' inactive assistant portraits wait for interaction');
 }
 console.log('Static hero QA passed for the legacy homepage and the governance demonstration in all four brand-site languages.');

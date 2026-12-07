@@ -25,9 +25,9 @@ const copy = {
     discuss: "Discuss this task",
     items: {
       "onboarding": [
-        "What gets missed between shifts?",
+        "Do new hires ask the same questions?",
         "At Ariel’s Pizza, I connected shifts and daily tasks to WhatsApp. New staff could ask the AI assistant how to do a job.",
-        "In a warehouse, the next shift could see unfinished stock checks and refer exceptions to the supervisor.",
+        "In a warehouse, a new hire could ask how to check stock, follow the approved steps and flag a discrepancy for a supervisor.",
         "Missed tasks and calls to a supervisor per shift."
       ],
       "enquiries": [
@@ -84,9 +84,9 @@ const copy = {
     discuss: "לשיחה על המשימה",
     items: {
       "onboarding": [
-        "מה נופל בין המשמרות?",
+        "עובדים חדשים חוזרים על אותן שאלות?",
         "במסעדה שלי, Ariel’s Pizza, חיברתי את סידור העבודה והמשימות היומיות ל־WhatsApp. עובדים חדשים יכלו לשאול את עוזר ה־AI איך לבצע משימה.",
-        "במחסן, למשל, אפשר להציג למשמרת הבאה אילו בדיקות מלאי נשארו פתוחות ולהעביר חריגים לאחראי.",
+        "במחסן, למשל, עובד חדש יוכל לשאול איך סופרים מלאי, לקבל את ההנחיות שאישרתם ולדווח לאחראי על פער בכמויות.",
         "מספר המשימות שהתפספסו והפניות לאחראי בכל משמרת."
       ],
       "enquiries": [
@@ -114,7 +114,7 @@ const copy = {
         "זמן עד להחלטה ראשונה שנבדקה ומספר האירועים שנפתחו מחדש."
       ],
       "access": [
-        "העובד עבר תפקיד. מה נשאר פתוח?",
+        "אילו הרשאות נשארו אחרי מעבר תפקיד?",
         "בסימולציה שבניתי, כשל בהסרת הרשאה אחת עצר מתן שלוש הרשאות חדשות.",
         "כשעובד עובר מתפעול לכספים, אפשר לבדוק אילו הרשאות נשארו לו ב־Microsoft Entra, ב־AWS וב־Google Cloud לפני שנותנים לו גישה חדשה.",
         "מספר ההרשאות הישנות שנותרו פעילות אחרי המעבר."
@@ -143,9 +143,9 @@ const copy = {
     discuss: "Prata om uppgiften",
     items: {
       "onboarding": [
-        "Får arbetsledaren samma frågor varje pass?",
+        "Får ni samma frågor från nyanställda?",
         "På min restaurang Ariel’s Pizza kopplade jag schemat och arbetsuppgifterna till WhatsApp. Nyanställda kunde fråga AI-assistenten om våra rutiner.",
-        "I butik eller lager skulle personalen kunna få en daglig checklista och arbetsledaren en lista över avvikelser.",
+        "På ett lager kan en nyanställd fråga hur inventeringen går till, följa era rutiner och rapportera avvikelser till arbetsledaren.",
         "Avbrott för arbetsledaren per pass och missade uppgifter."
       ],
       "enquiries": [
@@ -194,7 +194,7 @@ const copy = {
   },
   da: {
     heading: "Hvad tager tid i jeres hverdag?",
-    intro: "Vælg en opgave, og se, hvad jeg har bygget, og hvad vi kunne måle hos jer.",
+    intro: "Vælg en opgave. Se, hvad jeg har bygget, og hvad vi kan måle hos jer.",
     measure: "Det kan vi måle",
     source: "Se projektet",
     language: "på engelsk",
@@ -202,9 +202,9 @@ const copy = {
     discuss: "Tal om opgaven",
     items: {
       "onboarding": [
-        "Gentager vagtlederen de samme instruktioner?",
+        "Stiller nyansatte de samme spørgsmål?",
         "På min restaurant Ariel’s Pizza koblede jeg vagtplanen og arbejdsopgaverne til WhatsApp. Nye medarbejdere kunne spørge AI-assistenten om vores rutiner.",
-        "I butikken eller på lageret kunne personalet få en daglig tjekliste og lederen besked om afvigelser.",
+        "På et lager kan en ny medarbejder spørge, hvordan man tæller varer, følge jeres vejledning og melde afvigelser til den ansvarlige.",
         "Afbrydelser pr. vagt for vagtlederen og antal glemte opgaver."
       ],
       "enquiries": [
@@ -220,7 +220,7 @@ const copy = {
         "Dækningsbidrag pr. ordre og antal dobbeltbestillinger."
       ],
       "briefings": [
-        "Hvem samler morgenens overblik?",
+        "Hvem laver morgenrapporten?",
         "Til Denmark in 5 byggede jeg et forløb, der samler kildemateriale og sender den udgave, som redaktøren har godkendt.",
         "En teamleder kan samle vagtnoter i en morgenbriefing, tjekke kilderne og godkende teksten før udsendelse.",
         "Tid til forberedelse og antal rettelser efter udsendelse."
@@ -232,7 +232,7 @@ const copy = {
         "Tid til første beslutning efter gennemgang og antal genåbnede sager."
       ],
       "access": [
-        "Hvem har stadig adgang efter et jobskifte?",
+        "Hvem har stadig adgang efter et rolleskift?",
         "I min demo blev tre nye adgangsrettigheder blokeret, da en gammel ikke kunne fjernes.",
         "Når nogen skifter rolle eller stopper, kan vi tjekke adgangsrettigheder og godkendelser i Azure, AWS og Google Cloud.",
         "Antal rettigheder, der skulle være fjernet."

@@ -109,17 +109,20 @@
 /* The root already offsets the sticky navigation for fragment links. */
 .pc-business section[id],.pc-sections .pc-proof[id]{scroll-margin-top:0}
 .pc-business .pc-catalogue{padding-block:clamp(2.5rem,4.5vw,4.5rem) clamp(2.5rem,4vw,4rem)}
-.biz-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;gap:clamp(2rem,4vw,4rem);margin-block-end:clamp(2rem,3.4vw,3.25rem)}
+.biz-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;column-gap:clamp(2rem,4vw,4rem);row-gap:1.25rem;margin-block-end:clamp(2rem,3.4vw,3.25rem)}
+.biz-question{align-self:end}
+.biz-actions{grid-area:2/1;align-self:start}
+.biz-founder{grid-area:1/2/3/3}
 .biz-question .biz-category{border-inline-start:3px solid var(--brand-blue);padding-inline-start:.75rem;font-weight:600;color:var(--brand-ink);line-height:1.4;margin-block-end:1.15rem;text-wrap:balance}
 .biz-heading h2{font-size:clamp(2.75rem,4.55vw,4.35rem);font-weight:600;line-height:1.08;letter-spacing:-.04em}
 .biz-heading h2 span{display:block;text-wrap:balance}
-.biz-founder{display:grid;grid-template-columns:clamp(8rem,11vw,9.75rem) minmax(0,1fr);column-gap:clamp(1rem,1.8vw,1.6rem);row-gap:.875rem;align-items:start}
+.biz-founder{display:grid;grid-template-columns:clamp(8rem,11vw,9.75rem) minmax(0,1fr);column-gap:clamp(1rem,1.8vw,1.6rem);row-gap:.65rem;align-items:start}
 .biz-founder img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 36%;border-radius:14px;grid-row:1/3;background:#f0eeec}
 .biz-identity h3{font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.14;letter-spacing:-.03em;font-weight:600}
 .biz-identity .biz-role{color:var(--brand-ink);font-size:1rem;font-weight:600;line-height:1.4;margin-top:.2rem}
 .biz-identity .biz-experience{color:#454855;line-height:1.45;margin-top:.35rem;text-wrap:pretty}
 .biz-lead{font-size:1.0625rem;line-height:1.5;color:#34363e;text-wrap:pretty}
-.pc-business .biz-demo{grid-column:2;display:block;justify-self:start;line-height:1.45;font-weight:600;text-decoration:underline;text-underline-offset:.22em;color:var(--brand-ink);text-wrap:pretty}
+.pc-business .biz-demo{grid-column:2;display:block;padding-block:.5rem;min-height:44px;align-self:start;justify-self:start;line-height:1.45;font-weight:600;text-decoration:underline;text-underline-offset:.22em;color:var(--brand-ink);text-wrap:pretty}
 .biz-demo svg{width:.92em;height:.92em;vertical-align:-.1em}
 .biz-demo:lang(he) svg{transform:scaleX(-1)}
 .pc-business .biz-demo:hover,.pc-business .biz-result:hover{color:var(--brand-hover)}
@@ -131,7 +134,7 @@
 .biz-heading:lang(he) :is(h2,h3),.biz-grid:lang(he) h3{letter-spacing:-.02em;line-height:1.12}
 .biz-grid .biz-result{display:block;border-top:1px solid #dcdce3;margin-top:1.15rem;padding-top:.95rem;font-weight:600;font-size:1rem;line-height:1.38;color:var(--brand-ink);text-wrap:pretty}
 .biz-grid .pc-service:hover .biz-result,.biz-grid .pc-service:focus-within .biz-result{text-decoration:underline;text-underline-offset:.2em}
-.biz-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.4rem;margin-top:1.6rem}
+.biz-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.25rem}
 .pc-business .biz-actions .fr-action{color:#fff;white-space:normal;text-wrap:balance}
 .biz-agent-card{position:relative}
 .biz-agent-primary::after{content:"";position:absolute;inset:0;border-radius:14px}
@@ -155,7 +158,8 @@
   .biz-heading h2{font-size:clamp(2.15rem,4.35vw,3.1rem)}
 }
 @media(max-width:800px){
-  .biz-heading{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  .biz-heading{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .biz-heading :is(.biz-founder,.biz-actions){grid-area:auto}
   .biz-heading h2{font-size:clamp(2.1rem,9.25vw,3.6rem)}
   .biz-question .biz-category{font-size:.95rem;margin-block-end:.9rem}
   .biz-founder{grid-template-columns:8rem minmax(0,1fr);row-gap:.75rem}
@@ -203,7 +207,7 @@
 /* Native disclosures follow the course list, with one independent column per audience. */
 .pc-business .biz-partner,.biz-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:.22em}
 .pc-business .biz-partner:hover,.biz-links a:hover{color:var(--brand-hover)}
-.biz-heading .biz-actions{column-gap:1.35rem;row-gap:.25rem;margin-block-start:1.35rem}
+.biz-examples,.biz-case{scroll-margin-block-start:.65rem}
 .biz-examples{margin-block:clamp(2.25rem,4vw,4.5rem);border-block-start:1px solid #d9dce5;padding-block-start:clamp(1.75rem,3vw,3rem)}
 .biz-examples h3{font-size:clamp(1.75rem,2.9vw,2.75rem);line-height:1.12;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
 .biz-examples .biz-intro{font-size:1.05rem;line-height:1.5;margin-block-start:.65rem;color:#454855;text-wrap:pretty}
@@ -222,11 +226,11 @@
 @media(max-width:800px){
   .biz-groups{grid-template-columns:minmax(0,1fr)}
   .biz-case summary{min-height:3.625rem}
-  .biz-heading .biz-actions{margin-block-start:1rem}
 }
 @media(max-width:620px){
   .biz-heading .biz-actions{justify-content:center}
   .biz-heading{gap:1rem}
+  .biz-heading .biz-actions{row-gap:.125rem}
   .biz-examples .biz-intro{font-size:1rem}
   .biz-case summary strong{font-size:1.1rem}
 }

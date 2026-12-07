@@ -1,18 +1,18 @@
-<div id="sd-hero-art" class="sd-art" data-scene="0">
+<div id="sd-hero-art" class="sd-art" data-scene="1">
   <div class="sd-dots" aria-hidden="true"></div>
   <svg class="sd-art-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" focusable="false">
     <defs>
       <symbol id="sd-doc-icon" viewBox="0 0 24 24"><path d="M6.8 3.4h7.6l4 4v13.2H6.8z M14.2 3.8v4.1h4.1 M9.5 11.2h6.5m-6.5 3h6.5m-6.5 3h4.3" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     </defs>
   </svg>
-  <div class="sd-demo-frame" id="sd-demo-school" data-demo="0" data-view="crop" role="group">
+  <div class="sd-demo-frame" id="sd-demo-school" data-demo="0" data-view="crop" role="group" hidden>
     <div class="sd-frame-inner">
       <div class="sd-picture-stage">
         <div class="sd-photo" id="sd-school-photo">
-          <img src="/assets/brand-home/balloon-source.webp" data-sv-text="En röd och gräddvit luftballong i närbild." data-da-text="Et nærbillede af en rød og cremefarvet luftballon." data-he-key="altCrop" data-he-text="תקריב של כדור פורח בצבעי אדום ושמנת." alt="A close-up of a red and cream hot-air balloon." decoding="async">
+          <img src="/assets/brand-home/balloon-source.webp" fetchpriority="low" data-sv-text="En röd och gräddvit luftballong i närbild." data-da-text="Et nærbillede af en rød og cremefarvet luftballon." data-he-key="altCrop" data-he-text="תקריב של כדור פורח בצבעי אדום ושמנת." alt="A close-up of a red and cream hot-air balloon." decoding="async">
         </div>
         <span class="sd-character sd-sunny" aria-hidden="true" data-motion="/brand/crew/v2/sunny-motion.webp">
-          <img src="/brand/crew/v2/sunny.webp" alt="" decoding="async" width="350" height="414">
+          <img src="/brand/crew/v2/sunny.webp" fetchpriority="low" alt="" decoding="async" width="350" height="414">
         </span>
         <span class="sd-character sd-dan" aria-hidden="true" data-motion="/brand/crew/v2/dan-motion.webp" hidden>
           <img data-poster="/brand/crew/v2/dan.webp" alt="" decoding="async" width="240" height="342">
@@ -29,12 +29,13 @@
       </div>
     </div>
   </div>
-  <div class="sd-chip-scene" id="sd-demo-governance" data-demo="1" role="group" hidden>
+  <div class="sd-chip-scene" id="sd-demo-governance" data-demo="1" role="group">
     <span class="sd-character sd-gov-mark" aria-hidden="true" data-motion="/brand/crew/v2/mark-motion.webp">
-      <img data-poster="/brand/crew/v2/mark.webp" alt="" decoding="async" width="256" height="256">
+      <img src="/brand/crew/v2/mark.webp" fetchpriority="high" alt="" decoding="async" width="256" height="256">
     </span>
     <div class="sd-socket"><div class="sd-socket-grid"></div><i class="sd-rail sd-r1"></i><i class="sd-rail sd-r2"></i><i class="sd-rail sd-r3"></i><i class="sd-rail sd-r4"></i><div class="sd-chip"><span class="sd-chip-label">GRC</span><span class="sd-chip-pins" aria-hidden="true">•••</span><strong dir="ltr">SundAI</strong><small dir="ltr">AI · 42001<br>REV 02 / EU</small></div></div>
-    <button type="button" class="sd-chip-action" data-governance><span class="sd-tiny-led" aria-hidden="true"></span><span data-sd-gov-msg data-he-key="review" data-he-text="לבדיקת ההחלטה">Review a decision</span><span aria-hidden="true">↗</span></button>
+    <button type="button" class="sd-chip-action" data-governance><span class="sd-tiny-led" aria-hidden="true"></span><span data-sd-gov-msg aria-live="polite" data-he-key="review" data-he-text="בדיקת הרשאות ה־AI" data-sv-text="Granska AI:s åtkomst" data-da-text="Tjek AI-adgang">Check AI access</span><span data-gov-step aria-hidden="true" dir="ltr">+</span></button>
+    <noscript><a class="sd-chip-action" href="#examples"><span data-he-key="examples" data-he-text="לדוגמאות מהשטח" data-sv-text="Se exempel" data-da-text="Se eksempler">See examples</span></a></noscript>
   </div>
   <div class="sd-rag-scene" id="sd-demo-assistant" data-demo="2" role="group" hidden>
     <div class="sd-rag-stack" aria-hidden="true"><div></div><div></div></div>
@@ -43,15 +44,15 @@
         <img data-poster="/brand/crew/v2/bot.webp" alt="" decoding="async" width="256" height="256">
       </span>
       <div class="sd-rag-top"><b>RAG</b><i class="sd-tiny-led"></i></div>
-      <strong data-sd-word="ragTitle" data-he-key="ragTitle" data-he-text="שאלה לעוזר הארגוני">Ask your knowledge</strong><p data-sd-word="ragQuestion" data-he-key="ragQuestion" data-he-text="מי מוסמך לאשר החזר כספי?">Who approves a refund?</p>
+      <strong data-sd-word="ragTitle" data-he-key="ragTitle" data-he-text="שאלה לעוזר הארגוני" data-sv-text="Fråga din AI-assistent" data-da-text="Spørg din AI-assistent">Ask your AI assistant</strong><p data-sd-word="ragQuestion" data-he-key="ragQuestion" data-he-text="מי מאשר חריגה מנוהל ההחזרים?" data-sv-text="Vem godkänner undantag från returvillkoren?" data-da-text="Hvem godkender undtagelser fra returreglerne?">Who can approve a refund exception?</p>
       <div class="sd-source">
         <span class="sd-character sd-rag-mark" aria-hidden="true" data-motion="/brand/crew/v2/mark-motion.webp" hidden>
           <img data-poster="/brand/crew/v2/mark.webp" alt="" decoding="async" width="256" height="256">
         </span>
-        <svg class="sd-document-icon" aria-hidden="true"><use href="#sd-doc-icon"/></svg><span data-sd-word="ragSource" data-he-key="ragSource" data-he-text="נוהל החזרים · סעיף 2">Refund policy · §2</span>
+        <svg class="sd-document-icon" aria-hidden="true"><use href="#sd-doc-icon"/></svg><span data-sd-word="ragSource" data-he-key="ragSource" data-he-text="נוהל החזרים · סעיף 2" data-sv-text="Returvillkor · §2" data-da-text="Returregler · §2">Refund policy · §2</span>
         <svg class="sd-citation-check" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <button type="button" data-source><span class="sd-source-label"><span class="sd-source-reserve" aria-hidden="true"></span><span data-sd-source-msg data-he-key="inspect" data-he-text="למקור התשובה">Inspect source</span></span><svg class="sd-inspect-chevron" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" data-source><span class="sd-source-label"><span class="sd-source-reserve" aria-hidden="true"></span><span data-sd-source-msg data-he-key="inspect" data-he-text="למקור התשובה" data-sv-text="Kontrollera källan" data-da-text="Tjek kilden">Check the source</span></span><svg class="sd-inspect-chevron" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </div>

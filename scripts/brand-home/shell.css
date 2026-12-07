@@ -18,7 +18,9 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fr-mark svg{width:.32em;height:.32em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 :lang(he) .fr-title{letter-spacing:-.02em;line-height:1.1}
 .fr-deck{display:grid;grid-template-columns:minmax(146px,clamp(154px,15.3vw,225px)) minmax(230px,400px);align-items:start;gap:clamp(22px,5.5vw,80px);margin-block-start:clamp(24px,2.8vw,42px)}
-.fr-hero-links{display:grid;gap:8px}
+.fr-hero-links{display:grid;gap:10px}
+.fr-hero-links .fr-action{text-wrap:balance}
+.fr-hero-intro .fr-lead{text-wrap:pretty}
 .fr-action{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:.6em;background:var(--violet);border:1px solid #546fc8;border-radius:4px;color:white;font-weight:550;font-size:clamp(14px,1.12vw,17px);padding:10px 17px;line-height:1.18;text-align:center;transition:transform .18s,background .18s}
 .fr-action:hover{background:#4266de;transform:translateY(-2px)}.fr-action-outline{background:transparent;border-color:#747579}.fr-action-outline:hover{background:#242529}
 .fr-lead{font-size:clamp(17px,1.48vw,23px);line-height:1.47;letter-spacing:-.018em;margin:0;max-width:27ch}
@@ -74,11 +76,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fr-ribbon .fr-track-group img.fr-gdansk{width:64px}
 .fr-ribbon .fr-track-group img.fr-ely{width:155px}
 
-.fr-beginner-link{display:flex;align-items:center;min-height:44px;color:var(--brand-light,#a9beff);font-size:1rem;line-height:1.45;text-decoration:underline;text-underline-offset:.17em}
-.fr-beginner-link:is(:hover,:focus-visible){color:white}
 @media(max-width:760px){
-  .fr-beginner-link{grid-column:1/-1;justify-self:start;text-wrap:pretty}
   .fr-title .fr-line{text-wrap:balance}
 }
 @media(max-width:349px){.fr-hero-links{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.fr-hero-intro{order:2;margin-block-end:12px}.fr-hero-intro .fr-lead{margin-block-end:0}}
+@media(max-width:760px){.fr-hero-intro{order:2;margin-block-end:8px}.fr-hero-intro .fr-lead{margin-block-end:0}}

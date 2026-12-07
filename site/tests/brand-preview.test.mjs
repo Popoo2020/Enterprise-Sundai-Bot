@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {checkHomeViewports} from './home-viewport.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {access, readdir, readFile} from 'node:fs/promises';
@@ -545,7 +546,10 @@ test('secure AI adoption headline and editorial series stay localised and action
     assert.ok(title.includes(second[lang]), lang+' retains workshop headline');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero?.includes(`<p class="fr-principle">${principle[lang]}</p><h1`), lang+' places the principle above the offer');
-    assert.ok(hrefs(hero).includes(routeFor(lang,'services','secure-ai-automation')), lang+' links to automation');
+    assert.ok(hero.includes('<a class="fr-action" href="#organisations">'), lang+' links to the founder and business offer');
+    assert.ok(hrefs(home).includes(routeFor(lang,'services','secure-ai-automation')), lang+' keeps the automation service accessible');
+    const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
+    assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
     assert.ok(hrefs(hero).includes('#schools'), lang+' links to workshops');
     assert.ok(hrefs(hero).includes(trust[lang]+'#before-launch'), lang+' links to project evidence');
     const evidencePage = await readFile(publicFile(trust[lang]), 'utf8');
@@ -571,7 +575,11 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
-    assert.ok(founder.includes('https://github.com/Popoo2020/Secure-Agent-Control-Plane'), lang);
+    const project = {en:'/case-studies/ariels-pizza/',he:'/case-studies/ariels-pizza/',sv:'/sv/fallstudier/ariels-pizza/',da:'/da/cases/ariels-pizza/'}[lang];
+    assert.ok(hrefs(founder).includes(project), lang + ' founder links directly to the restaurant project');
+    assert.ok(!founder.includes('github.com'), lang + ' keep technical proof with the relevant example');
+    const approvalCase = page.match(/id="example-approvals">([\s\S]*?)<\/details>/)?.[1];
+    assert.ok(hrefs(approvalCase).includes('https://github.com/Popoo2020/Secure-Agent-Control-Plane'), lang + ' agent approval evidence');
     for (const width of [300, 540]) {
       const src = '/assets/brand-home/eric-ariel-rimon-' + width + '.webp';
       assert.ok(founder.includes(src + ' ' + width + 'w'), lang);
@@ -611,3 +619,5 @@ test('business examples pair a buyer question with project evidence and a local 
     }
   }
 });
+
+test('homepage layouts and language continuity in Chrome', t => checkHomeViewports(target, t));
