@@ -43,21 +43,6 @@ async function probe() {
       get('[data-reveal-frame]').click();
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
-      const report = get('#access-report');
-      for (const id of ['#organisations', '#it-providers']) {
-        const heading = id + ' .biz-heading h2';
-        const lines = box(heading).height / parseFloat(win.getComputedStyle(get(heading)).lineHeight);
-        check(lines > 0 && lines < 3.1, id + ' title lines ' + lines.toFixed(1));
-        const action = box(id + ' .biz-actions .fr-action');
-        if (width <= 800) check(box(id + ' .biz-founder').bottom <= action.top + 1, id + ' CTA before founder');
-        check(action.height >= 44 && box(id + ' .biz-demo').height >= 44, id + ' tap target');
-        get(id + ' .biz-demo').click();
-        check(report.open && report.querySelectorAll('tbody tr').length === 7, id + ' access report');
-        check(report.scrollWidth <= report.clientWidth + 1 && box('#access-report').width <= width, id + ' report overflow');
-        check(box('.access-head button').width >= 44 && box('.access-head button').height >= 44, id + ' report close control');
-        report.querySelector('button').click();
-        check(!report.open, id + ' report did not close');
-      }
       const checkWidth = () => {
         for (const el of [doc.documentElement, ...doc.querySelectorAll('#biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
@@ -100,6 +85,29 @@ async function probe() {
         check(item.querySelector('.biz-measure').getBoundingClientRect().height > 0, 'missing metric ' + item.id);
       }
       checkWidth();
+      // A report moves focus away from the selected example. Test the offers after the case journey.
+      for (const item of doc.querySelectorAll('.biz-case[open]')) await toggle(item);
+      const report = get('#access-report');
+      for (const id of ['#organisations', '#it-providers']) {
+        const heading = id + ' .biz-heading h2';
+        const lines = box(heading).height / parseFloat(win.getComputedStyle(get(heading)).lineHeight);
+        check(lines > 0 && lines < 3.1, id + ' title lines ' + lines.toFixed(1));
+        const action = box(id + ' .biz-actions .fr-action');
+        if (width <= 800) check(box(id + ' .biz-founder').bottom <= action.top + 1, id + ' CTA before founder');
+        check(action.height >= 44 && box(id + ' .biz-demo').height >= 44, id + ' tap target');
+        get(id).scrollIntoView({behavior:'instant'});
+        const trigger = get(id + ' .biz-demo');
+        trigger.focus({preventScroll:true});
+        trigger.click();
+        check(report.open && report.querySelectorAll('tbody tr').length === 7, id + ' access report');
+        check(report.scrollWidth <= report.clientWidth + 1 && box('#access-report').width <= width, id + ' report overflow');
+        check(box('.access-head button').width >= 44 && box('.access-head button').height >= 44, id + ' report close control');
+        report.querySelector('button').click();
+        check(!report.open, id + ' report did not close');
+        check(doc.activeElement === trigger, id + ' lost focus after closing report');
+        refresh();
+        check(links.every(a => a.hash === id), id + ' language menu lost the selected offer');
+      }
       passed++;
     } catch (error) {
       failures.push(lang + '@' + width + ' ' + error.message);
