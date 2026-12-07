@@ -120,19 +120,26 @@ export function relatedGuide(lang, route) {
 }
 
 function articleCard(lang, slug, title, summary) {
-  return `<article><h3><a href="${articleUrl(lang, slug)}">${escape(title)}</a></h3><p>${escape(summary)}</p></article>`;
+  const description = summary ? `<p>${escape(summary)}</p>` : '';
+  return `<article><h3><a href="${articleUrl(lang, slug)}">${escape(title)}</a></h3>${description}</article>`;
 }
+
+// Short link text for the homepage. The reading hub keeps full titles and summaries.
+const featuredTitles = {
+  en: ['Secure deployment of language models', 'Finding where sign-ups stall', 'Checking a video before sharing it'],
+  he: ['הטמעה מאובטחת של מודלי שפה', 'איתור השלב שבו משתמשים נוטשים את ההרשמה', 'בדיקת אמינות של סרטון לפני שיתוף'],
+  sv: ['Säker driftsättning av språkmodeller', 'Hitta avbrott i registreringen', 'Granska en video innan du delar den'],
+  da: ['Sikker udrulning af sprogmodeller', 'Find ud af, hvor brugerne falder fra', 'Tjek en video, før du deler den']
+};
 
 export function resourcesSection(lang) {
   const c = knowledge[lang];
-  const feature = secureLlmGuide.text[lang];
-  const articles = articleCard(lang, secureLlmGuide.slug, feature.title, feature.summary)
-    + articleCard(lang, signupEvidenceGuide.slug, signupEvidenceGuide.text[lang].title, signupEvidenceGuide.text[lang].summary)
-    + articleCard(lang, legacyArticleSlugs[1], c.a[1][0], c.a[1][1]);
+  const articles = [secureLlmGuide.slug, signupEvidenceGuide.slug, legacyArticleSlugs[1]]
+    .map((slug, index) => articleCard(lang, slug, featuredTitles[lang][index])).join('');
   const market = searchCopy[lang];
   const faqs = [...c.q, starting[lang], literacyQuestion(lang), [market.marketQ, market.marketA]]
-    .map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('');
-  return `<div class="kn-home"><section id="articles" class="kn-section"><header><h2>${c.articles}</h2><p>${c.articleIntro}</p></header><div class="kn-articles">${articles}</div><a class="kn-archive" href="${hubUrl(lang)}">${guideIndex[lang].browse}</a></section><section id="faq" class="kn-section kn-faq"><header><h2>${c.faq}</h2><p>${c.faqIntro}</p></header><div>${faqs}</div></section></div>`;
+    .map(([question, answer]) => `<details name="homepage-faq"><summary>${question}</summary><p>${answer}</p></details>`).join('');
+  return `<div class="kn-home"><section id="articles" class="kn-section"><header><h2>${c.articles}</h2></header><div class="kn-articles">${articles}</div><a class="kn-archive" href="${hubUrl(lang)}">${guideIndex[lang].browse}</a></section><section id="faq" class="kn-section kn-faq"><header><h2>${c.faq}</h2><p>${c.faqIntro}</p></header><div>${faqs}</div></section></div>`;
 }
 
 function readingPage(lang, title, description, options, main, toolAssets = false, blogShell = false) {

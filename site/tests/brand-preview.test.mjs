@@ -599,13 +599,28 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     assert.ok(hrefs(partners).includes(reportUrl) && !hrefs(partners).includes('#it-providers'), lang + ' provider report without a self-link');
     assert.ok(page.includes(({en:'Answer clients faster.', he:'עונים ללקוחות מהר יותר.', sv:'Svara kunderna snabbare.', da:'Svar kunderne hurtigere.'})[lang]));
     assert.ok(partners.includes(({en:'another client’s contract?', he:'לחשוף חוזה של לקוח אחר?', sv:'en annan kunds avtal?', da:'en anden kundes aftale?'})[lang]));
-    assert.equal(partners?.match(/class="msp-exercise"/g)?.length, 2, lang);
+    const training = page.slice(page.indexOf('id="courses"'), page.indexOf('id="articles"'));
+    assert.equal(training.match(/class="msp-exercise"/g)?.length, 2, lang + ' exercises in staff workshop');
+    assert.equal(page.match(/class="biz-founder"/g)?.length, 1, lang + ' one founder profile');
+    assert.doesNotMatch(partners, /biz-founder|eric-ariel-rimon|msp-exercise/);
+    assert.match(partners, /photo_team\.webp/);
+    assert.doesNotMatch(page, /__[A-Z_]+__/);
+    const chapters = ['organisations','services-title','examples','it-providers','schools','courses','training-partners','articles','faq'];
+    let previous = -1;
+    for (const id of chapters) {
+      const current = page.indexOf('id="' + id + '"');
+      assert.ok(current > previous, lang + ' chapter order at ' + id);
+      previous = current;
+    }
+    assert.equal(page.match(/id="faq"/g)?.length, 1);
+    assert.match(page, /<details class="biz-library">\s*<summary id="examples-title">/);
+    assert.doesNotMatch(training, /<details[^>]*\sopen\b/);
     assert.ok(hrefs(partners).includes(routeFor(lang, 'intro-call') + '?topic=it-provider&via=partner'), lang);
     assert.ok(hrefs(page).includes(routeFor(lang, 'intro-call') + '?topic=organisations&via=service'), lang);
   }
 });
 
-test('business examples pair a buyer question with project evidence and a local call in every language', async () => {
+test('business examples pair a short project title with evidence and a local call in every language', async () => {
   const topics = {
     onboarding: 'private-ai-agents-rag', enquiries: 'secure-ai-automation',
     orders: 'shopify-first-order', briefings: 'secure-ai-automation',
@@ -620,9 +635,9 @@ test('business examples pair a buyer question with project evidence and a local 
     const cases = [...page.matchAll(/<details class="pc-course biz-case" id="example-([^"]+)">([\s\S]*?)<\/details>/g)];
     assert.deepEqual(cases.map(([,key]) => key), Object.keys(topics));
     for (const [,key,body] of cases) {
-      const question = body.match(/<summary><strong>([^<]+)<\/strong>/)?.[1];
-      assert.ok(question && !headings.has(question), lang + ' unique local question ' + key);
-      headings.add(question);
+      const label = body.match(/<summary><strong>([^<]+)<\/strong>/)?.[1];
+      assert.ok(label && !label.includes('?') && !headings.has(label), lang + ' unique project title ' + key);
+      headings.add(label);
       assert.ok(body.includes('class="biz-measure"'), lang + ' metric for ' + key);
       const [call, evidence] = hrefs(body);
       assert.equal(call, routeFor(lang, 'intro-call') + '?topic=' + topics[key] + '&via=example-' + key);

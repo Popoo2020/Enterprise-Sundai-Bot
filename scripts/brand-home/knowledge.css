@@ -84,3 +84,9 @@ html:has(#work-tool:target){scroll-behavior:auto}
 @media (max-width: 650px) {
   .kn-spotlight { grid-template-columns: 1fr; gap: 1.1rem; margin-block: 1.25rem; }
 }
+
+.kn-home:not(.kn-hub) .kn-section{width:min(100% - 72px,1200px);padding-block:clamp(2.5rem,5vw,4.5rem);scroll-margin-top:0}
+.kn-home:not(.kn-hub) .kn-section h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.12;letter-spacing:-.035em}
+.kn-home:not(.kn-hub) .kn-section:lang(he) h2{letter-spacing:-.015em}
+@media(max-width:940px){.kn-home:not(.kn-hub) .kn-section{width:calc(100% - 56px)}}
+@media(max-width:690px){.kn-home:not(.kn-hub) .kn-section{width:calc(100% - 36px)}}
