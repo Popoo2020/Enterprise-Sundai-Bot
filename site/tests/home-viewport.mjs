@@ -43,11 +43,23 @@ async function probe() {
       get('[data-reveal-frame]').click();
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
-      const lines = box('#biz-title').height / parseFloat(win.getComputedStyle(get('#biz-title')).lineHeight);
-      check(lines > 0 && lines < 3.1, 'business title lines ' + lines.toFixed(1));
-      if (width <= 800) check(box('.biz-identity').bottom <= box('.biz-actions .fr-action').top + 1, 'CTA before founder');
+      const report = get('#access-report');
+      for (const id of ['#organisations', '#it-providers']) {
+        const heading = id + ' .biz-heading h2';
+        const lines = box(heading).height / parseFloat(win.getComputedStyle(get(heading)).lineHeight);
+        check(lines > 0 && lines < 3.1, id + ' title lines ' + lines.toFixed(1));
+        const action = box(id + ' .biz-actions .fr-action');
+        if (width <= 800) check(box(id + ' .biz-founder').bottom <= action.top + 1, id + ' CTA before founder');
+        check(action.height >= 44 && box(id + ' .biz-demo').height >= 44, id + ' tap target');
+        get(id + ' .biz-demo').click();
+        check(report.open && report.querySelectorAll('tbody tr').length === 7, id + ' access report');
+        check(report.scrollWidth <= report.clientWidth + 1 && box('#access-report').width <= width, id + ' report overflow');
+        check(box('.access-head button').width >= 44 && box('.access-head button').height >= 44, id + ' report close control');
+        report.querySelector('button').click();
+        check(!report.open, id + ' report did not close');
+      }
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('#biz-title, .biz-heading, .biz-case[open], .biz-links, .biz-grid, .msp-inner')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('#biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -130,7 +142,7 @@ export async function checkHomeViewports(target, t) {
       'http://127.0.0.1:' + server.address().port + '/probe'], {timeout:90000, maxBuffer:2**20});
     const result = stdout.match(/<output>([^<]*)<\/output>/)?.[1];
     assert.equal(result, 'passed 24', result || 'Missing browser test output');
-    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including expanded examples and language menus.');
+    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including both access reports, expanded examples and language menus.');
   } finally {
     server.close();
     server.closeAllConnections();
