@@ -67,9 +67,20 @@ function localiseChapter(fragment, locale) {
 export function renderHome(locale='en'){
  if(!homeCopy[locale])throw Error('Unsupported homepage locale: '+locale);
  const c=homeCopy[locale],dir=locale==='he'?'rtl':'ltr';
- const section='<section class="fr-landing" aria-labelledby="fr-title"><div class="fr-layout"><div class="fr-copy"><p class="fr-principle">'+escape(c.principle)+'</p><h1 class="fr-title" id="fr-title"><span class="fr-line">'+escape(c.first)+'</span>'+' '+'<span class="fr-line"><i class="fr-mark" aria-hidden="true">'+bulb+'</i>'+escape(c.second)+'</span></h1><div id="sd-hero-pills"></div><div class="fr-deck"><div class="fr-hero-links"><a class="fr-action" href="#organisations">'+escape(c.organisations)+'</a><a class="fr-action fr-action-outline" href="#schools">'+escape(c.schools)+'</a></div><div class="fr-hero-intro"><p class="fr-lead">'+escape(c.lead)+'</p><a class="fr-trust-link" href="'+trustPaths[locale]+'#before-launch">'+escape(c.trust)+'</a></div></div></div><div class="fr-art">'+heroFor(locale)+'</div></div>'+ribbon(c)+'</section>';
+ const offers=`<div class="fr-deck">
+   <div class="fr-offer">
+     <p class="fr-lead">${escape(c.lead)}</p>
+     <a class="fr-action" href="#organisations">${escape(c.organisations)}</a>
+   </div>
+   <div class="fr-offer">
+     <p class="fr-lead">${escape(c.workshop)}</p>
+     <a class="fr-action fr-action-outline" href="#courses">${escape(c.schools)}</a>
+   </div>
+   <a class="fr-trust-link" href="${trustPaths[locale]}#before-launch">${escape(c.trust)}</a>
+ </div>`;
+ const section='<section class="fr-landing" aria-labelledby="fr-title"><div class="fr-layout"><div class="fr-copy"><p class="fr-principle">'+escape(c.principle)+'</p><h1 class="fr-title" id="fr-title"><span class="fr-line">'+escape(c.first)+'</span>'+' '+'<span class="fr-line"><i class="fr-mark" aria-hidden="true">'+bulb+'</i>'+escape(c.second)+'</span></h1><div id="sd-hero-pills"></div>'+offers+'</div><div class="fr-art">'+heroFor(locale)+'</div></div>'+ribbon(c)+'</section>';
  const banner='<aside class="fr-banner" id="schools" aria-labelledby="class-workshop-title"><h2 id="class-workshop-title">'+escape(c.banner)+'</h2><div class="fr-banner-side"><div class="fr-school-crew fr-enter" aria-hidden="true"><img src="/brand/crew/v2/mark.webp" width="256" height="256" loading="lazy" decoding="async" alt=""><img src="/brand/crew/v2/bot.webp" width="256" height="256" loading="lazy" decoding="async" alt=""></div><p>'+escape(c.bannerLine)+'</p><a class="fr-action" href="'+course(locale,'youth')+'#school-proposal">'+escape(schoolPilotQuoteLabel(locale))+'</a><a class="fc-banner-link" href="'+course(locale,'youth')+'">'+escape(c.bannerCta)+' '+callArrow+'</a></div></aside>';
  const css=['shell','frame','hero','chapters','providers','knowledge'].map(n=>'<link rel="stylesheet" href="'+assetRoot+n+'.css">').join('\n');
  const js=['frame','hero','chapters','shell'].map(n=>'<script defer src="'+assetRoot+n+'.js"></script>').join('\n');
- return '<!doctype html><html lang="'+locale+'" dir="'+dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0b0d"><meta name="robots" content="noindex,nofollow"><title>'+escape(c.title)+'</title><meta name="description" content="'+escape(c.lead)+'"><link rel="icon" href="/assets/favicon.svg">'+css+js+'</head><body><a class="fr-skip" href="#main">'+escape(c.skip)+'</a>'+renderHeader(locale)+'<main id="main">'+section+businessSection(locale,base(locale),localiseChapter(providerArt,locale))+'<div class="pc-wrap school-intro">'+banner+'</div>'+chaptersFor(locale)+resourcesSection(locale)+'</main>'+renderFooter(locale)+'</body></html>';
+ return '<!doctype html><html lang="'+locale+'" dir="'+dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0b0d"><meta name="robots" content="noindex,nofollow"><title>'+escape(c.title)+'</title><meta name="description" content="'+escape(c.lead+' '+c.workshop)+'"><link rel="icon" href="/assets/favicon.svg">'+css+js+'</head><body><a class="fr-skip" href="#main">'+escape(c.skip)+'</a>'+renderHeader(locale)+'<main id="main">'+section+businessSection(locale,base(locale),localiseChapter(providerArt,locale))+'<div class="pc-wrap school-intro">'+banner+'</div>'+chaptersFor(locale)+resourcesSection(locale)+'</main>'+renderFooter(locale)+'</body></html>';
 }

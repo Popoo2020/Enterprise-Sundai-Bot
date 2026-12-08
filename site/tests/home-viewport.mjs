@@ -28,6 +28,16 @@ async function probe() {
       await doc.fonts.ready;
       check(doc.documentElement.lang === lang && win.innerWidth === width, 'wrong locale or viewport');
       check(get('.biz-library').open && get('#example-onboarding').open, 'linked case did not open');
+      const offers = [...doc.querySelectorAll('.fr-offer')];
+      check(offers.length === 2 && offers.every((offer, index) => {
+        const button = offer.querySelector('a');
+        const target = index ? '#courses' : '#organisations';
+        return button.hash === target && get(target) && button.getBoundingClientRect().height >= 44 &&
+          offer.querySelector('.fr-lead').textContent.trim().length > 0;
+      }), 'both services need an example and a usable link');
+      for (const line of doc.querySelectorAll('.fr-title .fr-line')) {
+        check(line.getBoundingClientRect().height < 1.5 * parseFloat(win.getComputedStyle(line).lineHeight), 'headline wraps: ' + line.textContent);
+      }
       const controls = [...doc.querySelectorAll('#sd-hero-pills [aria-controls]')];
       check(controls.map(el => el.getAttribute('aria-controls')).join(' ') ===
         'sd-demo-governance sd-demo-assistant sd-demo-school', 'demo order');
@@ -44,7 +54,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-lead, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-offer, .fr-lead, .fr-offer .fr-action, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };

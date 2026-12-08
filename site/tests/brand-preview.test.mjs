@@ -529,9 +529,9 @@ test('the library exposes each retained guide at its established URL in the curr
   }
 });
 
-test('customer benefit, secure AI adoption and editorial series stay localised and actionable', async () => {
-  const first = {"en": "Less searching.", "he": "פחות חיפושים.", "sv": "Mindre letande.", "da": "Mindre søgetid."};
-  const second = {"en": "Faster replies.", "he": "מענה מהיר יותר.", "sv": "Snabbare svar.", "da": "Hurtigere svar."};
+test('automation, workshops and editorial series stay localised and actionable', async () => {
+  const first = {"en":"AI automation.","he":"אוטומציה לעסקים.","sv":"AI-automatisering.","da":"AI-automatisering."};
+  const second = {"en":"AI workshops.","he":"סדנאות AI.","sv":"AI-workshoppar.","da":"AI-workshops."};
   const principle = {en:'Compliance first. AI second.',he:'קודם דרישות ובקרות. אחר כך AI.',sv:'Kraven först. AI sedan.',da:'Kravene først. AI bagefter.'};
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
@@ -545,14 +545,15 @@ test('customer benefit, secure AI adoption and editorial series stay localised a
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
     assert.ok(title?.includes('<span class="fr-line">'+first[lang]+'</span> <span class="fr-line">'), lang+' headline and separating space');
-    assert.ok(title.includes(second[lang]), lang+' shows the customer benefit');
+    assert.ok(title.includes(second[lang]), lang+' names the workshops alongside automation');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero?.includes(`<p class="fr-principle">${principle[lang]}</p><h1`), lang+' places the principle above the offer');
     assert.ok(hero.includes('<a class="fr-action" href="#organisations">'), lang+' links to the founder and business offer');
     assert.ok(hrefs(home).includes(routeFor(lang,'services','secure-ai-automation')), lang+' keeps the automation service accessible');
     const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
     assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
-    assert.ok(hrefs(hero).includes('#schools'), lang+' links to workshops');
+    assert.ok(hrefs(hero).includes('#courses'), lang+' links to the full workshop catalogue');
+    assert.equal(hero.match(/class="fr-lead"/g)?.length, 2, lang+' one example for each service');
     assert.ok(hrefs(hero).includes(trust[lang]+'#before-launch'), lang+' links to project evidence');
     const evidencePage = await readFile(publicFile(trust[lang]), 'utf8');
     assert.match(evidencePage, /id="before-launch" aria-labelledby="before-launch-title"/);
