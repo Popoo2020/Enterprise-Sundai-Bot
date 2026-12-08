@@ -212,7 +212,11 @@ test('the school pilot links to a local quote and printable worksheet in every l
     const quoteIntro = course.match(/id="school-proposal"[^>]*>([\s\S]*?)<form\b/)?.[1];
     assert.ok(quoteIntro?.includes(startingPrice[lang]), lang + ' price before the school quote form');
     assert.equal(course.split(startingPrice[lang]).length - 1, 1, lang + ' one price for the class pilot');
-    assert.ok(!main(home).includes(startingPrice[lang]), lang + ' school price scoped to the pilot');
+    const pilot = main(home).match(/<div class="pc-school-pilot">([\s\S]*?)<\/div>/)?.[1];
+    // Translation attributes also contain the price. Count only the text rendered for this locale.
+    const textOnly = markup => markup.replace(/<[^>]+>/g, ' ');
+    assert.ok(pilot && textOnly(pilot).includes(startingPrice[lang]) && hrefs(pilot).includes(youth + '#school-proposal'), lang + ' school pilot in the catalogue');
+    assert.equal(textOnly(main(home)).split(startingPrice[lang]).length - 1, 1, lang + ' school price only in the pilot panel');
     const quote = course.match(/<form\b[^>]*id="school-proposal-form"[\s\S]*?<\/form>/)?.[0];
     assert.ok(quote?.includes('data-lang="' + lang + '"'), lang + ' form language');
     assert.match(quote, /action="\/api\/contact"/);
@@ -553,7 +557,9 @@ test('automation, workshops and editorial series stay localised and actionable',
     const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
     assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
     assert.ok(hrefs(hero).includes('#courses'), lang+' links to the full workshop catalogue');
-    assert.equal(hero.match(/class="fr-lead"/g)?.length, 2, lang+' one example for each service');
+    assert.equal(hero.match(/class="fr-lead"/g)?.length, 1, lang+' compact benefit and both services');
+    assert.match(hero, /<p class="fr-lead"><strong>[^<]+<\/strong> [^<]+<\/p>/);
+    assert.ok(hero.indexOf('id="sd-hero-pills"') > hero.indexOf('class="fr-art"'), lang+' demo controls sit with the illustration');
     assert.ok(hrefs(hero).includes(trust[lang]+'#before-launch'), lang+' links to project evidence');
     const evidencePage = await readFile(publicFile(trust[lang]), 'utf8');
     assert.match(evidencePage, /id="before-launch" aria-labelledby="before-launch-title"/);

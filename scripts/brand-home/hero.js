@@ -6,26 +6,26 @@
   controls.dataset.mounted = 'true';
   const words = {
     en:{
-      pills:['AI for Schools','AI Governance','Private AI Assistants'], group:'Choose a demonstration', pause:'Pause automatic rotation', play:'Play automatic rotation',
+      pills:["Class","Access","Source"], group:'Choose a demonstration', pause:'Pause automatic rotation', play:'Play automatic rotation',
       schoolTitle:'Outside the frame', question:'Is this balloon alone in the sky?', answer:'There’s a yellow balloon, too. Which detail changed your answer?', reveal:'Show the full photo', crop:'Back to the close-up', altCrop:'A close-up of a red and cream hot-air balloon.', altWide:'Two hot-air balloons, one red and cream and one yellow, above a rocky valley.',
-      review:'Check AI access',gov:['Read access only','Team lead approval','Decision logged'],ragTitle:'Ask your AI assistant',ragQuestion:'Who approves incident closure?',ragSource:'Incident policy · §2',inspect:'Check the source',source:'§2 · The security team lead.'
+      review:'Test contract access',gov:["Own client · Allowed","Other client · Blocked","Send · Approval required"],ragTitle:'Ask your AI assistant',ragQuestion:'Who approves incident closure?',ragSource:'Incident policy · §2',inspect:'Check the source',source:'§2 · The security team lead.'
     },
     he:{
-      pills:['AI לבתי ספר','ממשל AI ותקינה','עוזרי AI פרטיים'],group:'בחירת הדגמה',pause:'השהיית המעבר האוטומטי',play:'הפעלת המעבר האוטומטי',
+      pills:["כיתה","הרשאות","מקור"],group:'בחירת הדגמה',pause:'השהיית המעבר האוטומטי',play:'הפעלת המעבר האוטומטי',
         answer:'עכשיו רואים גם כדור פורח צהוב. מה בתמונה גרם לכם לחשוב אחרת?',  crop:'חזרה לתקריב',  altWide:'שני כדורים פורחים מעל עמק סלעי. אחד באדום ושמנת והשני צהוב.',
-      gov:['קריאה בלבד','אישור ראש צוות','ההחלטה תועדה'],source:'סעיף 2 · ראש צוות האבטחה.'
+      gov:["הלקוח שלי · גישה מותרת","לקוח אחר · גישה חסומה","שליחה · נדרש אישור"],source:'סעיף 2 · ראש צוות האבטחה.'
     },
     sv:{
-      pills:['AI för skolan','AI-styrning','Privata AI-assistenter'],group:'Välj demonstration',pause:'Pausa automatiskt byte',play:'Starta automatiskt byte',
+      pills:["Skola","Åtkomst","Källa"],group:'Välj demonstration',pause:'Pausa automatiskt byte',play:'Starta automatiskt byte',
       answer:'Nu syns en gul ballong också. Vilken detalj fick dig att tänka om?', crop:'Tillbaka till närbilden', altWide:'Två luftballonger över en klippig dal. Den ena är röd och gräddvit, den andra gul.',
-      review:'Granska AI:s åtkomst',ragTitle:'Fråga din AI-assistent',ragQuestion:'Vem får avsluta en säkerhetsincident?',ragSource:'Incidentrutin · §2',inspect:'Kontrollera källan',
-      gov:['Endast läsbehörighet','Chefen godkänner','Beslutet loggas'],source:'§2 · Säkerhetschefen.'
+      review:'Testa avtalsåtkomst',ragTitle:'Fråga din AI-assistent',ragQuestion:'Vem får avsluta en säkerhetsincident?',ragSource:'Incidentrutin · §2',inspect:'Kontrollera källan',
+      gov:["Egen kund · Tillåtet","Annan kund · Nekat","Svar kräver godkännande"],source:'§2 · Säkerhetschefen.'
     },
     da:{
-      pills:['AI i skolen','AI-governance','Private AI-assistenter'],group:'Vælg demonstration',pause:'Sæt automatisk skift på pause',play:'Start automatisk skift',
+      pills:["Skole","Adgang","Kilde"],group:'Vælg demonstration',pause:'Sæt automatisk skift på pause',play:'Start automatisk skift',
       answer:'Nu kan du også se en gul ballon. Hvilken detalje ændrede dit svar?', crop:'Tilbage til nærbilledet', altWide:'To luftballoner over en klippedal. Den ene er rød og cremefarvet, den anden gul.',
-      review:'Tjek AI-adgang',ragTitle:'Spørg din AI-assistent',ragQuestion:'Hvem må lukke en sikkerhedssag?',ragSource:'Sikkerhedsprocedure · §2',inspect:'Tjek kilden',
-      gov:['Kun læseadgang','Lederen godkender','Beslutningen logges'],source:'§2 · Sikkerhedschefen.'
+      review:'Test adgang til aftaler',ragTitle:'Spørg din AI-assistent',ragQuestion:'Hvem må lukke en sikkerhedssag?',ragSource:'Sikkerhedsprocedure · §2',inspect:'Tjek kilden',
+      gov:["Egen kunde · Tilladt","Anden kunde · Afvist","Svar kræver godkendelse"],source:'§2 · Sikkerhedschefen.'
     }
   };
   for (const element of art.querySelectorAll('[data-he-key]')) {
@@ -41,7 +41,7 @@
   let photoRevealed = false, govStep = -1, sourceOpen = false;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduced.matches;
-  const interval = 6800;
+  const interval = 12000;
   const pills = [];
   controls.setAttribute('role','group');
   for (let step=0; step<demos.length; step++) {

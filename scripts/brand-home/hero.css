@@ -264,3 +264,19 @@
     to { transform: none; }
   }
 }
+
+/* Demo controls belong to the illustration, separate from the two service links. */
+.fr-art{container-type:inline-size;min-width:0}
+.fr-art #sd-hero-pills{margin:.5rem auto 0;flex-flow:row wrap;justify-content:center;align-items:center;padding:0;gap:.45rem}
+.fr-art #sd-hero-pills:empty{display:none}
+.fr-art #sd-hero-pills .sd-pill{min-height:40px;padding:.45rem .8rem;font-size:.9rem}
+.fr-art #sd-hero-pills .sd-pause{position:static;width:40px;height:40px}
+@container (max-width:380px){
+ .fr-art #sd-hero-pills{gap:4px}
+ .fr-art #sd-hero-pills .sd-pill{padding:.4rem .52rem;font-size:.85rem}
+ .fr-art #sd-hero-pills .sd-star{display:none}
+}
+@media(pointer:coarse){
+ .fr-art #sd-hero-pills .sd-pill{min-height:44px}
+ .fr-art #sd-hero-pills .sd-pause{width:44px;height:44px}
+}

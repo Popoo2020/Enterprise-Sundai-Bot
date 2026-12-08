@@ -10,15 +10,15 @@ const copy = {
   en: {
     category: "AI automation · Secure by design · GRC",
     title: ["Is it worth automating?"],
-    offer: "We pick one task that slows your team down, like preparing quotes. I recommend AI only if the time saved justifies the cost of setup, review, corrections and upkeep.",
-    design: "I design the workflow around your products and goals. From day one, we define what AI can read, who approves a quote and what your industry rules require you to record.",
+    offer: "A customer asks about pricing. AI finds the agreed rate in a contract your team can access. A colleague checks the draft before sending it.",
+    design: "In 20 minutes, we’ll decide what to test, who needs access and what to record. We’ll plan how to check that the time saved justifies setup, review and upkeep costs.",
     background: "Projects & training",
     providerCall: "Plan an access test · 20 min free",
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
     experience: "I’ve spent over a decade building businesses and leading teams.",
-    lead: "I build AI workflows with <strong>Python</strong> and <strong>Microsoft Azure</strong>. Before launch, I test whether a misleading instruction can make an AI assistant quote an outdated price or reveal another client’s contract.",
+    lead: "I build AI workflows with <strong>Python</strong> and <strong>Microsoft Azure</strong>. I test what happens when someone asks for another client’s data.",
     result: "My Microsoft Sentinel prototype passed <strong>48 automated tests</strong>.",
-    demo: "Access test",
+    demo: "See 7 access tests",
     servicesTitle: "Business services", planner: "Plan a workflow",
     services: [
       ["Secure AI automation", "Prepare a quote from an enquiry and send it to a colleague for approval.", "See the quote workflow"],
@@ -26,21 +26,21 @@ const copy = {
       ["Internal AI assistants", "Find the right procedure in documents the employee can read.", "Explore AI assistants"],
       ["Cloud security", "Limit AI to read-only access and check activity logs.", "Explore cloud security"]
     ],
-    call: "Discuss your workflow · 20 min free",
+    call: "Plan your first test · 20 min free",
     partner: "For IT providers"
   },
   he: {
     category: "אוטומציית AI עם אבטחה משלב התכנון · GRC",
     title: ["איפה AI ישתלם לכם?"],
-    offer: "נבחר משימה שגוזלת זמן, כמו הכנת הצעות מחיר. אמליץ על AI רק אם החיסכון מצדיק את עלויות ההקמה, הבדיקה, התיקונים והתחזוקה לאורך זמן.",
-    design: "אני מתאים את התהליך למוצרים וליעדים שלכם. כבר בתכנון נגדיר אילו מסמכים ה־AI רשאי לקרוא, מי מאשר הצעה ומה צריך לתעד לפי הדרישות בענף שלכם.",
+    offer: "לקוח שואל מה המחיר שסוכם. ה־AI מאתר את הסכום בחוזה שהנציג מורשה לקרוא ומכין תשובה. הנציג בודק ושולח.",
+    design: "בשיחה של 20 דקות נבחר מה לבדוק, למי לתת גישה ומה לתעד. נגדיר איך למדוד אם החיסכון בזמן מצדיק את עלויות ההקמה, הבקרה והתחזוקה.",
     background: "פרויקטים והכשרות",
     providerCall: "תכנון בדיקת הרשאות · 20 דקות חינם",
     name: 'אריק אריאל רימון', role: 'מייסד SundAI',
     experience: "כבר יותר מעשור אני מקים ומפתח עסקים ומנהל צוותים.",
-    lead: "אני מפתח מערכות AI באמצעות <strong>Python</strong> ו־<strong><bdi>Microsoft Azure</bdi></strong>. לפני ההשקה אני בודק אם הוראה מטעה עלולה לגרום לעוזר להציע מחיר ישן או לחשוף חוזה של לקוח אחר.",
+    lead: "אני מפתח מערכות AI באמצעות <strong>Python</strong> ו־<strong><bdi>Microsoft Azure</bdi></strong> ובודק מה קורה כשמישהו מבקש מידע על לקוח אחר.",
     result: "אב־הטיפוס שבניתי ל־<bdi>Microsoft Sentinel</bdi> עבר <strong>48 בדיקות אוטומטיות</strong>.",
-    demo: "בדיקת הרשאות",
+    demo: "לשבע בדיקות ההרשאה",
     servicesTitle: "שירותים לארגונים", planner: "לתכנון תהליך עבודה (באנגלית)",
     services: [
       ["אוטומציה מאובטחת", "הכנת הצעת מחיר מפניית לקוח והעברתה לאישור לפני השליחה.", "לדוגמה של הצעת מחיר"],
@@ -48,21 +48,21 @@ const copy = {
       ["עוזרי AI לידע ארגוני", "איתור הנוהל הנכון במסמכים שהעובד רשאי לקרוא.", "להיכרות עם עוזרי AI"],
       ["אבטחת ענן", "הגבלת הגישה של העוזר לקריאה בלבד ובדיקת יומן הפעולות.", "לשירותי אבטחת ענן"]
     ],
-    call: "נבדוק מה כדאי לייעל · 20 דקות חינם",
+    call: "לתכנון בדיקה ראשונה · 20 דקות חינם",
     partner: "לספקי IT"
   },
   sv: {
     category: "AI-automatisering · Inbyggd säkerhet · GRC",
     title: ["När lönar sig AI?"],
-    offer: "Vi väljer en uppgift som tar tid, till exempel att ta fram offerter. Jag rekommenderar AI bara om tidsvinsten motiverar kostnaden för att komma igång, granska, rätta och underhålla lösningen.",
-    design: "Jag anpassar arbetssättet till era produkter och mål. Redan från början bestämmer vi vilka dokument AI får läsa, vem som godkänner offerten och vad ni behöver dokumentera enligt branschens regler.",
+    offer: "En kund frågar om priset. AI hämtar det avtalade priset från ett avtal som medarbetaren får läsa. Medarbetaren granskar svaret och skickar det.",
+    design: "På 20 minuter väljer vi vad vi ska testa, vem som behöver åtkomst och vad ni ska dokumentera. Vi bestämmer hur ni kan väga tidsvinsten mot kostnaden för att införa, granska och underhålla lösningen.",
     background: "Projekt och utbildning",
     providerCall: "Planera ett behörighetstest · 20 min gratis",
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
     experience: "I över tio år har jag startat och utvecklat företag och lett team.",
-    lead: "Jag bygger AI-flöden med <strong>Python</strong> och <strong>Microsoft Azure</strong>. Före lansering testar jag om en vilseledande instruktion kan få AI-assistenten att ange ett gammalt pris eller visa en annan kunds avtal.",
+    lead: "Jag bygger AI-flöden med <strong>Python</strong> och <strong>Microsoft Azure</strong>. Jag testar vad som händer när någon ber om en annan kunds uppgifter.",
     result: "Min prototyp för Microsoft Sentinel klarade <strong>48 automatiska tester</strong>.",
-    demo: "Behörighetstest",
+    demo: "Se 7 behörighetstester",
     servicesTitle: "Tjänster för företag", planner: "Planera ett arbetsflöde",
     services: [
       ["Säker AI-automatisering", "Skapa ett offertutkast från en förfrågan och låt en kollega godkänna det.", "Se hur offerten godkänns"],
@@ -70,21 +70,21 @@ const copy = {
       ["Interna AI-assistenter", "Hitta rätt rutin i dokument som medarbetaren får läsa.", "Utforska AI-assistenter"],
       ["Molnsäkerhet", "Ge AI enbart läsbehörighet och kontrollera aktivitetsloggarna.", "Läs om molnsäkerhet"]
     ],
-    call: "Boka ett gratis samtal · 20 min",
+    call: "Planera ett första test · 20 min gratis",
     partner: "För it-leverantörer"
   },
   da: {
     category: "AI-automatisering · Indbygget sikkerhed · GRC",
     title: ["Hvor kan AI betale sig?"],
-    offer: "Vi vælger en opgave, der tager tid, for eksempel at lave tilbud. Jeg anbefaler kun AI, hvis tidsbesparelsen opvejer udgifterne til opsætning, kontrol, rettelser og vedligeholdelse.",
-    design: "Jeg tilpasser løsningen til jeres produkter og mål. Fra starten aftaler vi, hvilke dokumenter AI må læse, hvem der godkender tilbuddet, og hvad I skal dokumentere efter reglerne i jeres branche.",
+    offer: "En kunde spørger om prisen. AI finder den aftalte pris i en kontrakt, som medarbejderen har adgang til. Medarbejderen tjekker svaret og sender det.",
+    design: "På 20 minutter vælger vi, hvad vi vil teste, hvem der skal have adgang, og hvad I skal dokumentere. Vi aftaler, hvordan I kan veje tidsgevinsten op mod udgifter til opsætning, kontrol og vedligeholdelse.",
     background: "Projekter og kurser",
     providerCall: "Planlæg en adgangstest · 20 min. gratis",
     name: 'Eric Ariel Rimón', role: 'Stifter af SundAI',
     experience: "I over ti år har jeg startet og udviklet virksomheder og ledet teams.",
-    lead: "Jeg bygger AI-løsninger med <strong>Python</strong> og <strong>Microsoft Azure</strong>. Før lancering tester jeg, om en vildledende instruktion kan få AI-assistenten til at bruge en gammel pris eller vise en anden kundes aftale.",
+    lead: "Jeg bygger AI-løsninger med <strong>Python</strong> og <strong>Microsoft Azure</strong>. Jeg tester, hvad der sker, når nogen beder om en anden kundes oplysninger.",
     result: "Min prototype til Microsoft Sentinel bestod <strong>48 automatiske test</strong>.",
-    demo: "Adgangstest",
+    demo: "Se 7 adgangstest",
     servicesTitle: "Ydelser til virksomheder", planner: "Planlæg en arbejdsgang",
     services: [
       ["Sikker AI-automatisering", "Lav et tilbud ud fra en forespørgsel, og få det godkendt af en kollega.", "Se, hvordan tilbuddet godkendes"],
@@ -92,7 +92,7 @@ const copy = {
       ["Interne AI-assistenter", "Find den rette vejledning i dokumenter, som medarbejderen må læse.", "Udforsk AI-assistenter"],
       ["Cloudsikkerhed", "Giv kun AI læseadgang, og gennemgå aktivitetsloggene.", "Læs om cloudsikkerhed"]
     ],
-    call: "Book en gratis samtale · 20 min.",
+    call: "Planlæg første test · 20 min. gratis",
     partner: "For it-leverandører"
   }
 };
@@ -115,7 +115,7 @@ function offerHeading(c, call) {
   <div class="biz-founder">
     <img src="/assets/brand-home/eric-ariel-rimon-300.webp"
       srcset="/assets/brand-home/eric-ariel-rimon-300.webp 300w, /assets/brand-home/eric-ariel-rimon-540.webp 540w"
-      sizes="(max-width: 430px) 80px, 108px"
+      sizes="(max-width: 520px) 96px, (max-width: 800px) 128px, 156px"
       width="300" height="375" loading="lazy" decoding="async" alt="${c.name}">
     <div class="biz-identity">
       <h3>${c.name}</h3>
@@ -123,18 +123,10 @@ function offerHeading(c, call) {
       <p class="biz-experience">${c.experience}</p>
     </div>
     <p class="biz-lead">${c.lead}</p>
-    <p class="biz-result-line">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg>
-      <span>${c.result}</span>
-    </p>
+    <p class="biz-result-line">${c.result}</p>
     <div class="biz-proof-links">
-      <a class="biz-background" href="${backgroundUrl}" aria-haspopup="dialog" aria-controls="founder-background">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h10l6 6v12H4zM14 3v6h6M8 13h8M8 17h5"/></svg>
-        <span>${c.background}</span>
-      </a>
-      <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">
-        ${icons['compliance-ai-governance']}<span>${c.demo}</span>
-      </a>
+      <a class="biz-background" href="${backgroundUrl}" aria-haspopup="dialog" aria-controls="founder-background">${c.background}</a>
+      <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}</a>
     </div>
   </div>
   <div class="biz-actions">
