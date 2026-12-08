@@ -44,7 +44,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-lead, .biz-proof-links, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-lead, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -99,6 +99,11 @@ async function probe() {
         box('#example-enquiries .biz-measure').height > 0, 'service card opens matching example');
       await toggle(library);
       check(doc.querySelectorAll('.biz-founder').length === 1, 'founder repeated');
+      const separate = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+      check(separate(box('.biz-founder img'), box('.biz-identity h3')), 'portrait overlaps name');
+      const proof = [...doc.querySelectorAll('.biz-proof-links a')].map(a => a.getBoundingClientRect());
+      check(proof.length === 2 && proof.every(rect => rect.height >= 44) && separate(...proof), 'profile links need separate tap targets');
+      check(separate(box('.biz-founder'), box('.biz-heading .biz-actions')), 'profile overlaps booking actions');
       const courses = [...doc.querySelectorAll('.pc-course-list > details')];
       check(courses.length === 6 && courses.every(item => !item.open), 'training should start collapsed');
       for (const course of courses) {
@@ -112,7 +117,7 @@ async function probe() {
       more.focus({preventScroll:true});
       more.click();
       check(about.open && about.scrollWidth <= about.clientWidth + 1 && about.scrollTop === 0, 'background dialog');
-      check(about.querySelectorAll('a').length === 4, 'linked lab examples and training');
+      check(about.querySelectorAll('a').length === 5, 'linked lab examples, delivery project and training');
       about.querySelector('button').click();
       check(!about.open && doc.activeElement === more, 'background focus');
       const report = get('#access-report');

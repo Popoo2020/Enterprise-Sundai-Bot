@@ -578,7 +578,8 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
     const reportUrl = '/assets/brand-home/SundAI_Access_Test.pdf';
-    assert.ok(founder.includes('45') && hrefs(founder).includes(reportUrl), lang + ' founder evidence and printable report');
+    assert.ok(['Python', 'Microsoft Azure', 'Microsoft Sentinel', '48'].every(term => founder.includes(term)), lang + ' technical profile');
+    assert.ok(hrefs(founder).includes(reportUrl), lang + ' printable report');
     assert.equal((await readFile(publicFile(reportUrl))).toString('ascii', 0, 5), '%PDF-');
     const report = page.match(/<dialog id="access-report"[\s\S]*?<\/dialog>/)?.[0];
     assert.equal(report?.match(/<th scope="row">/g)?.length, 7, lang + ' seven access scenarios');
@@ -603,6 +604,7 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     assert.match(offer, /record|לתעד|dokumentera|dokumentere/);
     const profile = page.match(/<dialog id="founder-background"[\s\S]*?<\/dialog>/)?.[0];
     assert.ok(profile?.includes('RAG-Security-Eval-Harness') && profile.includes('Sentinel-AI-AutoTriage'), lang + ' linked test evidence');
+    assert.ok(profile.includes('45') && hrefs(profile).some(url => url.includes('/denmark-in-5-azure/')), lang + ' training experience and delivery example');
     assert.ok(profile.includes('Johns Hopkins') && profile.includes('EC-Council') && profile.includes('BSI'), lang + ' selected training');
     assert.match(report, /<details class="access-tests">/);
     assert.equal(report.match(/class="access-mobile-label"/g)?.length, 14, lang + ' paired mobile labels');
