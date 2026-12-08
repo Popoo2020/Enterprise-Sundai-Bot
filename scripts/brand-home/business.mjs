@@ -10,8 +10,8 @@ const copy = {
   en: {
     category: "AI automation · Secure by design · GRC",
     title: ["Is it worth automating?"],
-    offer: "A customer asks about pricing. AI finds the agreed rate in a contract your team can access. A colleague checks the draft before sending it.",
-    design: "In 20 minutes, we’ll decide what to test, who needs access and what to record. We’ll plan how to check that the time saved justifies setup, review and upkeep costs.",
+    offer: "AI looks up the price in the customer’s contract and drafts a reply. Before launch, we test whether it could reveal another customer’s prices.",
+    design: "On the call, we’ll pick one task. We’ll show you how to record the time it takes with and without AI. Will the savings cover setup and upkeep?",
     background: "Projects & training",
     providerCall: "Plan an access test · 20 min free",
     team: "Our team", growth: "We plan to start hiring soon.",
@@ -27,14 +27,14 @@ const copy = {
       ["Internal AI assistants", "Find the right procedure in documents the employee can read.", "Explore AI assistants"],
       ["Cloud security", "Limit AI to read-only access and check activity logs.", "Explore cloud security"]
     ],
-    call: "Plan your first test · 20 min free",
+    call: "Request a free 20-minute call",
     partner: "For IT providers"
   },
   he: {
     category: "אוטומציית AI עם אבטחה משלב התכנון · GRC",
     title: ["איפה AI ישתלם לכם?"],
-    offer: "לקוח שואל מה המחיר שסוכם. ה־AI מאתר את הסכום בחוזה שהנציג מורשה לקרוא ומכין תשובה. הנציג בודק ושולח.",
-    design: "בשיחה של 20 דקות נבחר מה לבדוק, למי לתת גישה ומה לתעד. נגדיר איך למדוד אם החיסכון בזמן מצדיק את עלויות ההקמה, הבקרה והתחזוקה.",
+    offer: "ה־AI מוצא את המחיר בחוזה של הלקוח ומנסח תשובה. לפני ההשקה אנחנו בודקים אם הוא עלול לחשוף מחירים של לקוח אחר.",
+    design: "בשיחה נבחר משימה ונראה איך לתעד את זמן העבודה עם AI ובלעדיו, כולל הבדיקה שלכם. האם החיסכון מצדיק את עלויות ההקמה והתחזוקה?",
     background: "פרויקטים והכשרות",
     providerCall: "תכנון בדיקת הרשאות · 20 דקות חינם",
     team: "הצוות שלנו", growth: "בקרוב נתחיל לגייס.",
@@ -50,14 +50,14 @@ const copy = {
       ["עוזרי AI לידע ארגוני", "איתור הנוהל הנכון במסמכים שהעובד רשאי לקרוא.", "להיכרות עם עוזרי AI"],
       ["אבטחת ענן", "הגבלת הגישה של העוזר לקריאה בלבד ובדיקת יומן הפעולות.", "לשירותי אבטחת ענן"]
     ],
-    call: "לתכנון בדיקה ראשונה · 20 דקות חינם",
+    call: "לתיאום שיחת היכרות חינם · 20 דקות",
     partner: "לספקי IT"
   },
   sv: {
     category: "AI-automatisering · Inbyggd säkerhet · GRC",
     title: ["När lönar sig AI?"],
-    offer: "En kund frågar om priset. AI hämtar det avtalade priset från ett avtal som medarbetaren får läsa. Medarbetaren granskar svaret och skickar det.",
-    design: "På 20 minuter väljer vi vad vi ska testa, vem som behöver åtkomst och vad ni ska dokumentera. Vi bestämmer hur ni kan väga tidsvinsten mot kostnaden för att införa, granska och underhålla lösningen.",
+    offer: "AI hittar priset i kundens avtal och skriver ett svarsförslag. Innan ni börjar använda verktyget testar vi om det kan visa en annan kunds priser.",
+    design: "Under samtalet väljer vi en uppgift och visar hur ni kan dokumentera tidsåtgången med och utan AI. Lönar det sig att införa och underhålla verktyget?",
     background: "Projekt och utbildning",
     providerCall: "Planera ett behörighetstest · 20 min gratis",
     team: "Vårt team", growth: "Vi planerar att bli fler inom kort.",
@@ -73,14 +73,14 @@ const copy = {
       ["Interna AI-assistenter", "Hitta rätt rutin i dokument som medarbetaren får läsa.", "Utforska AI-assistenter"],
       ["Molnsäkerhet", "Ge AI enbart läsbehörighet och kontrollera aktivitetsloggarna.", "Läs om molnsäkerhet"]
     ],
-    call: "Planera ett första test · 20 min gratis",
+    call: "Boka ett gratis samtal på 20 minuter",
     partner: "För it-leverantörer"
   },
   da: {
     category: "AI-automatisering · Indbygget sikkerhed · GRC",
     title: ["Hvor kan AI betale sig?"],
-    offer: "En kunde spørger om prisen. AI finder den aftalte pris i en kontrakt, som medarbejderen har adgang til. Medarbejderen tjekker svaret og sender det.",
-    design: "På 20 minutter vælger vi, hvad vi vil teste, hvem der skal have adgang, og hvad I skal dokumentere. Vi aftaler, hvordan I kan veje tidsgevinsten op mod udgifter til opsætning, kontrol og vedligeholdelse.",
+    offer: "AI finder prisen i kundens aftale og skriver et forslag til svar. Før I tager værktøjet i brug, tester vi, om det kan vise en anden kundes priser.",
+    design: "Vi vælger en opgave sammen og viser, hvordan I kan dokumentere tidsforbruget med og uden AI. Dækker besparelsen udgifterne til opsætning og vedligeholdelse?",
     background: "Projekter og kurser",
     providerCall: "Planlæg en adgangstest · 20 min. gratis",
     team: "Vores team", growth: "Vi regner med at udvide teamet snart.",
@@ -96,7 +96,7 @@ const copy = {
       ["Interne AI-assistenter", "Find den rette vejledning i dokumenter, som medarbejderen må læse.", "Udforsk AI-assistenter"],
       ["Cloudsikkerhed", "Giv kun AI læseadgang, og gennemgå aktivitetsloggene.", "Læs om cloudsikkerhed"]
     ],
-    call: "Planlæg første test · 20 min. gratis",
+    call: "Book en gratis samtale på 20 minutter",
     partner: "For it-leverandører"
   }
 };
