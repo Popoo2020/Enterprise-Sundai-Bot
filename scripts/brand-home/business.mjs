@@ -10,8 +10,8 @@ const copy = {
   en: {
     category: "AI automation · Secure by design · GRC",
     title: ["Is it worth automating?"],
-    offer: "AI looks up the price in the customer’s contract and drafts a reply. Before launch, we test whether it could reveal another customer’s prices.",
-    design: "On the call, we’ll pick one task. We’ll show you how to record the time it takes with and without AI. Will the savings cover setup and upkeep?",
+    offer: "“What do we pay for weekend support?” AI drafts a reply using the rate in that customer’s contract. Before launch, we test whether it could reveal another customer’s rate.",
+    design: "Bring one routine task to the call. We’ll show you how to record time saved after review and weigh it against setup and upkeep costs.",
     background: "Projects & training",
     providerCall: "Plan an access test · 20 min free",
     team: "Our team", growth: "We plan to start hiring soon.",
@@ -33,8 +33,8 @@ const copy = {
   he: {
     category: "אוטומציית AI עם אבטחה משלב התכנון · GRC",
     title: ["איפה AI ישתלם לכם?"],
-    offer: "ה־AI מוצא את המחיר בחוזה של הלקוח ומנסח תשובה. לפני ההשקה אנחנו בודקים אם הוא עלול לחשוף מחירים של לקוח אחר.",
-    design: "בשיחה נבחר משימה ונראה איך לתעד את זמן העבודה עם AI ובלעדיו, כולל הבדיקה שלכם. האם החיסכון מצדיק את עלויות ההקמה והתחזוקה?",
+    offer: "״כמה עולה לנו תמיכה בסוף השבוע?״ ה־AI מוצא את המחיר בחוזה של הלקוח ומנסח תשובה. לפני ההשקה אנחנו בודקים אם הוא עלול לחשוף מחיר של לקוח אחר.",
+    design: "בחרו משימה שחוזרת על עצמה. בשיחה נראה איך לתעד כמה זמן נחסך אחרי הבדיקה שלכם, והאם החיסכון מצדיק את עלויות ההקמה והתחזוקה.",
     background: "פרויקטים והכשרות",
     providerCall: "תכנון בדיקת הרשאות · 20 דקות חינם",
     team: "הצוות שלנו", growth: "בקרוב נתחיל לגייס.",
@@ -56,8 +56,8 @@ const copy = {
   sv: {
     category: "AI-automatisering · Inbyggd säkerhet · GRC",
     title: ["När lönar sig AI?"],
-    offer: "AI hittar priset i kundens avtal och skriver ett svarsförslag. Innan ni börjar använda verktyget testar vi om det kan visa en annan kunds priser.",
-    design: "Under samtalet väljer vi en uppgift och visar hur ni kan dokumentera tidsåtgången med och utan AI. Lönar det sig att införa och underhålla verktyget?",
+    offer: "”Vad kostar support på helgen?” AI hämtar priset ur kundens avtal och föreslår ett svar. Innan ni börjar testar vi om verktyget kan visa en annan kunds pris.",
+    design: "Välj en återkommande uppgift. Vi visar hur ni kan dokumentera tidsvinsten efter granskning och se om det lönar sig att införa och underhålla verktyget.",
     background: "Projekt och utbildning",
     providerCall: "Planera ett behörighetstest · 20 min gratis",
     team: "Vårt team", growth: "Vi planerar att bli fler inom kort.",
@@ -79,8 +79,8 @@ const copy = {
   da: {
     category: "AI-automatisering · Indbygget sikkerhed · GRC",
     title: ["Hvor kan AI betale sig?"],
-    offer: "AI finder prisen i kundens aftale og skriver et forslag til svar. Før I tager værktøjet i brug, tester vi, om det kan vise en anden kundes priser.",
-    design: "Vi vælger en opgave sammen og viser, hvordan I kan dokumentere tidsforbruget med og uden AI. Dækker besparelsen udgifterne til opsætning og vedligeholdelse?",
+    offer: "”Hvad koster support i weekenden?” AI finder prisen i kundens aftale og foreslår et svar. Før I går i gang, tester vi, om værktøjet kan vise en anden kundes pris.",
+    design: "Vælg en opgave, I ofte løser. Vi viser, hvordan I kan dokumentere den tid, I sparer efter jeres eget tjek. Dækker besparelsen opsætning og vedligeholdelse?",
     background: "Projekter og kurser",
     providerCall: "Planlæg en adgangstest · 20 min. gratis",
     team: "Vores team", growth: "Vi regner med at udvide teamet snart.",

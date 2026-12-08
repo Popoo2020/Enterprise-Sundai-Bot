@@ -34,6 +34,8 @@ async function probe() {
         return button.hash === target && get(target) && button.getBoundingClientRect().height >= 44;
       }), 'two usable service paths');
       check(box('.fr-hero-intro').height > 0 && box('.fr-hero-links').top >= box('.fr-title').bottom - 1, 'compact hero');
+      const automation = box('.fr-hero-intro .fr-lead'), workshop = box('.fr-workshop');
+      check(workshop.height > 0 && workshop.top > automation.bottom && box('.fr-trust-link').top >= workshop.bottom - 1, 'separate readable service pitches');
       check(box('.fr-hero-links').bottom - box('.fr-landing').top <= 645, 'service links too far down the page');
       check(box('#sd-hero-pills').top >= box('#sd-hero-art').bottom - 1, 'controls should follow the demo');
       for (const line of doc.querySelectorAll('.fr-title .fr-line')) {

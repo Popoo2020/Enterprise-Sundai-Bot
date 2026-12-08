@@ -20,7 +20,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fr-deck{display:grid;grid-template-columns:minmax(146px,clamp(154px,15.3vw,225px)) minmax(230px,400px);align-items:start;gap:clamp(22px,5.5vw,80px);margin-block-start:clamp(24px,2.8vw,42px)}
 .fr-hero-links{display:grid;gap:10px}
 .fr-hero-links .fr-action{text-wrap:balance}
-.fr-hero-intro .fr-lead{text-wrap:pretty;max-width:38ch;color:#e6e8ee}
+.fr-hero-intro .fr-lead{text-wrap:balance;max-width:38ch;color:#e6e8ee}
+.fr-hero-intro .fr-workshop{margin-block-start:.55em}
 .fr-lead strong{display:block;margin-block-end:.35em;color:white;font-weight:600;text-wrap:balance}
 .fr-hero-links .fr-action{padding-inline:.7rem}
 .fr-copy .fr-deck{margin-block-start:.65rem;column-gap:clamp(1.5rem,3.3vw,3.5rem)}
