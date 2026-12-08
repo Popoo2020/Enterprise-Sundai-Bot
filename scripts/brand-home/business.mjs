@@ -14,9 +14,10 @@ const copy = {
     design: "In 20 minutes, we’ll decide what to test, who needs access and what to record. We’ll plan how to check that the time saved justifies setup, review and upkeep costs.",
     background: "Projects & training",
     providerCall: "Plan an access test · 20 min free",
+    team: "Our team", growth: "We plan to start hiring soon.",
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
     experience: "I’ve spent over a decade building businesses and leading teams.",
-    lead: "I build AI workflows with <strong>Python</strong> and <strong>Microsoft Azure</strong>. I test what happens when someone asks for another client’s data.",
+    lead: "I use <strong>Python</strong> and <strong>Microsoft Azure</strong> to automate workflows. I test what happens when someone asks for another client’s data.",
     result: "My Microsoft Sentinel prototype passed <strong>48 automated tests</strong>.",
     demo: "See 7 access tests",
     servicesTitle: "Business services", planner: "Plan a workflow",
@@ -36,6 +37,7 @@ const copy = {
     design: "בשיחה של 20 דקות נבחר מה לבדוק, למי לתת גישה ומה לתעד. נגדיר איך למדוד אם החיסכון בזמן מצדיק את עלויות ההקמה, הבקרה והתחזוקה.",
     background: "פרויקטים והכשרות",
     providerCall: "תכנון בדיקת הרשאות · 20 דקות חינם",
+    team: "הצוות שלנו", growth: "בקרוב נתחיל לגייס.",
     name: 'אריק אריאל רימון', role: 'מייסד SundAI',
     experience: "כבר יותר מעשור אני מקים ומפתח עסקים ומנהל צוותים.",
     lead: "אני מפתח מערכות AI באמצעות <strong>Python</strong> ו־<strong><bdi>Microsoft Azure</bdi></strong> ובודק מה קורה כשמישהו מבקש מידע על לקוח אחר.",
@@ -58,6 +60,7 @@ const copy = {
     design: "På 20 minuter väljer vi vad vi ska testa, vem som behöver åtkomst och vad ni ska dokumentera. Vi bestämmer hur ni kan väga tidsvinsten mot kostnaden för att införa, granska och underhålla lösningen.",
     background: "Projekt och utbildning",
     providerCall: "Planera ett behörighetstest · 20 min gratis",
+    team: "Vårt team", growth: "Vi planerar att bli fler inom kort.",
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
     experience: "I över tio år har jag startat och utvecklat företag och lett team.",
     lead: "Jag bygger AI-flöden med <strong>Python</strong> och <strong>Microsoft Azure</strong>. Jag testar vad som händer när någon ber om en annan kunds uppgifter.",
@@ -80,6 +83,7 @@ const copy = {
     design: "På 20 minutter vælger vi, hvad vi vil teste, hvem der skal have adgang, og hvad I skal dokumentere. Vi aftaler, hvordan I kan veje tidsgevinsten op mod udgifter til opsætning, kontrol og vedligeholdelse.",
     background: "Projekter og kurser",
     providerCall: "Planlæg en adgangstest · 20 min. gratis",
+    team: "Vores team", growth: "Vi regner med at udvide teamet snart.",
     name: 'Eric Ariel Rimón', role: 'Stifter af SundAI',
     experience: "I over ti år har jeg startet og udviklet virksomheder og ledet teams.",
     lead: "Jeg bygger AI-løsninger med <strong>Python</strong> og <strong>Microsoft Azure</strong>. Jeg tester, hvad der sker, når nogen beder om en anden kundes oplysninger.",
@@ -112,23 +116,29 @@ function offerHeading(c, call) {
     <p class="biz-offer">${c.offer}</p>
     <p class="biz-offer">${c.design}</p>
   </div>
-  <div class="biz-founder">
-    <img src="/assets/brand-home/eric-ariel-rimon-300.webp"
-      srcset="/assets/brand-home/eric-ariel-rimon-300.webp 300w, /assets/brand-home/eric-ariel-rimon-540.webp 540w"
-      sizes="(max-width: 520px) 96px, (max-width: 800px) 128px, 156px"
-      width="300" height="375" loading="lazy" decoding="async" alt="${c.name}">
-    <div class="biz-identity">
-      <h3>${c.name}</h3>
-      <p class="biz-role">${c.role}</p>
-      <p class="biz-experience">${c.experience}</p>
+  <section class="biz-team" id="our-team" aria-labelledby="team-title">
+    <div class="biz-team-intro">
+      <h2 id="team-title">${c.team}</h2>
+      <p>${c.growth}</p>
     </div>
-    <p class="biz-lead">${c.lead}</p>
-    <p class="biz-result-line">${c.result}</p>
-    <div class="biz-proof-links">
-      <a class="biz-background" href="${backgroundUrl}" aria-haspopup="dialog" aria-controls="founder-background">${c.background}</a>
-      <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}</a>
+    <div class="biz-founder">
+      <img src="/assets/brand-home/eric-ariel-rimon-300.webp"
+        srcset="/assets/brand-home/eric-ariel-rimon-300.webp 300w, /assets/brand-home/eric-ariel-rimon-540.webp 540w"
+        sizes="(max-width: 520px) 96px, (max-width: 800px) 128px, 156px"
+        width="300" height="375" loading="lazy" decoding="async" alt="${c.name}">
+      <div class="biz-identity">
+        <h3>${c.name}</h3>
+        <p class="biz-role">${c.role}</p>
+        <p class="biz-experience">${c.experience}</p>
+      </div>
+      <p class="biz-lead">${c.lead}</p>
+      <p class="biz-result-line">${c.result}</p>
+      <div class="biz-proof-links">
+        <a class="biz-background" href="${backgroundUrl}" aria-haspopup="dialog" aria-controls="founder-background">${c.background}</a>
+        <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}</a>
+      </div>
     </div>
-  </div>
+  </section>
   <div class="biz-actions">
     <a class="fr-action" href="${call}">${c.call}</a>
     <a class="biz-partner" href="#it-providers">${c.partner}</a>

@@ -55,7 +55,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-hero-links, .fr-lead, .fr-hero-links .fr-action, .fr-art, #sd-hero-pills, .pc-audience, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-hero-links, .fr-lead, .fr-hero-links .fr-action, .fr-art, #sd-hero-pills, .pc-audience, .biz-team-intro, .biz-team-intro p, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -111,10 +111,14 @@ async function probe() {
       await toggle(library);
       check(doc.querySelectorAll('.biz-founder').length === 1, 'founder repeated');
       const separate = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+      const team = box('.biz-team-intro');
+      check(team.height > 0 && team.bottom < box('.biz-founder').top, 'team label must sit above the profile');
+      check(separate(box('#team-title'), box('.biz-team-intro p')), 'team label overlaps hiring plans');
+      check(separate(box('.biz-team'), box('.biz-question')), 'team overlaps offer');
       check(separate(box('.biz-founder img'), box('.biz-identity h3')), 'portrait overlaps name');
       const proof = [...doc.querySelectorAll('.biz-proof-links a')].map(a => a.getBoundingClientRect());
       check(proof.length === 2 && proof.every(rect => rect.height >= 44) && separate(...proof), 'profile links need separate tap targets');
-      check(separate(box('.biz-founder'), box('.biz-heading .biz-actions')), 'profile overlaps booking actions');
+      check(separate(box('.biz-team'), box('.biz-heading .biz-actions')), 'profile overlaps booking actions');
       const courses = [...doc.querySelectorAll('.pc-course-list > details')];
       check(courses.length === 6 && courses.every(item => !item.open), 'training should start collapsed');
       const filters = [...doc.querySelectorAll('.pc-audience button')];
@@ -224,7 +228,7 @@ export async function checkHomeViewports(target, t) {
       'http://127.0.0.1:' + server.address().port + '/probe'], {timeout:90000, maxBuffer:2**20});
     const result = stdout.match(/<output>([^<]*)<\/output>/)?.[1];
     assert.equal(result, 'passed 24', result || 'Missing browser test output');
-    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the compact hero, course filters, pilot, founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
+    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the compact hero, course filters, pilot, team introduction, founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
   } finally {
     server.close();
     server.closeAllConnections();
