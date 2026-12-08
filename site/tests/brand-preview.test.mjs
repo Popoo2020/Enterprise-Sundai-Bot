@@ -529,9 +529,9 @@ test('the library exposes each retained guide at its established URL in the curr
   }
 });
 
-test('secure AI adoption headline and editorial series stay localised and actionable', async () => {
-  const first = {en:'Secure AI Adoption.',he:'הטמעת AI מאובטחת.',sv:'Säker AI-implementering.',da:'Sikker AI-implementering.'};
-  const second = {en:'AI Workshops.',he:'סדנאות AI לכיתה.',sv:'AI-kurser i skolan.',da:'AI-kurser til skoler.'};
+test('customer benefit, secure AI adoption and editorial series stay localised and actionable', async () => {
+  const first = {"en": "Less searching.", "he": "פחות חיפושים.", "sv": "Mindre letande.", "da": "Mindre søgetid."};
+  const second = {"en": "Faster replies.", "he": "מענה מהיר יותר.", "sv": "Snabbare svar.", "da": "Hurtigere svar."};
   const principle = {en:'Compliance first. AI second.',he:'קודם דרישות ובקרות. אחר כך AI.',sv:'Kraven först. AI sedan.',da:'Kravene først. AI bagefter.'};
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
@@ -545,7 +545,7 @@ test('secure AI adoption headline and editorial series stay localised and action
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
     assert.ok(title?.includes('<span class="fr-line">'+first[lang]+'</span> <span class="fr-line">'), lang+' headline and separating space');
-    assert.ok(title.includes(second[lang]), lang+' retains workshop headline');
+    assert.ok(title.includes(second[lang]), lang+' shows the customer benefit');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero?.includes(`<p class="fr-principle">${principle[lang]}</p><h1`), lang+' places the principle above the offer');
     assert.ok(hero.includes('<a class="fr-action" href="#organisations">'), lang+' links to the founder and business offer');
@@ -597,7 +597,15 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     }
     const partners = page.match(/<section id="it-providers"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hrefs(partners).includes(reportUrl) && !hrefs(partners).includes('#it-providers'), lang + ' provider report without a self-link');
-    assert.ok(page.includes(({en:'Answer clients faster.', he:'עונים ללקוחות מהר יותר.', sv:'Svara kunderna snabbare.', da:'Svar kunderne hurtigere.'})[lang]));
+    const offer = page.match(/<div class="biz-question">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(offer.includes(({"en": "Is it worth automating?", "he": "איפה AI ישתלם לכם?", "sv": "När lönar sig AI?", "da": "Hvor kan AI betale sig?"})[lang]) && offer.includes('GRC'), lang + ' cost and controls');
+    assert.match(offer, /upkeep|תחזוקה|underhålla|vedligeholdelse/);
+    assert.match(offer, /record|לתעד|dokumentera|dokumentere/);
+    const profile = page.match(/<dialog id="founder-background"[\s\S]*?<\/dialog>/)?.[0];
+    assert.ok(profile?.includes('RAG-Security-Eval-Harness') && profile.includes('Sentinel-AI-AutoTriage'), lang + ' linked test evidence');
+    assert.ok(profile.includes('Johns Hopkins') && profile.includes('EC-Council') && profile.includes('BSI'), lang + ' selected training');
+    assert.match(report, /<details class="access-tests">/);
+    assert.equal(report.match(/class="access-mobile-label"/g)?.length, 14, lang + ' paired mobile labels');
     assert.ok(partners.includes(({en:'another client’s contract?', he:'לחשוף חוזה של לקוח אחר?', sv:'en annan kunds avtal?', da:'en anden kundes aftale?'})[lang]));
     const training = page.slice(page.indexOf('id="courses"'), page.indexOf('id="articles"'));
     assert.equal(training.match(/class="msp-exercise"/g)?.length, 2, lang + ' exercises in staff workshop');

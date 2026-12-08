@@ -44,7 +44,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('#biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-lead, .biz-proof-links, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -107,6 +107,14 @@ async function probe() {
         checkWidth();
       }
       await toggle(courses.at(-1));
+      const about = get('#founder-background');
+      const more = get('.biz-background');
+      more.focus({preventScroll:true});
+      more.click();
+      check(about.open && about.scrollWidth <= about.clientWidth + 1 && about.scrollTop === 0, 'background dialog');
+      check(about.querySelectorAll('a').length === 4, 'linked lab examples and training');
+      about.querySelector('button').click();
+      check(!about.open && doc.activeElement === more, 'background focus');
       const report = get('#access-report');
       for (const id of ['#organisations', '#it-providers']) {
         const heading = id === '#organisations' ? '#biz-title' : '#msp-title';
@@ -122,6 +130,20 @@ async function probe() {
         check(report.open && report.querySelectorAll('tbody tr').length === 7, id + ' access report');
         check(report.scrollWidth <= report.clientWidth + 1 && box('#access-report').width <= width, id + ' report overflow');
         check(box('.access-head button').width >= 44 && box('.access-head button').height >= 44, id + ' report close control');
+        const tests = report.querySelector('.access-tests');
+        check(!tests.open && report.scrollTop === 0, 'report should open on the short explanation');
+        await toggle(tests);
+        check(tests.open && box('.access-tests tbody').height > 0, 'test results must expand');
+        check(report.scrollWidth <= report.clientWidth + 1, 'expanded report overflow');
+        for (const row of tests.querySelectorAll('tbody tr')) {
+          const [request, before, after] = row.children;
+          check([...row.children].every(el => el.scrollWidth <= el.clientWidth + 1), 'clipped test result');
+          if (width <= 600) {
+            check(request.getBoundingClientRect().bottom <= before.getBoundingClientRect().top + 1 &&
+              before.getBoundingClientRect().bottom <= after.getBoundingClientRect().top + 1, 'mobile results must stack');
+            check([...row.querySelectorAll('.access-mobile-label')].every(el => el.getBoundingClientRect().height > 0), 'missing mobile label');
+          }
+        }
         report.querySelector('button').click();
         check(!report.open, id + ' report did not close');
         check(doc.activeElement === trigger, id + ' lost focus after closing report');
@@ -170,7 +192,7 @@ export async function checkHomeViewports(target, t) {
       'http://127.0.0.1:' + server.address().port + '/probe'], {timeout:90000, maxBuffer:2**20});
     const result = stdout.match(/<output>([^<]*)<\/output>/)?.[1];
     assert.equal(result, 'passed 24', result || 'Missing browser test output');
-    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including both access reports, expanded examples and language menus.');
+    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
   } finally {
     server.close();
     server.closeAllConnections();

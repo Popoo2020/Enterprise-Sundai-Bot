@@ -1,3 +1,4 @@
+import { backgroundDialog, backgroundUrl } from './founder-background.mjs';
 import { workflowExamples } from './workflow-examples.mjs';
 import { accessReport, reportUrl } from './access-report.mjs';
 import { providerCollaboration } from './provider-collaboration.mjs';
@@ -7,13 +8,16 @@ import { callUrl } from './call.mjs';
 const serviceSlugs = ['secure-ai-automation','compliance-ai-governance','private-ai-agents-rag','cloud-security'];
 const copy = {
   en: {
-    category: 'Governance, risk and compliance (GRC)',
-    title: ["Answer clients faster.", "Keep their data separate."],
-    offer: "I help IT and service teams test one AI workflow before launch. You get a report showing what passed, what failed and what to fix first.",
+    category: "AI automation · Secure by design · GRC",
+    title: ["Is it worth automating?"],
+    offer: "We pick one task that slows your team down, like preparing quotes. I recommend AI only if the time saved justifies the cost of setup, review, corrections and upkeep.",
+    design: "I design the workflow around your products and goals. From day one, we define what AI can read, who approves a quote and what your industry rules require you to record.",
+    background: "My background and tests",
+    providerCall: "Plan an access test · 20 min free",
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
-    experience: "I build and test AI access controls. I’ve spent over a decade leading businesses and teams, including a team of 45+ in Finland’s public sector.",
-    lead: "For a weekend support request, I test whether AI can cite the right contract without revealing another client’s rates.",
-    demo: "See a sample access report",
+    experience: "I’ve spent over a decade starting and growing businesses and leading teams. In Finland’s public sector, I coordinated onboarding and training for over 45 colleagues.",
+    lead: "I build AI tools that search company documents. I test where they fail by giving them outdated prices, misleading instructions or a request for another client’s data.",
+    demo: "See a privacy test",
     servicesTitle: "Business services", planner: "Plan a workflow",
     services: [
       ["Secure AI automation", "Prepare a quote from an enquiry and send it to a colleague for approval.", "See the quote workflow"],
@@ -21,17 +25,20 @@ const copy = {
       ["Internal AI assistants", "Find the right procedure in documents the employee can read.", "Explore AI assistants"],
       ["Cloud security", "Limit AI to read-only access and check activity logs.", "Explore cloud security"]
     ],
-    call: "Plan an AI access test · Free 20-min call",
+    call: "Discuss your workflow · 20 min free",
     partner: "For IT providers"
   },
   he: {
-    category: 'ממשל, ניהול סיכונים וציות (GRC)',
-    title: ["עונים ללקוחות מהר יותר.", "מפרידים בין נתוני הלקוחות."],
-    offer: "אני בודק עם צוותי שירות ו־IT תהליך עבודה אחד לפני השקת עוזר ה־AI. תקבלו דוח שמראה מה עבד, מה נכשל ומה כדאי לתקן קודם.",
+    category: "אוטומציית AI עם אבטחה משלב התכנון · GRC",
+    title: ["איפה AI ישתלם לכם?"],
+    offer: "נבחר משימה שגוזלת זמן, כמו הכנת הצעות מחיר. אמליץ על AI רק אם החיסכון מצדיק את עלויות ההקמה, הבדיקה, התיקונים והתחזוקה לאורך זמן.",
+    design: "אני מתאים את התהליך למוצרים וליעדים שלכם. כבר בתכנון נגדיר אילו מסמכים ה־AI רשאי לקרוא, מי מאשר הצעה ומה צריך לתעד לפי הדרישות בענף שלכם.",
+    background: "הניסיון והבדיקות שלי",
+    providerCall: "תכנון בדיקת הרשאות · 20 דקות חינם",
     name: 'אריק אריאל רימון', role: 'מייסד SundAI',
-    experience: "אני מפתח ובודק מנגנוני הרשאות למערכות AI. יש לי יותר מעשור של ניסיון עסקי, כולל ניהול צוות של יותר מ־45 עובדים בשירות הציבורי בפינלנד.",
-    lead: "כשלקוח שואל על תמיכה בסוף השבוע, אני בודק אם העוזר מפנה לסעיף הנכון בחוזה בלי לחשוף תעריפים של לקוח אחר.",
-    demo: "לדוח בדיקת הרשאות לדוגמה",
+    experience: "כבר יותר מעשור אני עוסק ביזמות, בפיתוח עסקי ובניהול צוותים. בשירות הציבורי בפינלנד ריכזתי קליטה והדרכה של יותר מ־45 עובדים.",
+    lead: "אני בונה כלי AI שמחפשים תשובות במסמכי החברה, ואז מנסה להכשיל אותם בעזרת מחירון ישן, הוראה מטעה בתוך מסמך או בקשה למידע של לקוח אחר.",
+    demo: "איך בודקים למי יש גישה",
     servicesTitle: "שירותים לארגונים", planner: "לתכנון תהליך עבודה (באנגלית)",
     services: [
       ["אוטומציה מאובטחת", "הכנת הצעת מחיר מפניית לקוח והעברתה לאישור לפני השליחה.", "לדוגמה של הצעת מחיר"],
@@ -39,17 +46,20 @@ const copy = {
       ["עוזרי AI לידע ארגוני", "איתור הנוהל הנכון במסמכים שהעובד רשאי לקרוא.", "להיכרות עם עוזרי AI"],
       ["אבטחת ענן", "הגבלת הגישה של העוזר לקריאה בלבד ובדיקת יומן הפעולות.", "לשירותי אבטחת ענן"]
     ],
-    call: "שיחת תכנון לבדיקת הרשאות · 20 דקות חינם",
+    call: "נבדוק מה כדאי לייעל · 20 דקות חינם",
     partner: "לספקי IT"
   },
   sv: {
-    category: 'Styrning, riskhantering och regelefterlevnad (GRC)',
-    title: ["Svara kunderna snabbare.", "Håll kunddata åtskilda."],
-    offer: "Jag testar ett AI-flöde med ert it- eller serviceteam före lansering. Rapporten visar vad som fungerade, vad som brast och vad ni bör åtgärda först.",
+    category: "AI-automatisering · Inbyggd säkerhet · GRC",
+    title: ["När lönar sig AI?"],
+    offer: "Vi väljer en uppgift som tar tid, till exempel att ta fram offerter. Jag rekommenderar AI bara om tidsvinsten motiverar kostnaden för att komma igång, granska, rätta och underhålla lösningen.",
+    design: "Jag anpassar arbetssättet till era produkter och mål. Redan från början bestämmer vi vilka dokument AI får läsa, vem som godkänner offerten och vad ni behöver dokumentera enligt branschens regler.",
+    background: "Min bakgrund och mina tester",
+    providerCall: "Planera ett behörighetstest · 20 min gratis",
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
-    experience: "Jag utvecklar och testar behörighetskontroller för AI. Jag har över tio års erfarenhet av företagande och har lett en enhet med fler än 45 medarbetare i Finlands offentliga sektor.",
-    lead: "När en kund frågar om helgsupport testar jag om AI hänvisar till rätt avsnitt i avtalet utan att visa en annan kunds priser.",
-    demo: "Se ett exempel på en testrapport",
+    experience: "Jag har över tio års erfarenhet av företagande, affärsutveckling och teamledning. I Finlands offentliga sektor samordnade jag introduktion och utbildning för över 45 medarbetare.",
+    lead: "Jag bygger AI-verktyg som söker svar i företagets dokument. Sedan försöker jag få dem att göra fel med gamla prislistor, vilseledande instruktioner och frågor om andra kunders uppgifter.",
+    demo: "Se ett behörighetstest",
     servicesTitle: "Tjänster för företag", planner: "Planera ett arbetsflöde",
     services: [
       ["Säker AI-automatisering", "Skapa ett offertutkast från en förfrågan och låt en kollega godkänna det.", "Se hur offerten godkänns"],
@@ -57,17 +67,20 @@ const copy = {
       ["Interna AI-assistenter", "Hitta rätt rutin i dokument som medarbetaren får läsa.", "Utforska AI-assistenter"],
       ["Molnsäkerhet", "Ge AI enbart läsbehörighet och kontrollera aktivitetsloggarna.", "Läs om molnsäkerhet"]
     ],
-    call: "Planera ett behörighetstest · Gratis samtal (20 min)",
+    call: "Boka ett gratis samtal · 20 min",
     partner: "För it-leverantörer"
   },
   da: {
-    category: 'Styring, risikohåndtering og compliance (GRC)',
-    title: ["Svar kunderne hurtigere.", "Hold kundedata adskilt."],
-    offer: "Jeg tester én arbejdsgang med AI sammen med jeres it- eller serviceteam før lancering. Rapporten viser, hvad der virkede, hvad der gik galt, og hvad I bør rette først.",
+    category: "AI-automatisering · Indbygget sikkerhed · GRC",
+    title: ["Hvor kan AI betale sig?"],
+    offer: "Vi vælger en opgave, der tager tid, for eksempel at lave tilbud. Jeg anbefaler kun AI, hvis tidsbesparelsen opvejer udgifterne til opsætning, kontrol, rettelser og vedligeholdelse.",
+    design: "Jeg tilpasser løsningen til jeres produkter og mål. Fra starten aftaler vi, hvilke dokumenter AI må læse, hvem der godkender tilbuddet, og hvad I skal dokumentere efter reglerne i jeres branche.",
+    background: "Min baggrund og mine test",
+    providerCall: "Planlæg en adgangstest · 20 min. gratis",
     name: 'Eric Ariel Rimón', role: 'Stifter af SundAI',
-    experience: "Jeg udvikler og tester adgangskontrol til AI. Jeg har over ti års erfaring med at lede virksomheder og har ledet et team på over 45 medarbejdere i den offentlige sektor i Finland.",
-    lead: "Når en kunde spørger om weekendsupport, tester jeg, om AI henviser til det rette afsnit i aftalen uden at vise en anden kundes priser.",
-    demo: "Se et eksempel på en testrapport",
+    experience: "Jeg har arbejdet med iværksætteri, forretningsudvikling og teamledelse i over ti år. I den offentlige sektor i Finland koordinerede jeg introduktion og oplæring af over 45 medarbejdere.",
+    lead: "Jeg bygger AI-værktøjer, der finder svar i virksomhedens dokumenter. Så prøver jeg at få dem til at fejle med gamle prislister, vildledende instruktioner og spørgsmål om andre kunders oplysninger.",
+    demo: "Se en adgangstest",
     servicesTitle: "Ydelser til virksomheder", planner: "Planlæg en arbejdsgang",
     services: [
       ["Sikker AI-automatisering", "Lav et tilbud ud fra en forespørgsel, og få det godkendt af en kollega.", "Se, hvordan tilbuddet godkendes"],
@@ -75,7 +88,7 @@ const copy = {
       ["Interne AI-assistenter", "Find den rette vejledning i dokumenter, som medarbejderen må læse.", "Udforsk AI-assistenter"],
       ["Cloudsikkerhed", "Giv kun AI læseadgang, og gennemgå aktivitetsloggene.", "Læs om cloudsikkerhed"]
     ],
-    call: "Planlæg en adgangstest · Gratis samtale (20 min.)",
+    call: "Book en gratis samtale · 20 min.",
     partner: "For it-leverandører"
   }
 };
@@ -93,6 +106,7 @@ function offerHeading(c, call) {
     <p class="biz-category">${c.category}</p>
     <h2 id="biz-title">${c.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
     <p class="biz-offer">${c.offer}</p>
+    <p class="biz-offer">${c.design}</p>
   </div>
   <div class="biz-founder">
     <img src="/assets/brand-home/eric-ariel-rimon-300.webp"
@@ -105,7 +119,10 @@ function offerHeading(c, call) {
       <p class="biz-experience">${c.experience}</p>
     </div>
     <p class="biz-lead">${c.lead}</p>
-    <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}&nbsp;<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    <div class="biz-proof-links">
+      <a class="biz-background" href="${backgroundUrl}" aria-haspopup="dialog" aria-controls="founder-background">${c.background}</a>
+      <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}</a>
+    </div>
   </div>
   <div class="biz-actions">
     <a class="fr-action" href="${call}">${c.call}</a>
@@ -146,5 +163,6 @@ export function businessSection(locale, base, providerArt) {
     </section>
     ${providerCollaboration(locale, c, providerArt)}
     ${accessReport(locale)}
+    ${backgroundDialog(locale)}
   </div>`;
 }

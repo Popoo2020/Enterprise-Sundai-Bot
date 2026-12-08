@@ -99,22 +99,22 @@
   }
 })();
 
-// Keep a direct link to the printable report in browsers without dialog support.
-(() => {
-  const report = document.getElementById('access-report');
-  if (!report?.showModal) return;
-  for (const link of document.querySelectorAll('a[aria-controls="access-report"]')) {
+// Keep the link destinations available when native dialogs are unsupported.
+for (const panel of document.querySelectorAll('dialog.access-report')) {
+  if (!panel.showModal) continue;
+  for (const link of document.querySelectorAll(`a[aria-controls="${panel.id}"]`)) {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      report.showModal();
-      report.scrollTop = 0;
+      for (const detail of panel.querySelectorAll('details[open]')) detail.open = false;
+      panel.showModal();
+      panel.scrollTop = 0;
     });
   }
-  report.querySelector('button').addEventListener('click', () => report.close());
-  report.addEventListener('click', event => {
-    if (event.target !== report) return;
-    const box = report.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) report.close();
+  panel.querySelector('button').addEventListener('click', () => panel.close());
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const box = panel.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) panel.close();
   });
-})();
+}

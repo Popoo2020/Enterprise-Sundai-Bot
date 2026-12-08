@@ -53,7 +53,7 @@ export function providerCollaboration(locale, business, art) {
         <h2 id="msp-title">${t.title.join(' ')}</h2>
         <p class="msp-offer">${t.offer}</p>
         <div class="biz-actions">
-          <a class="fr-action" href="${callUrl(locale,'it-provider','partner')}">${business.call}</a>
+          <a class="fr-action" href="${callUrl(locale,'it-provider','partner')}">${business.providerCall}</a>
           <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${t.demo}</a>
         </div>
       </div>
