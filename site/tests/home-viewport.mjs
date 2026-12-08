@@ -28,13 +28,13 @@ async function probe() {
       await doc.fonts.ready;
       check(doc.documentElement.lang === lang && win.innerWidth === width, 'wrong locale or viewport');
       check(get('.biz-library').open && get('#example-onboarding').open, 'linked case did not open');
-      const offers = [...doc.querySelectorAll('.fr-offer')];
-      check(offers.length === 2 && offers.every((offer, index) => {
-        const button = offer.querySelector('a');
+      const actions = [...doc.querySelectorAll('.fr-hero-links .fr-action')];
+      check(actions.length === 2 && actions.every((button, index) => {
         const target = index ? '#courses' : '#organisations';
-        return button.hash === target && get(target) && button.getBoundingClientRect().height >= 44 &&
-          offer.querySelector('.fr-lead').textContent.trim().length > 0;
-      }), 'both services need an example and a usable link');
+        return button.hash === target && get(target) && button.getBoundingClientRect().height >= 44;
+      }), 'two usable service paths');
+      check(box('.fr-hero-intro').height > 0 && box('.fr-hero-links').top >= box('.fr-title').bottom - 1, 'compact hero');
+      check(box('#sd-hero-pills').top >= box('#sd-hero-art').bottom - 1, 'controls should follow the demo');
       for (const line of doc.querySelectorAll('.fr-title .fr-line')) {
         check(line.getBoundingClientRect().height < 1.5 * parseFloat(win.getComputedStyle(line).lineHeight), 'headline wraps: ' + line.textContent);
       }
@@ -54,7 +54,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-offer, .fr-lead, .fr-offer .fr-action, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-hero-links, .fr-lead, .fr-hero-links .fr-action, .fr-art, #sd-hero-pills, .pc-audience, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -116,9 +116,23 @@ async function probe() {
       check(separate(box('.biz-founder'), box('.biz-heading .biz-actions')), 'profile overlaps booking actions');
       const courses = [...doc.querySelectorAll('.pc-course-list > details')];
       check(courses.length === 6 && courses.every(item => !item.open), 'training should start collapsed');
+      const filters = [...doc.querySelectorAll('.pc-audience button')];
+      check(filters.length === 4 && filters.every(btn => btn.getBoundingClientRect().height >= 44), 'audience filters');
+      for (const key of ['schools', 'organisations', 'beginners', 'all']) {
+        const filter = get('[data-filter="' + key + '"]');
+        filter.click();
+        const showing = courses.filter(item => item.getClientRects().length);
+        check(filter.getAttribute('aria-pressed') === 'true' && showing.length ===
+          ({schools:2, organisations:3, beginners:1, all:6})[key] &&
+          showing.every(item => key === 'all' || item.dataset.audience === key), 'visible workshops for ' + key);
+        checkWidth();
+      }
       for (const course of courses) {
         await toggle(course);
         check(courses.filter(item => item.open).length === 1, 'only one training panel at a time');
+        if (course.querySelector('.pc-school-pilot')) {
+          check(box('.pc-school-pilot a').height >= 44, 'accessible school pilot link');
+        }
         checkWidth();
       }
       await toggle(courses.at(-1));
@@ -207,7 +221,7 @@ export async function checkHomeViewports(target, t) {
       'http://127.0.0.1:' + server.address().port + '/probe'], {timeout:90000, maxBuffer:2**20});
     const result = stdout.match(/<output>([^<]*)<\/output>/)?.[1];
     assert.equal(result, 'passed 24', result || 'Missing browser test output');
-    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
+    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the compact hero, course filters, pilot, founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
   } finally {
     server.close();
     server.closeAllConnections();

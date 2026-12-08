@@ -67,7 +67,7 @@ export function staffWorkshop(locale) {
   const exercises = t.exercises.map(([name, task]) =>
     `<div class="msp-exercise"><dt>${name}</dt><dd>${task}</dd></div>`
   ).join('');
-  return `<details class="pc-course" name="training">
+  return `<details class="pc-course" name="training" data-audience="organisations">
     <summary><span><small>${t.format}</small><strong>${t.practice}</strong></span><i aria-hidden="true"></i></summary>
     <div class="pc-course-body">
       <dl class="msp-exercises">${exercises}</dl>

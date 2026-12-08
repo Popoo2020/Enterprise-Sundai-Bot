@@ -118,3 +118,21 @@ for (const panel of document.querySelectorAll('dialog.access-report')) {
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) panel.close();
   });
 }
+
+// Keep the complete programme list available without JavaScript.
+(() => {
+  const filters = document.querySelector('.pc-audience');
+  if (!filters) return;
+  const buttons = [...filters.querySelectorAll('[data-filter]')];
+  const courses = [...document.querySelectorAll('.pc-course-list > details')];
+  if (!courses.length || courses.some(course => !course.dataset.audience)) return;
+  function choose(key) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === key));
+    for (const course of courses) {
+      course.hidden = key !== 'all' && course.dataset.audience !== key;
+      if (course.hidden) course.open = false;
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => choose(button.dataset.filter));
+  filters.hidden = false;
+})();

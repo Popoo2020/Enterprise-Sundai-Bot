@@ -34,7 +34,7 @@
       <img src="/brand/crew/v2/mark.webp" fetchpriority="high" alt="" decoding="async" width="256" height="256">
     </span>
     <div class="sd-socket"><div class="sd-socket-grid"></div><i class="sd-rail sd-r1"></i><i class="sd-rail sd-r2"></i><i class="sd-rail sd-r3"></i><i class="sd-rail sd-r4"></i><div class="sd-chip"><span class="sd-chip-label">GRC</span><span class="sd-chip-pins" aria-hidden="true">•••</span><strong dir="ltr">SundAI</strong><small dir="ltr">AI · 42001<br>REV 02 / EU</small></div></div>
-    <button type="button" class="sd-chip-action" data-governance><span class="sd-tiny-led" aria-hidden="true"></span><span data-sd-gov-msg aria-live="polite" data-he-key="review" data-he-text="בדיקת הרשאות ה־AI" data-sv-text="Granska AI:s åtkomst" data-da-text="Tjek AI-adgang">Check AI access</span><span data-gov-step aria-hidden="true" dir="ltr">+</span></button>
+    <button type="button" class="sd-chip-action" data-governance><span class="sd-tiny-led" aria-hidden="true"></span><span data-sd-gov-msg aria-live="polite" data-he-key="review" data-he-text="בדיקת גישה לחוזים" data-sv-text="Testa avtalsåtkomst" data-da-text="Test adgang til aftaler">Test contract access</span><span data-gov-step aria-hidden="true" dir="ltr">+</span></button>
     <noscript><a class="sd-chip-action" href="#examples"><span data-he-key="examples" data-he-text="לדוגמאות מהשטח" data-sv-text="Se exempel" data-da-text="Se eksempler">See examples</span></a></noscript>
   </div>
   <div class="sd-rag-scene" id="sd-demo-assistant" data-demo="2" role="group" hidden>
