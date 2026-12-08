@@ -116,7 +116,7 @@ function offerHeading(c, call) {
     <p class="biz-offer">${c.offer}</p>
     <p class="biz-offer">${c.design}</p>
   </div>
-  <section class="biz-team" id="our-team" aria-labelledby="team-title">
+  <div class="biz-team" id="our-team" role="group" aria-labelledby="team-title">
     <div class="biz-team-intro">
       <h2 id="team-title">${c.team}</h2>
       <p>${c.growth}</p>
@@ -138,7 +138,7 @@ function offerHeading(c, call) {
         <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}</a>
       </div>
     </div>
-  </section>
+  </div>
   <div class="biz-actions">
     <a class="fr-action" href="${call}">${c.call}</a>
     <a class="biz-partner" href="#it-providers">${c.partner}</a>

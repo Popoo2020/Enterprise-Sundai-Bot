@@ -584,7 +584,7 @@ test('automation, workshops and editorial series stay localised and actionable',
 test('each homepage pairs the founder with a localised IT offer, proof and two workshop exercises', async () => {
   for (const lang of languages) {
     const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
-    const team = page.match(/<section class="biz-team" id="our-team" aria-labelledby="team-title">([\s\S]*?)<\/section>/)?.[1];
+    const team = page.match(/<div class="biz-team" id="our-team" role="group" aria-labelledby="team-title">([\s\S]*?)<div class="biz-actions">/)?.[1];
     const label = {en:'Our team', he:'הצוות שלנו', sv:'Vårt team', da:'Vores team'}[lang];
     assert.ok(team?.includes('<h2 id="team-title">' + label + '</h2>'), lang + ' localised team heading');
     assert.match(team, /<\/h2>\s*<p>[^<]+<\/p>/);
