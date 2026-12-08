@@ -213,8 +213,10 @@ test('the school pilot links to a local quote and printable worksheet in every l
     assert.ok(quoteIntro?.includes(startingPrice[lang]), lang + ' price before the school quote form');
     assert.equal(course.split(startingPrice[lang]).length - 1, 1, lang + ' one price for the class pilot');
     const pilot = main(home).match(/<div class="pc-school-pilot">([\s\S]*?)<\/div>/)?.[1];
-    assert.ok(pilot?.includes(startingPrice[lang]) && hrefs(pilot).includes(youth + '#school-proposal'), lang + ' school pilot in the catalogue');
-    assert.equal(main(home).split(startingPrice[lang]).length - 1, 1, lang + ' school price only in the pilot panel');
+    // Translation attributes also contain the price. Count only the text rendered for this locale.
+    const textOnly = markup => markup.replace(/<[^>]+>/g, ' ');
+    assert.ok(pilot && textOnly(pilot).includes(startingPrice[lang]) && hrefs(pilot).includes(youth + '#school-proposal'), lang + ' school pilot in the catalogue');
+    assert.equal(textOnly(main(home)).split(startingPrice[lang]).length - 1, 1, lang + ' school price only in the pilot panel');
     const quote = course.match(/<form\b[^>]*id="school-proposal-form"[\s\S]*?<\/form>/)?.[0];
     assert.ok(quote?.includes('data-lang="' + lang + '"'), lang + ' form language');
     assert.match(quote, /action="\/api\/contact"/);

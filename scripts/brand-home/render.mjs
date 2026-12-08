@@ -92,7 +92,9 @@ export function renderHome(locale='en'){
   ${ribbon(c)}
  </section>`;
  const banner='<aside class="fr-banner" id="schools" aria-labelledby="class-workshop-title"><h2 id="class-workshop-title">'+escape(c.banner)+'</h2><div class="fr-banner-side"><div class="fr-school-crew fr-enter" aria-hidden="true"><img src="/brand/crew/v2/mark.webp" width="256" height="256" loading="lazy" decoding="async" alt=""><img src="/brand/crew/v2/bot.webp" width="256" height="256" loading="lazy" decoding="async" alt=""></div><p>'+escape(c.bannerLine)+'</p><a class="fr-action" href="'+course(locale,'youth')+'#school-proposal">'+escape(schoolPilotQuoteLabel(locale))+'</a><a class="fc-banner-link" href="'+course(locale,'youth')+'">'+escape(c.bannerCta)+' '+callArrow+'</a></div></aside>';
- const css=['shell','frame','hero','chapters','providers','knowledge'].map(n=>'<link rel="stylesheet" href="'+assetRoot+n+'.css">').join('\n');
- const js=['frame','hero','chapters','shell'].map(n=>'<script defer src="'+assetRoot+n+'.js"></script>').join('\n');
+ // Keep the markup and the changed hero, catalogue and profile assets in sync for returning visitors.
+ const version = name => ['shell','hero','chapters'].includes(name) ? '?v=dec08-compact' : '';
+ const css=['shell','frame','hero','chapters','providers','knowledge'].map(n=>'<link rel="stylesheet" href="'+assetRoot+n+'.css'+version(n)+'">').join('\n');
+ const js=['frame','hero','chapters','shell'].map(n=>'<script defer src="'+assetRoot+n+'.js'+version(n)+'"></script>').join('\n');
  return '<!doctype html><html lang="'+locale+'" dir="'+dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0b0d"><meta name="robots" content="noindex,nofollow"><title>'+escape(c.title)+'</title><meta name="description" content="'+escape(c.benefit+' '+c.lead)+'"><link rel="icon" href="/assets/favicon.svg">'+css+js+'</head><body><a class="fr-skip" href="#main">'+escape(c.skip)+'</a>'+renderHeader(locale)+'<main id="main">'+section+businessSection(locale,base(locale),localiseChapter(providerArt,locale))+'<div class="pc-wrap school-intro">'+banner+'</div>'+chaptersFor(locale)+resourcesSection(locale)+'</main>'+renderFooter(locale)+'</body></html>';
 }

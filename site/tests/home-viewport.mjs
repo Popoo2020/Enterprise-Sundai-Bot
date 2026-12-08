@@ -34,6 +34,7 @@ async function probe() {
         return button.hash === target && get(target) && button.getBoundingClientRect().height >= 44;
       }), 'two usable service paths');
       check(box('.fr-hero-intro').height > 0 && box('.fr-hero-links').top >= box('.fr-title').bottom - 1, 'compact hero');
+      check(box('.fr-hero-links').bottom - box('.fr-landing').top <= 645, 'service links too far down the page');
       check(box('#sd-hero-pills').top >= box('#sd-hero-art').bottom - 1, 'controls should follow the demo');
       for (const line of doc.querySelectorAll('.fr-title .fr-line')) {
         check(line.getBoundingClientRect().height < 1.5 * parseFloat(win.getComputedStyle(line).lineHeight), 'headline wraps: ' + line.textContent);
@@ -131,6 +132,8 @@ async function probe() {
         await toggle(course);
         check(courses.filter(item => item.open).length === 1, 'only one training panel at a time');
         if (course.querySelector('.pc-school-pilot')) {
+          const pilot = get('.pc-school-pilot');
+          check(pilot.innerText.includes('99') && pilot.innerText.includes('90') && pilot.innerText.includes('24'), 'school pilot facts');
           check(box('.pc-school-pilot a').height >= 44, 'accessible school pilot link');
         }
         checkWidth();
