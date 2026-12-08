@@ -557,7 +557,8 @@ test('automation, workshops and editorial series stay localised and actionable',
     const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
     assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
     assert.ok(hrefs(hero).includes('#courses'), lang+' links to the full workshop catalogue');
-    assert.equal(hero.match(/class="fr-lead"/g)?.length, 1, lang+' compact benefit and both services');
+    assert.equal(hero.match(/<p class="fr-lead(?: |")/g)?.length, 2, lang+' separate automation and workshop messages');
+    assert.match(hero, /<p class="fr-lead fr-workshop">[^<]+<\/p>/, lang+' workshop outcome');
     assert.match(hero, /<p class="fr-lead"><strong>[^<]+<\/strong> [^<]+<\/p>/);
     const brand = {en:'SundAI builds', he:'ב־SundAI אנחנו', sv:'SundAI bygger', da:'SundAI udvikler'};
     assert.ok(hero.includes('</strong> ' + brand[lang]), lang + ' opens in the company voice');
