@@ -559,6 +559,8 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.ok(hrefs(hero).includes('#courses'), lang+' links to the full workshop catalogue');
     assert.equal(hero.match(/class="fr-lead"/g)?.length, 1, lang+' compact benefit and both services');
     assert.match(hero, /<p class="fr-lead"><strong>[^<]+<\/strong> [^<]+<\/p>/);
+    const brand = {en:'SundAI builds', he:'ב־SundAI אנחנו', sv:'SundAI bygger', da:'SundAI udvikler'};
+    assert.ok(hero.includes('</strong> ' + brand[lang]), lang + ' opens in the company voice');
     assert.ok(hero.indexOf('id="sd-hero-pills"') > hero.indexOf('class="fr-art"'), lang+' demo controls sit with the illustration');
     assert.ok(hrefs(hero).includes(trust[lang]+'#before-launch'), lang+' links to project evidence');
     const evidencePage = await readFile(publicFile(trust[lang]), 'utf8');
@@ -582,6 +584,11 @@ test('automation, workshops and editorial series stay localised and actionable',
 test('each homepage pairs the founder with a localised IT offer, proof and two workshop exercises', async () => {
   for (const lang of languages) {
     const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
+    const team = page.match(/<div class="biz-team" id="our-team" role="group" aria-labelledby="team-title">([\s\S]*?)<div class="biz-actions">/)?.[1];
+    const label = {en:'Our team', he:'הצוות שלנו', sv:'Vårt team', da:'Vores team'}[lang];
+    assert.ok(team?.includes('<h2 id="team-title">' + label + '</h2>'), lang + ' localised team heading');
+    assert.match(team, /<\/h2>\s*<p>[^<]+<\/p>/);
+    assert.ok(team.includes('class="biz-founder"'), lang + ' existing profile belongs to the team');
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
     const reportUrl = '/assets/brand-home/SundAI_Access_Test.pdf';
