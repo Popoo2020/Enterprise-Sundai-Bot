@@ -442,6 +442,9 @@ test('public pages use localized trust links and publish discoverable guides and
     const fullCaseLink = evidence?.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>([\s\S]*?)<\/a>/);
     assert.ok(fullCaseLink && new URL(fullCaseLink[1], canonical('/')).pathname === casePath, lang + ' full case link matches early evidence');
     const casePage = await publicPage(casePath);
+    assert.match(resultSection, /73\s*%/, lang + ' onboarding saving on the homepage');
+    assert.match(main(casePage), /73\s*%/, lang + ' same onboarding saving on the case page');
+    assert.match(main(casePage), /DKK/, lang + ' currency for the case comparison');
     assert.match(casePage, new RegExp('<html[^>]*lang="' + lang + '"'), lang + ' case study destination language');
     const planner = home.match(/<a\b[^>]*href="([^"]*#planner)"[^>]*>([\s\S]*?)<\/a>/);
     assert.ok(planner, lang + ' workflow planner link');

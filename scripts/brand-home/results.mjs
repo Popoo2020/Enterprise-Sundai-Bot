@@ -5,7 +5,7 @@ const copy = {
     title: 'Real-world results',
     business: {
       tag: 'Business automation · Operational ROI',
-      heading: 'the founder reports ~73% lower onboarding and training costs',
+      heading: 'the owner measured a ~73% reduction in onboarding and training costs',
       body: 'We built an automated workflow that unified procedures, task tracking, quality checks, and inventory control. The result: far fewer repetitive questions to management, lower inventory costs through smarter supplier sourcing, faster staff onboarding and refreshers, and noticeably better customer service — with zero extra overhead.',
       link: 'Read the case study'
     },
@@ -20,7 +20,7 @@ const copy = {
     title: 'תוצאות אמיתיות מהשטח',
     business: {
       tag: 'אוטומציה לעסקים · חיסכון תפעולי',
-      heading: 'לפי המייסד, חיסכון של כ־73% בעלויות הקליטה והחפיפה',
+      heading: 'חיסכון של כ־73% בעלויות הקליטה והחפיפה לפי מדידת בעל העסק',
       body: 'הטמענו מערכת אוטומציה שריכזה נהלים, משימות, בקרות איכות וניהול מלאי במקום אחד. התוצאה: צמצום חד בשאלות חוזרות להנהלה, איתור ספקים זולים וחיסכון במלאי קיים, קיצור תהליכי חפיפה ורענון לעובדים ושיפור משמעותי בשירות הלקוחות — ללא תוספת הוצאות שוטפות.',
       link: 'למקרה המלא של קליטת העובדים'
     },
@@ -35,7 +35,7 @@ const copy = {
     title: 'Resultat från verkligheten',
     business: {
       tag: 'AI-automatisering · Driftsbesparing',
-      heading: 'enligt grundaren sjönk kostnaderna för introduktion och upplärning med cirka 73 %',
+      heading: 'ägarens mätning visar cirka 73 % lägre kostnader för introduktion och upplärning',
       body: 'Vi byggde ett automatiserat arbetsflöde som samlade rutiner, uppgifter, kvalitetskontroller och lagerstyrning. Resultatet: betydligt färre upprepade frågor till ledningen, lägre lagerkostnader genom smartare inköp, snabbare introduktion för personal och starkare kundservice — utan extra löpande kostnader.',
       link: 'Läs fallstudien'
     },
@@ -50,7 +50,7 @@ const copy = {
     title: 'Resultater fra virkeligheden',
     business: {
       tag: 'AI-automatisering · Driftsbesparelse',
-      heading: 'ifølge stifteren faldt udgifterne til onboarding og oplæring med ca. 73 %',
+      heading: 'ejerens måling viser ca. 73 % lavere udgifter til onboarding og oplæring',
       body: 'Vi byggede et automatiseret workflow, der samlede procedurer, opgaver, kvalitetskontrol og lagerstyring ét sted. Resultatet: markant færre gentagne spørgsmål til ledelsen, besparelser på lager og indkøb, hurtigere oplæring af medarbejdere og bedre kundeservice — uden ekstra driftsomkostninger.',
       link: 'Læs casen'
     },
