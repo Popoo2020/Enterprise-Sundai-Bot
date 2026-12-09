@@ -6,13 +6,13 @@ const copy = {
     business: {
       tag: 'Business automation · Operational ROI',
       heading: 'the owner measured a ~73% reduction in onboarding and training costs',
-      body: 'We built an automated workflow that unified procedures, task tracking, quality checks, and inventory control. The result: far fewer repetitive questions to management, lower inventory costs through smarter supplier sourcing, faster staff onboarding and refreshers, and noticeably better customer service — with zero extra overhead.',
+      body: 'We built an automated workflow that unified procedures, task tracking, quality checks, and inventory control. The result: far fewer repetitive questions to management, lower inventory costs through smarter supplier sourcing, faster staff onboarding and refreshers, and noticeably better customer service. This added no ongoing costs.',
       link: 'Read the case study'
     },
     education: {
       tag: 'Education partnership · Youth, staff & parents',
       heading: 'Preparing the next generation for safe AI and entrepreneurship',
-      body: 'In a sample lesson, students investigate who posted a suspicious clip and spot deepfakes, while teachers leave with a reusable worksheet. Together with TechBuddy, we train youth, teachers, staff, and parents in cybersecurity, data protection, management, and building a product — with practical tools for online risks.',
+      body: 'In a sample lesson, students investigate who posted a suspicious clip and spot deepfakes, while teachers leave with a reusable worksheet. Together with TechBuddy, we train youth, teachers, staff, and parents in cybersecurity, data protection, management, and building a product. Participants practise how to handle risks online.',
       link: 'Explore school workshops'
     }
   },
@@ -21,13 +21,13 @@ const copy = {
     business: {
       tag: 'אוטומציה לעסקים · חיסכון תפעולי',
       heading: 'חיסכון של כ־73% בעלויות הקליטה והחפיפה לפי מדידת בעל העסק',
-      body: 'הטמענו מערכת אוטומציה שריכזה נהלים, משימות, בקרות איכות וניהול מלאי במקום אחד. התוצאה: צמצום חד בשאלות חוזרות להנהלה, איתור ספקים זולים וחיסכון במלאי קיים, קיצור תהליכי חפיפה ורענון לעובדים ושיפור משמעותי בשירות הלקוחות — ללא תוספת הוצאות שוטפות.',
+      body: 'הטמענו מערכת אוטומציה שריכזה נהלים, משימות, בקרות איכות וניהול מלאי במקום אחד. התוצאה: צמצום חד בשאלות חוזרות להנהלה, איתור ספקים זולים וחיסכון במלאי קיים, קיצור תהליכי חפיפה ורענון לעובדים ושיפור משמעותי בשירות הלקוחות. ההוצאות השוטפות לא גדלו.',
       link: 'למקרה המלא של קליטת העובדים'
     },
     education: {
       tag: 'שותפות חינוכית · נוער, מורים והורים',
       heading: 'מחנכים את דור העתיד ל-AI בטוח ויזמות',
-      body: 'בשיעור לדוגמה תלמידים בודקים מי עומד מאחורי סרטון חשוד ומזהים Deepfake, והמורה יוצא עם דף פעילות לשימוש חוזר. יחד עם TechBuddy אנחנו מכשירים בני נוער, מורים, צוותים והורים בסייבר, אבטחת מידע, ניהול, יזמות ובניית מוצר — כולל כלים מעשיים להתמודדות עם סיכונים ברשת.',
+      body: 'בשיעור לדוגמה תלמידים בודקים מי עומד מאחורי סרטון חשוד ומזהים Deepfake, והמורה יוצא עם דף פעילות לשימוש חוזר. יחד עם TechBuddy אנחנו מכשירים בני נוער, מורים, צוותים והורים בסייבר, אבטחת מידע, ניהול, יזמות ובניית מוצר. המשתתפים מתרגלים איך להתמודד עם סיכונים ברשת.',
       link: 'לסדנאות לבתי ספר'
     }
   },
@@ -36,7 +36,7 @@ const copy = {
     business: {
       tag: 'AI-automatisering · Driftsbesparing',
       heading: 'ägarens mätning visar cirka 73 % lägre kostnader för introduktion och upplärning',
-      body: 'Vi byggde ett automatiserat arbetsflöde som samlade rutiner, uppgifter, kvalitetskontroller och lagerstyrning. Resultatet: betydligt färre upprepade frågor till ledningen, lägre lagerkostnader genom smartare inköp, snabbare introduktion för personal och starkare kundservice — utan extra löpande kostnader.',
+      body: 'Vi byggde ett automatiserat arbetsflöde som samlade rutiner, uppgifter, kvalitetskontroller och lagerstyrning. Resultatet: betydligt färre upprepade frågor till ledningen, lägre lagerkostnader genom smartare inköp, snabbare introduktion för personal och starkare kundservice. De löpande kostnaderna ökade inte.',
       link: 'Läs fallstudien'
     },
     education: {
@@ -51,7 +51,7 @@ const copy = {
     business: {
       tag: 'AI-automatisering · Driftsbesparelse',
       heading: 'ejerens måling viser ca. 73 % lavere udgifter til onboarding og oplæring',
-      body: 'Vi byggede et automatiseret workflow, der samlede procedurer, opgaver, kvalitetskontrol og lagerstyring ét sted. Resultatet: markant færre gentagne spørgsmål til ledelsen, besparelser på lager og indkøb, hurtigere oplæring af medarbejdere og bedre kundeservice — uden ekstra driftsomkostninger.',
+      body: 'Vi byggede et automatiseret workflow, der samlede procedurer, opgaver, kvalitetskontrol og lagerstyring ét sted. Resultatet: markant færre gentagne spørgsmål til ledelsen, besparelser på lager og indkøb, hurtigere oplæring af medarbejdere og bedre kundeservice. Driftsomkostningerne steg ikke.',
       link: 'Læs casen'
     },
     education: {

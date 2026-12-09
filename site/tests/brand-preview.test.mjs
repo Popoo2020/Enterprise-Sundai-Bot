@@ -551,12 +551,23 @@ test('the library exposes each retained guide at its established URL in the curr
 
 test('automation, workshops and editorial series stay localised and actionable', async () => {
   const headlines = {
-    en: 'AI workflows & workshops that protect client data — built only when ROI holds up.',
-    he: 'אוטומציות AI והדרכות שמגנות על מידע לקוחות — ונבנות רק כשזה משתלם.',
-    sv: 'AI-automatisering och utbildning som skyddar kunddata — bara när kalkylen håller.',
-    da: 'AI-automatisering og workshops der beskytter kundedata — kun når økonomien holder.'
+    en: 'AI workflows and workshops that protect client data. Built only when it pays off.',
+    he: 'אוטומציית AI והדרכות ששומרות על מידע הלקוחות. רק כשזה משתלם.',
+    sv: 'AI-automatisering och utbildning som skyddar kunddata. Bara när det lönar sig.',
+    da: 'AI-automatisering og workshops der beskytter kundedata. Kun når det betaler sig.'
   };
-  const principle = {"en": "Data control first. ROI second. Then AI.", "he": "שליטה בנתונים. כדאיות כלכלית. אחר כך AI.", "sv": "Datakontroll först. Lönsamhet sedan. Därefter AI.", "da": "Datakontrol først. Rentabilitet bagefter. Så AI."};
+  const principle = {
+    en: 'Compliance first. AI second.',
+    he: 'קודם בקרה ואבטחה. אחר כך AI.',
+    sv: 'Kraven först. AI sedan.',
+    da: 'Kravene først. AI bagefter.'
+  };
+  const closing = {
+    en: 'Bring one task. Leave with a clear first step.',
+    he: 'מביאים משימה אחת. יוצאים עם צעד ראשון ברור.',
+    sv: 'Ta med en uppgift. Gå därifrån med ett tydligt första steg.',
+    da: 'Tag én opgave med. Gå herfra med et klart første skridt.'
+  };
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
     'ai-token-waste-architecture-audit':'secure-ai-automation',
@@ -567,6 +578,9 @@ test('automation, workshops and editorial series stay localised and actionable',
   assert.equal(new Set(articleSlugs).size,articleSlugs.length);
   for (const lang of languages) {
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
+    assert.ok(home.includes('<h2>' + closing[lang] + '</h2>'), lang + ' closing invitation');
+    const pageCopy = home.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(pageCopy, /—|&mdash;|&#(?:8212|x2014);|--/i, lang + ' homepage punctuation');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
     assert.equal(title?.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim(), headlines[lang], lang + ' complete headline');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
