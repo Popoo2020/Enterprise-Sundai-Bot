@@ -112,6 +112,7 @@
 .biz-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;column-gap:clamp(2rem,4vw,4rem);row-gap:1.25rem;margin-block-end:clamp(2rem,3.4vw,3.25rem)}
 .biz-question{align-self:end;container-type:inline-size}
 .biz-question .biz-offer{margin-block-start:1rem;font-size:clamp(1rem,1.28vw,1.125rem);line-height:1.48;color:#34363e;text-wrap:pretty;max-width:62ch}
+.biz-question a{margin-block-start:.4rem;line-height:1.4;text-wrap:pretty}
 .biz-actions{grid-area:2/1;align-self:start}
 .biz-team{grid-area:1/2/3/3;min-width:0}
 .biz-team-intro{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .85rem;margin-block-end:1.15rem;padding-inline-start:.75rem;border-inline-start:3px solid var(--brand-blue)}
@@ -251,8 +252,8 @@
 }
 
 /* Native disclosures follow the course list, with one independent column per audience. */
-.biz-services-head a,.pc-business .biz-partner,.biz-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:.22em}
-.biz-services-head a:hover,.pc-business .biz-partner:hover,.biz-links a:hover{color:var(--brand-hover)}
+.biz-services-head a,.biz-question a,.pc-business .biz-partner,.biz-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:.22em}
+.biz-services-head a:hover,.biz-question a:hover,.pc-business .biz-partner:hover,.biz-links a:hover{color:var(--brand-hover)}
 .biz-examples,.biz-case{scroll-margin-block-start:.65rem}
 .biz-examples{margin-block-start:1.25rem}
 .biz-library>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;min-height:3.5rem;color:var(--brand-ink);font-size:1.1rem;font-weight:600;padding:.75rem 1.25rem;border-radius:12px;background:var(--brand-pale)}

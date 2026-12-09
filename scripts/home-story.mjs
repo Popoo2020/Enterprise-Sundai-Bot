@@ -4,6 +4,7 @@ import {experienceCopy,guideHubPath} from './home-experience.mjs';
 import {testimonials,testimonialCopy} from './testimonials.mjs';
 
 export const projectPaths={en:'/case-studies/ariels-pizza/',he:'/he/case-studies/ariels-pizza/',da:'/da/cases/ariels-pizza/',sv:'/sv/fallstudier/ariels-pizza/'};
+export const onboardingCostsId = 'onboarding-costs';
 export const caseHubs={en:'/case-studies/',da:'/da/cases/',sv:'/sv/fallstudier/'};
 export const storyCopy={
  he:{
@@ -90,5 +91,10 @@ export function projectPage(lang, r) {
  const assistant = r.assistantUrl || r.services + '#ai-assistants';
  const planLabel = lang === 'he' ? 'לתכנון אוטומציה לעסק' : categories[0].cta[lang];
  const assistantLabel = lang === 'he' ? 'לעוזרי AI ארגוניים' : categories[1].explore[lang];
- return `<section class="page-hero"><div class="container"><p class="eyebrow">${esc(t.caseLabel)}</p><h1>${esc(t.projectTitle)}</h1><p class="lead">${esc(t.projectIntro)}</p><p class="project-context">${esc(t.caseNote)}</p></div></section><section class="section"><div class="container project-layout"><article class="project-narrative">${t.projectSections.map(([heading, ...paragraphs]) => `<section><h2>${esc(heading)}</h2>${paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}</section>`).join('')}</article>${projectVisual(lang)}</div></section><section class="cta"><div class="container"><h2>${esc(t.related)}</h2><p>${esc(t.relatedText)}</p><div class="actions"><a class="button primary" href="${booking}"><span class="mobile-label">${esc(planLabel)} <span class="mobile-decoration" aria-hidden="true">↗</span></span></a><a class="button secondary" href="${esc(assistant)}"><span class="mobile-label">${esc(assistantLabel)} <span class="mobile-decoration" aria-hidden="true">↗</span></span></a></div></div></section>`;
+ const narrative = t.projectSections.map(([heading, ...paragraphs], index) => {
+   const target = index === 0 ? ` id="${onboardingCostsId}" tabindex="-1"` : '';
+   const body = paragraphs.map(text => `<p>${esc(text)}</p>`).join('');
+   return `<section><h2${target}>${esc(heading)}</h2>${body}</section>`;
+ }).join('');
+ return `<section class="page-hero"><div class="container"><p class="eyebrow">${esc(t.caseLabel)}</p><h1>${esc(t.projectTitle)}</h1><p class="lead">${esc(t.projectIntro)}</p><p class="project-context">${esc(t.caseNote)}</p></div></section><section class="section"><div class="container project-layout"><article class="project-narrative">${narrative}</article>${projectVisual(lang)}</div></section><section class="cta"><div class="container"><h2>${esc(t.related)}</h2><p>${esc(t.relatedText)}</p><div class="actions"><a class="button primary" href="${booking}"><span class="mobile-label">${esc(planLabel)} <span class="mobile-decoration" aria-hidden="true">↗</span></span></a><a class="button secondary" href="${esc(assistant)}"><span class="mobile-label">${esc(assistantLabel)} <span class="mobile-decoration" aria-hidden="true">↗</span></span></a></div></div></section>`;
 }
