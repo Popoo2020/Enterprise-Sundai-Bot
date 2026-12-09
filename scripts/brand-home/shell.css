@@ -74,6 +74,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fr-landing .fr-copy{container-type:inline-size}
 .fr-copy .fr-title{max-inline-size:100%;font-size:clamp(1.5rem,8.9cqi,5.75rem)}
 .fr-copy .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.375rem,8.1cqi,5.5rem)}
+.fr-copy .fr-title:lang(he){font-size:calc(.95 * clamp(1.5rem,8.9cqi,5.75rem));text-wrap:balance}
+.fr-title:lang(he) .fr-mark{align-self:flex-start;margin-block-start:.05em}
 @media(min-width:761px){
   .fr-copy .fr-title:lang(en){font-size:calc(.95 * clamp(1.5rem,8.9cqi,5.75rem));text-wrap:balance}
 }
