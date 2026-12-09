@@ -4,6 +4,8 @@ import { workflowExamples } from './workflow-examples.mjs';
 import { accessReport, reportUrl } from './access-report.mjs';
 import { providerCollaboration } from './provider-collaboration.mjs';
 import { agentWorkflowLink } from './agent-workflows.mjs';
+import { ericProfilePaths } from './eric-profile.mjs';
+import { profileCopy } from './eric-profile-copy.mjs';
 import { callUrl } from './call.mjs';
 
 const serviceSlugs = ['secure-ai-automation','compliance-ai-governance','private-ai-agents-rag','cloud-security'];
@@ -109,7 +111,7 @@ const icons = {
   'private-ai-agents-rag': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14a2 2 0 0 1 2 2v8H9l-6 4V4Zm5 4h6m-6 3h4m1 7h4l4 3V9"/></svg>'
 };
 
-function offerHeading(c, call) {
+function offerHeading(c, call, locale) {
   return `<header class="biz-heading">
   <div class="biz-question">
     <p class="biz-category">${c.category}</p>
@@ -135,6 +137,7 @@ function offerHeading(c, call) {
       <p class="biz-lead">${c.lead}</p>
       <p class="biz-result-line">${c.result}</p>
       <div class="biz-proof-links">
+        <a href="${ericProfilePaths[locale]}">${profileCopy[locale].aboutLabel}</a>
         <a class="biz-background" href="${backgroundUrl}" aria-haspopup="dialog" aria-controls="founder-background">${c.background}</a>
         <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}</a>
       </div>
@@ -168,7 +171,7 @@ export function businessSection(locale, base, providerArt) {
   return `<div class="pc-sections pc-business">
     <section class="pc-catalogue" id="organisations" aria-labelledby="biz-title">
       <div class="pc-wrap">
-        ${offerHeading(c, callUrl(locale, 'organisations', 'service'))}
+        ${offerHeading(c, callUrl(locale, 'organisations', 'service'), locale)}
         <div class="biz-services-head">
           <h2 id="services-title">${c.servicesTitle}</h2>
           <a href="https://sundaibot.com/${plannerPath}/secure-ai-automation/#planner" hreflang="${plannerLang}">${c.planner}</a>

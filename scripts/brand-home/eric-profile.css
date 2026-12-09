@@ -1,0 +1,141 @@
+.eric-profile {
+  --profile-rule: #d9dce4;
+  --profile-link: var(--brand-ink, #243d99);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+}
+.eric-profile .eric-wrap {
+  width: min(86%, 1120px);
+  margin-inline: auto;
+}
+.eric-profile :is(h1, h2, h3, p) { margin: 0; }
+.eric-profile :is(h1, h2, h3) { text-wrap: balance; }
+.eric-profile .eric-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  align-items: center;
+  padding-block: 1.25rem;
+  color: #505762;
+  font-size: .95rem;
+}
+.eric-profile .eric-crumb a,
+.eric-profile .eric-evidence {
+  color: var(--profile-link);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.eric-profile .eric-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(28vw, 300px);
+  grid-template-areas: 'identity portrait' 'pitch portrait';
+  column-gap: clamp(2rem, 7vw, 6rem);
+  row-gap: 1.2rem;
+  padding-block: clamp(.75rem, 2vw, 2rem) clamp(2.5rem, 5vw, 4rem);
+}
+.eric-profile .eric-identity { grid-area: identity; align-self: end; }
+.eric-profile .eric-role {
+  margin-block-end: .75rem;
+  color: var(--profile-link);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.eric-profile h1 {
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  font-weight: 600;
+}
+.eric-profile .eric-pitch { grid-area: pitch; align-self: start; }
+.eric-profile .eric-pitch p {
+  max-width: 57ch;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.5;
+}
+.eric-profile .eric-pitch .fr-action { margin-block-start: 1.45rem; }
+.eric-profile .eric-photo {
+  grid-area: portrait;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  align-self: center;
+}
+.eric-profile .eric-band,
+.eric-profile .eric-work {
+  padding-block: clamp(2rem, 4.2vw, 3.75rem);
+  border-block-start: 1px solid var(--profile-rule);
+}
+.eric-profile .eric-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.15rem, 4vw, 3.75rem);
+}
+.eric-profile h2 {
+  font-size: clamp(1.75rem, 2.9vw, 2.65rem);
+  line-height: 1.16;
+  letter-spacing: -.03em;
+  font-weight: 600;
+}
+.eric-profile h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.eric-profile .eric-prose p,
+.eric-profile .eric-background p,
+.eric-profile .eric-project p {
+  max-width: 64ch;
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: #383e48;
+}
+.eric-profile .eric-prose p + p { margin-block-start: .9rem; }
+.eric-profile .eric-background > div + div { margin-block-start: 1.35rem; }
+.eric-profile .eric-background p { margin-block-start: .3rem; }
+.eric-profile .eric-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 1.4rem;
+}
+.eric-profile .eric-project {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+  border: 1px solid var(--profile-rule);
+  border-block-start: 3px solid var(--brand-blue, #2563ec);
+  border-radius: .85rem;
+}
+.eric-profile .eric-project p { margin-block: .65rem 1rem; }
+.eric-profile .eric-evidence {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  align-self: start;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.eric-profile .eric-project a { margin-block-start: auto; }
+.eric-profile .eric-background a { margin-block-start: .6rem; }
+.eric-profile .eric-crumb a:hover,
+.eric-profile .eric-evidence:hover {
+  text-decoration-thickness: .13em;
+}
+:lang(he) .eric-profile :is(h1, h2) { letter-spacing: normal; }
+@media (max-width: 760px) {
+  .eric-profile .eric-wrap { width: calc(100% - 2rem); }
+  .eric-profile .eric-band { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .eric-profile .eric-intro {
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 24vw, 8rem);
+    grid-template-areas: 'identity portrait' 'pitch pitch';
+    gap: 1.25rem .85rem;
+  }
+  .eric-profile .eric-identity { align-self: center; }
+  .eric-profile .eric-role { margin-block-end: .4rem; }
+  .eric-profile h1 { font-size: clamp(2rem, 8.5vw, 3rem); }
+  .eric-profile .eric-photo { border-radius: .6rem; }
+  .eric-profile .eric-pitch .fr-action { margin-block-start: 1rem; }
+}

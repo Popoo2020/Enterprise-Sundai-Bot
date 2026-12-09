@@ -19,6 +19,7 @@ const serviceSlugs = ['compliance-ai-governance','cloud-security','secure-ai-aut
 const workflowSlug = 'enterprise-ai-agents';
 const shopifyPilot = 'shopify-first-order';
 const caseRoutes = {en:'/case-studies/ariels-pizza/', he:'/he/case-studies/ariels-pizza/', sv:'/sv/fallstudier/ariels-pizza/', da:'/da/cases/ariels-pizza/'};
+const profileRoutes = {en:'/about-eric/', he:'/he/about-eric/', sv:'/sv/om-eric/', da:'/da/om-eric/'};
 const trustRoutes = {en:'/trust/', he:'/he/trust/', sv:'/sv/tillit/', da:'/da/tillid/'};
 const parentService = 'private-ai-agents-rag';
 const servicePages = [...serviceSlugs, workflowSlug];
@@ -74,7 +75,7 @@ test('rendered pages use their requested language and have working local links',
   for (const locale of languages) {
     const titles = new Set();
     const routes = [
-      ['',''], ['intro-call',''], ['read',''], ...articleSlugs.map(slug=>['read',slug]),
+      ['',''], [profileRoutes[locale].split('/').at(-2),''], ['intro-call',''], ['read',''], ...articleSlugs.map(slug=>['read',slug]),
       ['free-guides',''], ...legacyGuideSlugs.map(slug=>['free-guides',slug]),
       ...courseSlugs.map(slug => ['courses', slug]),
       ...[...servicePages, shopifyPilot].map(slug => ['services', slug])
@@ -117,7 +118,11 @@ test('rendered pages use their requested language and have working local links',
       }
       const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
       anchorCache.set(route, ids);
-      if (section === 'intro-call') {
+      if (route === profileRoutes[locale]) {
+        assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]).mainEntity.name, 'Eric Ariel Rimón');
+        assert.equal((main(html).match(/<article class="eric-project">/g) || []).length, 3);
+        assert.ok(html.includes('dir="' + (locale === 'he' ? 'rtl' : 'ltr') + '"'));
+      } else if (section === 'intro-call') {
         assert.ok(ids.has('fc-native') && ids.has('request'), route + ' contact controls');
         assert.match(html, /action="\/api\/contact"/);
         assert.match(html, /<option value="training-partner" data-heading="[^"]+" data-outcome="[^"]+">[^<]+<\/option>/, route + ' localized training partnership');
@@ -126,6 +131,9 @@ test('rendered pages use their requested language and have working local links',
         assert.ok(hrefs(html).includes('https://sundaibot.com' + (locale === 'he' || locale === 'en' ? '/' : '/' + locale + '/') + 'book/'), route + ' existing online booking form');
         for (const topic of [...courseSlugs, ...serviceSlugs]) assert.ok(html.includes('value="' + topic + '"'), route + ' missing topic ' + topic);
       } else if (!section) {
+        const profileLink = 'href="' + profileRoutes[locale] + '"';
+        assert.ok(html.match(/<div class="biz-proof-links">([\s\S]*?)<\/div>/)[1].includes(profileLink));
+        assert.ok(!html.slice(0, html.indexOf('<main')).includes(profileLink), route + ' founder link belongs in the content');
         for (const id of ['schools','organisations','courses','evidence','sd-demo-school','sd-demo-governance','sd-demo-assistant']) {
           assert.ok(ids.has(id), route + ' missing section or interactive demo ' + id);
         }
@@ -342,7 +350,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
   const xml = await readFile(path.join(target,'sitemap-sundai.xml'),'utf8');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
   const routes = languages.flatMap(lang=>[
-    routeFor(lang),trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'governance-quote'),
+    routeFor(lang),profileRoutes[lang],trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'governance-quote'),
     routeFor(lang,'free-guides'),...legacyGuideSlugs.map(slug=>routeFor(lang,'free-guides',slug)),
     ...articleSlugs.map(slug=>routeFor(lang,'read',slug)),
     ...courseSlugs.map(slug=>routeFor(lang,'courses',slug)),

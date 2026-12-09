@@ -146,7 +146,7 @@ async function probe() {
       check(separate(box('.biz-team'), box('.biz-question')), 'team overlaps offer');
       check(separate(box('.biz-founder img'), box('.biz-identity h3')), 'portrait overlaps name');
       const proof = [...doc.querySelectorAll('.biz-proof-links a')].map(a => a.getBoundingClientRect());
-      check(proof.length === 2 && proof.every(rect => rect.height >= 44) && separate(...proof), 'profile links need separate tap targets');
+      check(proof.length === 3 && proof.every((rect, index) => rect.height >= 44 && proof.slice(index + 1).every(other => separate(rect, other))), 'profile links need separate tap targets');
       check(separate(box('.biz-team'), box('.biz-heading .biz-actions')), 'profile overlaps booking actions');
       const courses = [...doc.querySelectorAll('.pc-course-list > details')];
       check(courses.length === 6 && courses.every(item => !item.open), 'training should start collapsed');
