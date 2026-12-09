@@ -579,7 +579,7 @@ test('the library exposes each retained guide at its established URL in the curr
 test('automation, workshops and editorial series stay localised and actionable', async () => {
   const headlines = {
     en: 'Safe AI for client data. Built only when it pays off.',
-    he: 'AI בטוח למידע לקוחות. נבנה רק כשמשתלם.',
+    he: 'AI ששומר על נתוני הלקוחות. נבנה אותו רק אם זה משתלם לכם.',
     sv: 'Säker AI för kunddata. Bara när det lönar sig.',
     da: 'Sikker AI til kundedata. Kun når det betaler sig.'
   };

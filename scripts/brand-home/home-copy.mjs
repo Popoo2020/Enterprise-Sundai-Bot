@@ -10,7 +10,7 @@ export const homeCopy = {
     banner:"AI workshops for schools",bannerLine:'In one 90-minute session, pupils check who posted a clip and decide whether to share it. Your teacher gets a worksheet to use again.',bannerCta:'Explore the four-session course'
   },
   he: {
-    title:'אוטומציית AI מאובטחת לעסקים וסדנאות AI לבתי ספר | SundAI',first: "AI בטוח למידע לקוחות.", second: "נבנה רק כשמשתלם.",
+    title:'אוטומציית AI מאובטחת לעסקים וסדנאות AI לבתי ספר | SundAI',first: "AI ששומר על נתוני הלקוחות.", second: "נבנה אותו רק אם זה משתלם לכם.",
     principle:'קודם בקרה ואבטחה. אחר כך AI.', trust:'מה אנחנו בודקים לפני ההשקה?',
     benefit: "אנחנו בונים אוטומציות מאובטחות",
     lead: "שמנסחות תשובות והצעות מחיר לפי הקבצים שבחרתם. אתם מאשרים כל טיוטה לפני השליחה.",
