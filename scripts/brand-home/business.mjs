@@ -126,7 +126,7 @@ function offerHeading(c, call) {
       <img src="/assets/brand-home/eric-ariel-rimon-300.webp"
         srcset="/assets/brand-home/eric-ariel-rimon-300.webp 300w, /assets/brand-home/eric-ariel-rimon-540.webp 540w"
         sizes="(max-width: 520px) 96px, (max-width: 800px) 128px, 156px"
-        width="300" height="375" loading="lazy" decoding="async" alt="${c.name}">
+        width="300" height="375" loading="lazy" decoding="async" alt="${c.name}, ${c.role}">
       <div class="biz-identity">
         <h3>${c.name}</h3>
         <p class="biz-role">${c.role}</p>

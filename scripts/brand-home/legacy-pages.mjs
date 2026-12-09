@@ -1,9 +1,10 @@
 import {readdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {serviceSlugs} from './services.mjs';
 import {agentWorkflowLink} from './agent-workflows.mjs';
 import {restyleDocument} from './legacy-archive.mjs';
 import {htmlEscape} from '../seo-render.mjs';
-import {projectPaths} from '../home-story.mjs';
+import {caseHubs, projectPaths} from '../home-story.mjs';
 
 const trustPages = new Set(['trust/index.html', 'da/tillid/index.html', 'sv/tillit/index.html', 'he/trust/index.html']);
 
@@ -51,7 +52,24 @@ export async function rebrandLegacyPages(staging, isPublic) {
     if (!Object.keys(languagePaths).length) {
       for (const loc of ['en','da','sv','he']) languagePaths[loc] = loc === 'en' ? '/' : '/' + loc + '/';
     }
+    // The English planner is a noindex copy. Only its Swedish and Danish
+    // counterparts are indexable translations of one another.
+    const slug = path.basename(path.dirname(file));
+    if (body[1] === 'service' && serviceSlugs.includes(slug)) {
+      const englishPlanner = 'tools/project-brief/' + slug + '/';
+      if (file === englishPlanner + 'index.html') {
+        html = html.replace(/<link rel="alternate" hreflang="[^"]+"[^>]*>/g, '');
+        languagePaths.en = '/' + englishPlanner;
+      } else if (file === 'da/ydelser/' + slug + '/index.html' || file === 'sv/tjanster/' + slug + '/index.html') {
+        html = html.replace(/<link rel="alternate" hreflang="(?:en|x-default)"[^>]*>/g, '');
+        if (isPublic) languagePaths.en = '/' + englishPlanner;
+      }
+    }
     if (body[1] === 'services') html = serviceReference(html, lang);
+    if (caseHubs[lang] && languagePaths[lang] === caseHubs[lang]) {
+      const heading = {en: 'Projects and evidence', he: 'פרויקטים ותיעוד', sv: 'Projekt och underlag', da: 'Projekter og dokumentation'}[lang];
+      html = html.replace('<div class="geo-proof">', `<h2 class="fr-only-sr">${heading}</h2><div class="geo-proof">`);
+    }
     const founder = founderProfiles[file];
     if (founder) {
       const profile = `<h3>${htmlEscape(founder.heading)}</h3><p>${htmlEscape(founder.bio)}</p><p><a href="${projectPaths[lang]}">${htmlEscape(founder.link)}</a></p>`;

@@ -62,8 +62,15 @@ function chaptersFor(locale){
    .replace('__TRAINING_PARTNERS__', renderTrainingPartners(locale))
    .replace(/__PDF_(\w+)__/g,(_,key)=>assetRoot+'SundAI_'+pdfs[key]+'_Syllabus_'+locale.toUpperCase()+'.pdf');
 }
+const chapterPhotoAlts = {
+ en: {SCHOOL: 'Two students examine a laptop screen together.', TEAM: 'Two colleagues review a paper document beside a laptop.'},
+ he: {SCHOOL: 'שני תלמידים בוחנים יחד את מסך המחשב הנייד.', TEAM: 'שני עמיתים בודקים מסמך מודפס ליד מחשב נייד.'},
+ sv: {SCHOOL: 'Två elever granskar skärmen på en bärbar dator tillsammans.', TEAM: 'Två kollegor går igenom ett pappersdokument vid en bärbar dator.'},
+ da: {SCHOOL: 'To elever ser sammen på skærmen på en bærbar computer.', TEAM: 'To kolleger gennemgår et dokument på papir ved en bærbar computer.'}
+};
 function localiseChapter(fragment, locale) {
  return fragment
+   .replace(/__ALT_(SCHOOL|TEAM)__/g,(_,key)=>escape(chapterPhotoAlts[locale][key]))
    .replace(/__PHOTO_(SCHOOL|TEAM)__/g,(_,key)=>assetRoot+'photo_'+key.toLowerCase()+'.webp')
    .replace(/<(span|b|p|h[23]|strong|small)([^>]*\bdata-he="[^"]*"[^>]*)>[^<]*<\/\1>/g,(full,tag,attrs)=>{
        const m=attrs.match(new RegExp('data-'+locale+'="([^"]*)"'));return m?'<'+tag+attrs+'>'+m[1]+'</'+tag+'>':full;

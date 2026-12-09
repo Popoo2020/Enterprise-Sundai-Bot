@@ -80,8 +80,9 @@ async function probe() {
         'results card layout and reading order');
       cards.forEach((card, index) => {
         const link = card.querySelector('a');
-        const target = index ? '#schools' : '#example-onboarding';
-        check(link.hash === target && get(target) && link.getBoundingClientRect().height >= 44, 'results card link');
+        const destination = index ? link.hash === '#schools' && get('#schools') :
+          link.pathname === {en:'/case-studies/ariels-pizza/', he:'/he/case-studies/ariels-pizza/', sv:'/sv/fallstudier/ariels-pizza/', da:'/da/cases/ariels-pizza/'}[lang];
+        check(destination && link.getBoundingClientRect().height >= 44, 'localised results card link');
         for (const el of [card, ...card.querySelectorAll('.pc-cat,h3,p,a')]) {
           const rect = el.getBoundingClientRect();
           check(rect.width > 0 && rect.left >= 0 && rect.right <= width + 1 && el.scrollWidth <= el.clientWidth + 1,

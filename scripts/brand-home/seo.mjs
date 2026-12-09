@@ -1,3 +1,4 @@
+import { homeFaqs } from './knowledge.mjs';
 import { locales, searchCopy } from './search-copy.mjs';
 import { adoptionGuides } from './adoption-guides.mjs';
 import { guideIndex } from './knowledge-data.mjs';
@@ -19,7 +20,21 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
   const desc = !kind ? info.homeLead : text(html.match(/<meta name="description" content="([^"]*)"/)[1]);
   const localizedUrl = locale => languagePaths ? new URL(languagePaths[locale], origin).href : urlFor(locale,parts);
   const canonical = localizedUrl(lang);
-  const org = {'@type':'Organization','@id':origin+'/#organization',name:'SundAI',url:origin+'/'};
+  const org = {
+    '@type': 'Organization',
+    '@id': origin + '/#organization',
+    name: 'SundAI',
+    url: origin + '/',
+    founder: {'@type': 'Person', name: 'Eric Ariel Rimón'},
+    areaServed: ['Israel', 'Sweden', 'Denmark', 'Norway', 'Finland', 'Cyprus']
+      .map(name => ({'@type': 'Country', name})),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer enquiries',
+      url: urlFor(lang, ['intro-call']),
+      availableLanguage: locales
+    }
+  };
   const guideCollection = kind==='read' || kind==='free-guides';
   const pageType = course?'Course':kind==='services'?'Service':guideCollection?(slug?'Article':'CollectionPage'):'WebPage';
   const entity = {'@context':'https://schema.org','@type':pageType,'@id':canonical+'#content',url:canonical,name:title.replace(/ \| SundAI$/,''),description:desc};
@@ -35,6 +50,18 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
   if(pageType==='Course') Object.assign(entity, {inLanguage:lang, provider:org});
   if(pageType==='Service') entity.provider=org;
   if(pageType==='Service') entity.mainEntityOfPage = {'@type':'WebPage','@id':canonical,inLanguage:lang};
+  const faq = !kind ? structuredData({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': canonical + '#faq',
+    inLanguage: lang,
+    isPartOf: {'@id': entity['@id']},
+    mainEntity: homeFaqs(lang).map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {'@type': 'Answer', text: answer}
+    }))
+  }) : '';
   const alternatives = [...locales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+localizedUrl(l==='x-default'?'en':l)+'">').join('');
   let breadcrumb = '';
   if (guideCollection) {
@@ -46,11 +73,11 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
   const feed = kind==='read' && !slug ? '<link rel="alternate" type="application/rss+xml" title="'+escape(entity.name)+'" href="'+canonical+'feed.xml">' : '';
   const seriesCard = kind === 'read' && (!slug || adoptionGuides.some(guide => guide.slug === slug));
   const imageMeta = seriesCard
-    ? '<meta property="og:image" content="'+origin+'/assets/brand-home/compliance-first.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Compliance first. AI second. · SundAI">'
-    : '<meta property="og:image" content="'+origin+'/assets/social-card.png">';
+    ? '<meta property="og:image" content="'+origin+'/assets/brand-home/compliance-first.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="'+escape(info.guideCover)+'">'
+    : '<meta property="og:image" content="'+origin+'/assets/social-card.png"><meta property="og:image:alt" content="'+escape(info.socialLogo)+'">';
   const meta = '<title>'+escape(title)+'</title><meta name="description" content="'+escape(desc)+'"><meta name="robots" content="'+(isPublic&&kind!=='intro-call'?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+canonical+'">'+alternatives+
     '<meta property="og:site_name" content="SundAI"><meta property="og:type" content="'+(pageType==='Article'?'article':'website')+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(desc)+'"><meta property="og:url" content="'+canonical+'">'+imageMeta+'<meta name="twitter:card" content="summary_large_image">'+
-    structuredData(entity)+breadcrumb+feed+'<link rel="stylesheet" href="/assets/brand-home/brand.css">';
+    structuredData(entity)+faq+breadcrumb+feed+'<link rel="stylesheet" href="/assets/brand-home/brand.css">';
   return html.replace(/<title>[\s\S]*?<\/title>|<meta name="(?:description|robots)"[^>]*>|<link rel="(?:alternate|canonical)"[^>]*>/g,'').replace('</head>',meta+'</head>');
 }
 export function sitemap(routes) {

@@ -255,7 +255,7 @@ export function workflowExamples(locale) {
   const c = copy[locale];
   const rows = examples.map(([key, topic, url]) => {
     const [title, built, use, metric] = c.items[key].map(escape);
-    const proofLang = (url || locale === 'he') ? 'en' : locale;
+    const proofLang = url ? 'en' : locale;
     const label = c.source + (proofLang === locale ? '' : ' (' + c.language + ')');
     return `<details class="pc-course biz-case" id="example-${key}">
       <summary><strong>${title}</strong><i aria-hidden="true"></i></summary>

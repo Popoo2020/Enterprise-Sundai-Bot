@@ -3,6 +3,8 @@ import {rebrandLegacyPages} from './brand-home/legacy-pages.mjs';
 import { agentWorkflowSlug, agentWorkflowLink, renderAgentWorkflows } from './brand-home/agent-workflows.mjs';
 import { shopifyPilotSlug, shopifyPilotLink, renderShopifyPilot } from './brand-home/shopify-first-order.mjs';
 import { renderTrust, trustPaths } from './brand-home/trust.mjs';
+import { renderProjectCase } from './brand-home/project-case.mjs';
+import { projectPaths } from './home-story.mjs';
 import { optimisePage, sitemap } from './brand-home/seo.mjs';
 import { locales } from './brand-home/search-copy.mjs';
 import { guideFeed } from './brand-home/guide-feed.mjs';
@@ -98,6 +100,7 @@ export async function buildReferencePreview(isPublic = false) {
     for (const locale of ['en', 'he', 'sv', 'da']) {
       const prefix = locale === 'en' ? '' : locale;
       await writePage(staging, prefix, await renderHome(locale), isPublic, routes);
+      await writePage(staging, projectPaths[locale].slice(1,-1), renderProjectCase(locale), isPublic, routes, projectPaths);
       await writePage(staging, trustPaths[locale].slice(1,-1), renderTrust(locale), isPublic, routes, trustPaths);
       await writePage(staging, path.join(prefix, 'intro-call'), renderCallPage(locale), isPublic, routes);
       await writePage(staging, path.join(prefix, 'governance-quote'), renderGovernanceQuote(locale), isPublic, routes);
