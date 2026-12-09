@@ -70,6 +70,24 @@ async function probe() {
         }
       };
       checkWidth();
+      const results = get('#results');
+      check(get('#evidence').nextElementSibling === results, 'results immediately follow the examples');
+      const cards = [...results.querySelectorAll('article')];
+      check(cards.length === 2, 'one business and one education result');
+      const [business, education] = cards.map(el => el.getBoundingClientRect());
+      check(width <= 800 ? education.top > business.bottom :
+        Math.abs(business.top - education.top) < 1 && (lang === 'he' ? business.left > education.right : education.left > business.right),
+        'results card layout and reading order');
+      cards.forEach((card, index) => {
+        const link = card.querySelector('a');
+        const target = index ? '#schools' : '#example-onboarding';
+        check(link.hash === target && get(target) && link.getBoundingClientRect().height >= 44, 'results card link');
+        for (const el of [card, ...card.querySelectorAll('.pc-cat,h3,p,a')]) {
+          const rect = el.getBoundingClientRect();
+          check(rect.width > 0 && rect.left >= 0 && rect.right <= width + 1 && el.scrollWidth <= el.clientWidth + 1,
+            'results content fits: ' + el.tagName);
+        }
+      });
       // Wait for each native toggle, including the mobile drawer's default group.
       const toggle = el => new Promise(resolve => {
         el.addEventListener('toggle', resolve, {once:true});

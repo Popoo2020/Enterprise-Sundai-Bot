@@ -1,4 +1,5 @@
 import { backgroundDialog, backgroundUrl } from './founder-background.mjs';
+import { resultsSection } from './results.mjs';
 import { workflowExamples } from './workflow-examples.mjs';
 import { accessReport, reportUrl } from './access-report.mjs';
 import { providerCollaboration } from './provider-collaboration.mjs';
@@ -174,6 +175,7 @@ export function businessSection(locale, base, providerArt) {
         </div>
         <div class="biz-grid" role="group" aria-labelledby="services-title">${cards.join('')}</div>
         ${workflowExamples(locale)}
+        ${resultsSection(locale)}
       </div>
     </section>
     ${providerCollaboration(locale, c, providerArt)}
