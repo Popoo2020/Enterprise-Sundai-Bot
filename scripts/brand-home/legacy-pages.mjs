@@ -11,17 +11,17 @@ const trustPages = new Set(['trust/index.html', 'da/tillid/index.html', 'sv/till
 const founderProfiles = {
   'about/index.html': {
     heading: 'Eric Ariel Rimón, founder of SundAI',
-    bio: 'Eric holds a professional Mini-MBA certificate in business administration and marketing. At his own restaurant in Odense, he built tools for planning shifts and an AI assistant that helps staff find the restaurant’s operating instructions. He brings that experience to client projects by working out with the team which tasks to automate and where a person needs to review the result.',
+    bio: 'Eric holds a professional Mini-MBA certificate from IBMI with a focus on economics and leadership. At his own restaurant in Odense, he built tools for planning shifts and an AI assistant that helps staff find the restaurant’s operating instructions. He brings that experience to client projects by working out with the team which tasks to automate and where a person needs to review the result.',
     link: 'See how the team at Ariel’s Pizza uses these tools'
   },
   'sv/om/index.html': {
     heading: 'Eric Ariel Rimón, grundare av SundAI',
-    bio: 'Eric har ett Mini-MBA-certifikat i företagsekonomi och marknadsföring. På sin egen restaurang i Odense byggde han verktyg för schemaläggning och en AI-assistent som hjälper personalen att hitta arbetsinstruktioner. I kunduppdragen går han tillsammans med dem som gör jobbet igenom vilka moment som kan automatiseras och när någon behöver granska resultatet.',
+    bio: 'Eric har ett Mini-MBA-certifikat från IBMI med inriktning på ekonomi och ledarskap. På sin egen restaurang i Odense byggde han verktyg för schemaläggning och en AI-assistent som hjälper personalen att hitta arbetsinstruktioner. I kunduppdragen går han tillsammans med dem som gör jobbet igenom vilka moment som kan automatiseras och när någon behöver granska resultatet.',
     link: 'Så använder personalen på Ariel’s Pizza verktygen'
   },
   'da/om/index.html': {
     heading: 'Eric Ariel Rimón, stifter af SundAI',
-    bio: 'Eric har et Mini-MBA-certifikat i virksomhedsøkonomi og markedsføring. I sin egen restaurant i Odense byggede han værktøjer til vagtplanlægning og en AI-assistent, der hjælper medarbejderne med at finde arbejdsinstruktioner. I kundeprojekter gennemgår han arbejdsgangen med medarbejderne og aftaler med dem, hvilke trin der kan automatiseres, og hvornår en kollega skal tjekke resultatet.',
+    bio: 'Eric har et Mini-MBA-certifikat fra IBMI med fokus på økonomi og ledelse. I sin egen restaurant i Odense byggede han værktøjer til vagtplanlægning og en AI-assistent, der hjælper medarbejderne med at finde arbejdsinstruktioner. I kundeprojekter gennemgår han arbejdsgangen med medarbejderne og aftaler med dem, hvilke trin der kan automatiseres, og hvornår en kollega skal tjekke resultatet.',
     link: 'Se, hvordan medarbejderne hos Ariel’s Pizza bruger værktøjerne'
   },
 };

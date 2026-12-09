@@ -1,7 +1,7 @@
 import { htmlEscape as esc } from '../seo-render.mjs';
 import { callUrl } from './call.mjs';
 import { profileCopy, projectUrls } from './eric-profile-copy.mjs';
-import { backgroundUrl } from './founder-background.mjs';
+import { moreProfileProjects, profileCredentials } from './eric-profile-evidence.mjs';
 import { renderFooter, renderHeader } from './frame.mjs';
 import { guideIndex } from './knowledge-data.mjs';
 
@@ -50,12 +50,13 @@ ${styles}<script defer src="/assets/brand-home/frame.js"></script></head>
   <section class="eric-band" aria-labelledby="background">
     <h2 id="background">${esc(copy.background.heading)}</h2>
     <div class="eric-background">${background}
-      <a class="eric-evidence" href="${esc(backgroundUrl)}" hreflang="en">${esc(copy.background.linkLabel)}</a>
+      ${profileCredentials(lang, copy.background.linkLabel)}
     </div>
   </section>
   <section class="eric-work" aria-labelledby="projects">
     <h2 id="projects">${esc(copy.projects.heading)}</h2>
     <div class="eric-projects">${projects}</div>
+    ${moreProfileProjects(lang)}
   </section>
 </div></main>${renderFooter(lang, options)}</body></html>`;
 }

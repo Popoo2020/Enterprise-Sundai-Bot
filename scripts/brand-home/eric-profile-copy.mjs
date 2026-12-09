@@ -1,3 +1,5 @@
+import { founderQualifications } from './founder-background.mjs';
+
 export const projectUrls = {
   documents: 'https://github.com/Popoo2020/RAG-Security-Eval-Harness/blob/42c9b63bfcab3073bfcd9a5cce703065ea507490/datasets/sample_cases.json#L2-L43',
   sentinel: 'https://github.com/Popoo2020/Sentinel-AI-AutoTriage/blob/4f7f3835a2975a3de96ef1120d8c4867d987ab6f/tests/test_auto_triage.py#L167-L192',
@@ -30,12 +32,12 @@ export const profileCopy = {
           body: 'I’ve spent over a decade starting businesses and leading teams. In Finland’s public sector, I coordinated onboarding and training for more than 45 colleagues. As a substitute teacher in Turku, I also learned to adapt a lesson on the spot. In one of my workshops, teachers practise tracing a suspicious video to its source, then take the exercise back to class.'
         },
         {
-          title: 'Economics, public services and education',
-          body: 'I have a degree in economics and management and a Bachelor of Social Services from Novia in Finland. I’ve managed public services and studied educational psychology at Åbo Akademi. I also hold a professional Mini-MBA certificate from IBMI.'
+          title: "Public service administration, economics and leadership",
+          body: founderQualifications.en.education
         },
         {
           title: 'AI and cybersecurity',
-          body: 'I’m studying for a master’s in cybersecurity at EC-Council University. I’ve completed courses in AI for cybersecurity with Johns Hopkins University and AI impact assessment with BSI. When I build an assistant, I test what happens if its source is misleading or a user asks for another client’s information.'
+          body: `${founderQualifications.en.currentStudy} I use AI in security work. When I build an assistant, I test what happens if a document gives it misleading instructions or someone asks for another client’s information.`
         }
       ]
     },
@@ -89,12 +91,12 @@ export const profileCopy = {
           body: 'כבר יותר מעשור אני מקים עסקים ומנהל צוותים. בשירות הציבורי בפינלנד ריכזתי קליטה והכשרה של יותר מ־45 עובדים. כמורה מחליף בעיר טורקו למדתי גם להתאים שיעור לצורכי הכיתה תוך כדי ההוראה. באחת הסדנאות שלי מורים מתרגלים איך לאתר את המקור של סרטון חשוד ומקבלים דף פעילות שאפשר לקחת לכיתה.'
         },
         {
-          title: 'כלכלה, שירות ציבורי וחינוך',
-          body: 'יש לי תואר בכלכלה וניהול ותואר ראשון בשירותים חברתיים מ־Novia בפינלנד. עסקתי בניהול שירותים ציבוריים ולמדתי פסיכולוגיה פדגוגית באוניברסיטת Åbo Akademi בפינלנד. יש לי גם תעודת Mini-MBA מקצועית מטעם IBMI.'
+          title: "ניהול שירותים ציבוריים, כלכלה ומנהיגות",
+          body: founderQualifications.he.education
         },
         {
           title: 'בינה מלאכותית ואבטחת מידע',
-          body: 'אני לומד לתואר שני בסייבר ב־EC-Council University. השלמתי הכשרות בשימוש ב־AI להגנת סייבר מטעם אוניברסיטת ג׳ונס הופקינס ובהערכת ההשפעה של מערכות AI מטעם BSI. כשאני בונה עוזר, אני בודק מה קורה כשהמסמך מטעה או כשמישהו מבקש מידע של לקוח אחר.'
+          body: `${founderQualifications.he.currentStudy} בעבודה שלי אני משלב AI ואבטחת מידע. כשאני בונה עוזר, אני בודק מה קורה אם מסמך מכיל הוראות מטעות או אם מישהו מבקש מידע של לקוח אחר.`
         }
       ]
     },
@@ -148,12 +150,12 @@ export const profileCopy = {
           body: 'I över tio år har jag startat företag och lett team. Inom den offentliga sektorn i Finland samordnade jag introduktion och utbildning för över 45 kollegor. Som lärarvikarie i Åbo fick jag också lära mig att anpassa en lektion under gång. På en av mina workshoppar får lärare spåra källan till ett misstänkt videoklipp och ta med sig övningen till klassen.'
         },
         {
-          title: 'Ekonomi, offentlig verksamhet och pedagogik',
-          body: 'Jag har en examen i ekonomi och ledarskap och en socionomexamen från Yrkeshögskolan Novia i Finland. Jag har arbetat med ledning inom offentlig verksamhet och läst pedagogisk psykologi vid Åbo Akademi. Jag har också ett Mini-MBA-certifikat från IBMI.'
+          title: "Offentlig förvaltning, ekonomi och ledarskap",
+          body: founderQualifications.sv.education
         },
         {
           title: 'AI och cybersäkerhet',
-          body: 'Jag läser en masterutbildning i cybersäkerhet vid EC-Council University. Jag har gått kurser i AI för cybersäkerhet vid Johns Hopkins University och konsekvensbedömning av AI hos BSI. När jag bygger en assistent testar jag vad som händer om källan är missvisande eller någon ber om en annan kunds uppgifter.'
+          body: `${founderQualifications.sv.currentStudy} Jag använder AI i mitt säkerhetsarbete. När jag bygger en assistent testar jag vad som händer om ett dokument ger den vilseledande instruktioner eller någon ber om en annan kunds uppgifter.`
         }
       ]
     },
@@ -207,12 +209,12 @@ export const profileCopy = {
           body: 'Jeg har startet virksomheder og ledet teams i over ti år. I den offentlige sektor i Finland koordinerede jeg introduktion og oplæring for over 45 kolleger. Som lærervikar i Turku lærte jeg også at tilpasse en lektion undervejs. På en af mine workshops øver lærerne sig i at finde kilden til en mistænkelig video og får øvelsen med hjem til klassen.'
         },
         {
-          title: 'Økonomi, offentlig ledelse og pædagogik',
-          body: 'Jeg har en uddannelse i økonomi og ledelse og en bachelor i socialt arbejde fra Novia i Finland. Jeg har arbejdet med offentlig ledelse og læst pædagogisk psykologi ved Åbo Akademi. Jeg har også et Mini-MBA-certifikat fra IBMI.'
+          title: "Offentlig administration, økonomi og ledelse",
+          body: founderQualifications.da.education
         },
         {
           title: 'AI og cybersikkerhed',
-          body: 'Jeg er i gang med en masteruddannelse i cybersikkerhed ved EC-Council University. Jeg har taget kurser i AI til cybersikkerhed ved Johns Hopkins University og konsekvensvurdering af AI hos BSI. Når jeg bygger en assistent, tester jeg, hvad der sker, hvis kilden er misvisende, eller nogen beder om en anden kundes oplysninger.'
+          body: `${founderQualifications.da.currentStudy} Jeg bruger AI i mit arbejde med sikkerhed. Når jeg bygger en assistent, tester jeg, hvad der sker, hvis et dokument giver den vildledende instruktioner, eller nogen beder om en anden kundes oplysninger.`
         }
       ]
     },

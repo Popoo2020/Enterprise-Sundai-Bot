@@ -96,10 +96,10 @@ test('rendered pages use their requested language and have working local links',
       if (section === 'courses' && slug === 'beginners') {
         const bio = html.match(/<div class="course-teacher">([\s\S]*?)<\/div>/)?.[1] ?? '';
         const degree = {
-          he: 'למדתי בפינלנד. יש לי תואר בניהול שירותי ממשל עם תוספת לפסיכולוגיה פדגוגית.',
-          en: 'I have a degree in public services management from Finland with additional studies in pedagogical psychology.',
-          sv: 'Jag har en finländsk examen i ledning av offentlig verksamhet med kompletterande studier i pedagogisk psykologi.',
-          da: 'Jeg har en finsk uddannelse i ledelse af offentlige tjenester med supplerende studier i pædagogisk psykologi.',
+          he: 'למדתי מנהל ציבורי בפינלנד ויש לי תואר ראשון בשירותים חברתיים מ־Novia. בנוסף למדתי פסיכולוגיה פדגוגית.',
+          en: 'I studied public service administration in Finland and earned a Bachelor of Social Services from Novia. I also studied educational psychology.',
+          sv: 'Jag studerade offentlig förvaltning i Finland och tog socionomexamen (YH) vid Novia. Jag har även läst pedagogisk psykologi.',
+          da: 'Jeg læste offentlig administration i Finland og tog en bachelor i socialt arbejde ved Novia. Jeg har også læst pædagogisk psykologi.',
         };
         for (const term of ['Eric Ariel Rimón', degree[locale], 'IBMI', '234']) {
           assert.ok(bio.includes(term), route + ' instructor profile missing ' + term);
@@ -121,6 +121,13 @@ test('rendered pages use their requested language and have working local links',
       if (route === profileRoutes[locale]) {
         assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]).mainEntity.name, 'Eric Ariel Rimón');
         assert.equal((main(html).match(/<article class="eric-project">/g) || []).length, 3);
+        for (const qualification of ['Novia', 'IBMI', 'Mini-MBA', 'MSCS', 'EC-Council University']) {
+          assert.ok(main(html).includes(qualification), route + ' missing qualification ' + qualification);
+        }
+        const certificates = main(html).match(/<details class="eric-credentials">([\s\S]*?)<\/details>/)[1];
+        assert.equal(hrefs(certificates).filter(url => url.includes('/verify/') || url.includes('/validate/')).length, 6);
+        assert.ok(hrefs(certificates).some(url => url.endsWith('/education-and-training.md')));
+        assert.ok(hrefs(main(html)).some(url => url.endsWith('/career-portfolio/README.md')));
         assert.ok(html.includes('dir="' + (locale === 'he' ? 'rtl' : 'ltr') + '"'));
       } else if (section === 'intro-call') {
         assert.ok(ids.has('fc-native') && ids.has('request'), route + ' contact controls');
