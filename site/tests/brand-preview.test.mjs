@@ -464,6 +464,12 @@ test('public pages use localized trust links and publish discoverable guides and
     assert.ok(fullCaseLink && new URL(fullCaseLink[1], canonical('/')).pathname === casePath, lang + ' full case link matches early evidence');
     const casePage = await publicPage(casePath);
     assert.match(resultSection, /73\s*%/, lang + ' onboarding saving on the homepage');
+    const businessIntro = home.match(/<div class="biz-question">([\s\S]*?)<\/div>/)[1];
+    assert.deepEqual(hrefs(businessIntro), [caseRoutes[lang] + '#onboarding-costs'], lang + ' local measurement link in the business introduction');
+    assert.match(businessIntro, /<a [^>]+>[^<]*73\s*%[^<]*<\/a>/, lang + ' link identifies the result');
+    const costs = main(casePage).match(/<h2 id="onboarding-costs"[^>]*>([\s\S]*?)<\/section>/)[1];
+    assert.match(costs, /73\s*%/);
+    assert.match(costs, /DKK/);
     assert.match(main(casePage), /73\s*%/, lang + ' same onboarding saving on the case page');
     assert.match(main(casePage), /DKK/, lang + ' currency for the case comparison');
     assert.match(casePage, new RegExp('<html[^>]*lang="' + lang + '"'), lang + ' case study destination language');
