@@ -101,7 +101,7 @@ export function renderHome(locale='en'){
  </section>`;
  const banner='<aside class="fr-banner" id="schools" aria-labelledby="class-workshop-title"><h2 id="class-workshop-title">'+escape(c.banner)+'</h2><div class="fr-banner-side"><div class="fr-school-crew fr-enter" aria-hidden="true"><img src="/brand/crew/v2/mark.webp" width="256" height="256" loading="lazy" decoding="async" alt=""><img src="/brand/crew/v2/bot.webp" width="256" height="256" loading="lazy" decoding="async" alt=""></div><p>'+escape(c.bannerLine)+'</p><a class="fr-action" href="'+course(locale,'youth')+'#school-proposal">'+escape(schoolPilotQuoteLabel(locale))+'</a><a class="fc-banner-link" href="'+course(locale,'youth')+'">'+escape(c.bannerCta)+' '+callArrow+'</a></div></aside>';
  // Keep the markup and the changed hero, catalogue and profile assets in sync for returning visitors.
- const versions = {chapters:'?v=dec09-results', shell:'?v=dec09-pitch', hero:'?v=dec08-compact'};
+ const versions = {chapters:'?v=dec09-results', shell:'?v=dec09-headline', hero:'?v=dec08-compact'};
  const version = name => versions[name] || '';
  const css=['shell','frame','hero','chapters','providers','knowledge'].map(n=>'<link rel="stylesheet" href="'+assetRoot+n+'.css'+version(n)+'">').join('\n');
  const js=['frame','hero','chapters','shell'].map(n=>'<script defer src="'+assetRoot+n+'.js'+version(n)+'"></script>').join('\n');

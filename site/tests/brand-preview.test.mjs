@@ -578,10 +578,10 @@ test('the library exposes each retained guide at its established URL in the curr
 
 test('automation, workshops and editorial series stay localised and actionable', async () => {
   const headlines = {
-    en: 'AI workflows and workshops that protect client data. Built only when it pays off.',
-    he: 'אוטומציית AI והדרכות ששומרות על מידע הלקוחות. רק כשזה משתלם.',
-    sv: 'AI-automatisering och utbildning som skyddar kunddata. Bara när det lönar sig.',
-    da: 'AI-automatisering og workshops der beskytter kundedata. Kun når det betaler sig.'
+    en: 'Safe AI for client data. Built only when it pays off.',
+    he: 'AI בטוח למידע לקוחות. נבנה רק כשמשתלם.',
+    sv: 'Säker AI för kunddata. Bara när det lönar sig.',
+    da: 'Sikker AI til kundedata. Kun når det betaler sig.'
   };
   const principle = {
     en: 'Compliance first. AI second.',
