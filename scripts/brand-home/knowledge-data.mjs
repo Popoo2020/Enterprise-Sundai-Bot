@@ -8,8 +8,10 @@ import { signupEvidenceGuide } from './signup-evidence-guide.mjs';
 
 import { practicalReviewGuides } from './practical-review-guides.mjs';
 import { adoptionGuides } from './adoption-guides.mjs';
+import { handoverGuide } from './holiday-cover-guide.mjs';
+import { vendorExitGuide } from './ai-vendor-exit-guide.mjs';
 
-export const guides = [marketEvidenceGuide, signupEvidenceGuide, secureLlmGuide, ...guidesWork, ...guidesSchool, ...guidesControls, ...adoptionGuides, ...practicalReviewGuides];
+export const guides = [marketEvidenceGuide, signupEvidenceGuide, secureLlmGuide, ...guidesWork, ...guidesSchool, ...guidesControls, ...adoptionGuides, ...practicalReviewGuides, handoverGuide, vendorExitGuide];
 export const legacyArticleSlugs = ['approve-before-sending','check-before-sharing','assistant-with-sources'];
 
 export const articleSlugs = [...legacyArticleSlugs, ...guides.map(guide => guide.slug)];
