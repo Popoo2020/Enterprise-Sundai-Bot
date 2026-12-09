@@ -74,6 +74,9 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fr-landing .fr-copy{container-type:inline-size}
 .fr-copy .fr-title{max-inline-size:100%;font-size:clamp(1.5rem,8.9cqi,5.75rem)}
 .fr-copy .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.375rem,8.1cqi,5.5rem)}
+@media(min-width:761px){
+  .fr-copy .fr-title:lang(en){font-size:calc(.95 * clamp(1.5rem,8.9cqi,5.75rem));text-wrap:balance}
+}
 
 /* Use the supplied light Odense mark and preserve the colours of the print marks. */
 .fr-ribbon .fr-track-group img:is(.fr-odense,.fr-gdansk,.fr-ely){filter:none;opacity:1;box-sizing:border-box;object-fit:contain}
