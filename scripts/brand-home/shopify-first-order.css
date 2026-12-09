@@ -53,3 +53,10 @@
 .sfo:not([data-ready]) .sfo-switch,.sfo:not([data-ready]) .sfo-range input{display:none}
 .sfo .sfo-cash{font-size:.92rem;line-height:1.5;margin-block-start:12px}.sfo .sfo-cash summary{color:var(--sfo-blue);cursor:pointer;font-weight:600;padding-block:5px}.sfo .sfo-cash p{margin-block-start:5px;color:var(--sfo-muted)}.sfo summary:focus-visible{outline:3px solid #2360e3;outline-offset:3px}
 .sfo .sfo-example{max-width:79ch;margin-block-start:16px;border-inline-start:3px solid var(--sfo-blue);padding-inline-start:14px;color:var(--sfo-ink);font-size:1rem;line-height:1.55}
+
+@media (max-width: 610px) {
+  .sfo .sfo-range input, .sfo .sfo-cash summary { min-block-size: 44px; }
+  .sfo .sfo-cash summary { align-content: center; }
+  .sfo .sfo-links { flex-direction: column; align-items: start; gap: .25rem; }
+  .sfo .sfo-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
+}

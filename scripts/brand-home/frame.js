@@ -45,7 +45,6 @@
   });
   mobile.addEventListener('toggle',()=>{
     document.documentElement.classList.toggle('fr-lock',mobile.open&&narrow.matches);
-    if(mobile.open&&narrow.matches&&!accordion.some(group=>group.open))accordion[0].open=true;
     if(!mobile.open){for(const group of accordion)group.open=false;}
   });
   head.addEventListener('click',e=>{

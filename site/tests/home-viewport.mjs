@@ -15,7 +15,7 @@ async function probe() {
   async function visit(lang, width) {
     const frame = document.createElement('iframe');
     frame.width = width;
-    frame.height = 844;
+    frame.height = width === 320 ? 667 : 844;
     frame.src = (lang === 'en' ? '/' : '/' + lang + '/') + '#example-onboarding';
     const loaded = new Promise(resolve => { frame.onload = resolve; });
     document.body.append(frame);
@@ -33,6 +33,17 @@ async function probe() {
         const target = index ? '#courses' : '#organisations';
         return button.hash === target && get(target) && button.getBoundingClientRect().height >= 44;
       }), 'two usable service paths');
+      if (width <= 390) {
+        win.scrollTo({top:0, behavior:'instant'});
+        const privacy = get('.sundai-privacy-panel');
+        check(privacy && !privacy.hidden && win.getComputedStyle(privacy).position === 'static', 'first visit consent stays in the page flow');
+        for (const action of actions) {
+          const rect = action.getBoundingClientRect();
+          const hit = doc.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+          check(action.contains(hit), 'service choice is covered on first visit');
+        }
+        check([...privacy.querySelectorAll('button')].every(button => button.getBoundingClientRect().height >= 44), 'consent touch targets');
+      }
       check(box('.fr-hero-intro').height > 0 && box('.fr-hero-links').top >= box('.fr-title').bottom - 1, 'compact hero');
       const automation = box('.fr-hero-intro .fr-lead'), workshop = box('.fr-workshop');
       check(workshop.height > 0 && workshop.top > automation.bottom && box('.fr-trust-link').top >= workshop.bottom - 1, 'separate readable service pitches');
@@ -83,13 +94,24 @@ async function probe() {
         const destination = index ? link.hash === '#schools' && get('#schools') :
           link.pathname === {en:'/case-studies/ariels-pizza/', he:'/he/case-studies/ariels-pizza/', sv:'/sv/fallstudier/ariels-pizza/', da:'/da/cases/ariels-pizza/'}[lang];
         check(destination && link.getBoundingClientRect().height >= 44, 'localised results card link');
+        const compact = width <= 800;
+        const detail = card.querySelector('.result-detail');
+        const summary = detail.querySelector('summary');
+        check(detail.open === !compact && card.querySelector('h3').innerText.trim(), 'results start in the correct layout');
+        if (compact) {
+          check(summary.getBoundingClientRect().height >= 44, 'result disclosure tap target');
+          summary.click();
+          check(detail.open && detail.querySelector('p').getBoundingClientRect().width > 0, 'full result is readable');
+        }
         for (const el of [card, ...card.querySelectorAll('.pc-cat,h3,p,a')]) {
+          if (!el.getClientRects().length) continue;
           const rect = el.getBoundingClientRect();
           check(rect.width > 0 && rect.left >= 0 && rect.right <= width + 1 && el.scrollWidth <= el.clientWidth + 1,
             'results content fits: ' + el.tagName);
         }
+        if (compact) summary.click();
       });
-      // Wait for each native toggle, including the mobile drawer's default group.
+      // Wait for the browser's native details toggle before choosing a section.
       const toggle = el => new Promise(resolve => {
         el.addEventListener('toggle', resolve, {once:true});
         el.querySelector('summary').click();
@@ -99,8 +121,9 @@ async function probe() {
       const mobile = drawer.getClientRects().length > 0;
       if (mobile) {
         await toggle(drawer);
-        const initial = drawer.querySelector('[data-fr-accordion][open]');
-        if (initial) await toggle(initial);
+        check(!drawer.querySelector('[data-fr-accordion][open]'), 'drawer should give all sections equal prominence');
+        const triggerBox = drawer.querySelector(':scope > summary').getBoundingClientRect();
+        check(triggerBox.width >= 44 && triggerBox.height >= 44, 'mobile menu touch area');
       }
       const menu = get(mobile ? '.fr-drawer .fr-langs' : '.fr-utilities .fr-langs').closest('details');
       await toggle(menu);
@@ -146,7 +169,7 @@ async function probe() {
       check(separate(box('.biz-team'), box('.biz-question')), 'team overlaps offer');
       check(separate(box('.biz-founder img'), box('.biz-identity h3')), 'portrait overlaps name');
       const proof = [...doc.querySelectorAll('.biz-proof-links a')].map(a => a.getBoundingClientRect());
-      check(proof.length === 2 && proof.every(rect => rect.height >= 44) && separate(...proof), 'profile links need separate tap targets');
+      check(proof.length === 3 && proof.every((rect, index) => rect.height >= 44 && proof.slice(index + 1).every(other => separate(rect, other))), 'profile links need separate tap targets');
       check(separate(box('.biz-team'), box('.biz-heading .biz-actions')), 'profile overlaps booking actions');
       const courses = [...doc.querySelectorAll('.pc-course-list > details')];
       check(courses.length === 6 && courses.every(item => !item.open), 'training should start collapsed');

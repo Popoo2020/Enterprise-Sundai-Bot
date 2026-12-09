@@ -16,11 +16,21 @@ analytics.init({
 
 const copy = {
   en: ['Analytics preferences', 'May SundAI use HeyCatch to measure visits, clicks and traffic sources? It uses browser identifiers and IP-based location.', 'Allow analytics', 'Decline analytics', 'Privacy notice', '/privacy.html', 'Current choice: allowed', 'Current choice: declined'],
-  he: ['העדפות מדידה', 'האם לאפשר ל־SundAI להשתמש ב־HeyCatch למדידת ביקורים, לחיצות ומקורות תנועה? המדידה משתמשת במזהי דפדפן ובמיקום משוער לפי כתובת IP.', 'לאפשר מדידה', 'לדחות מדידה', 'מדיניות הפרטיות', '/privacy.html', 'הבחירה הנוכחית: המדידה מותרת', 'הבחירה הנוכחית: המדידה נדחתה'],
+  he: ['העדפות מדידה', 'האם לאפשר ל־SundAI להשתמש ב־HeyCatch למדידת ביקורים, לחיצות ומקורות תנועה? המדידה משתמשת במזהי דפדפן ובמיקום משוער לפי כתובת IP.', 'לאפשר מדידה', 'לדחות מדידה', 'מדיניות הפרטיות (באנגלית)', '/privacy.html', 'הבחירה הנוכחית: המדידה מותרת', 'הבחירה הנוכחית: המדידה נדחתה'],
   sv: ['Statistikinställningar', 'Får SundAI använda HeyCatch för att mäta besök, klick och trafikkällor? Tjänsten använder webbläsaridentifierare och ungefärlig plats baserad på IP-adressen.', 'Tillåt statistik', 'Avböj statistik', 'Integritetspolicy', '/sv/integritet.html', 'Nuvarande val: tillåtet', 'Nuvarande val: avböjt'],
   da: ['Statistikindstillinger', 'Må SundAI bruge HeyCatch til at måle besøg, klik og trafikkilder? Tjenesten bruger browseridentifikatorer og omtrentlig placering ud fra IP-adressen.', 'Tillad statistik', 'Afvis statistik', 'Privatlivspolitik', '/da/privatliv.html', 'Nuværende valg: tilladt', 'Nuværende valg: afvist'],
 };
-const labels = copy[document.documentElement.lang.split('-')[0]] || copy.en;
+const compactCopy = {
+  en: ['Optional site analytics', 'How it works'],
+  he: ['מדידה לבחירתכם', 'איך המדידה עובדת'],
+  sv: ['Frivillig besöksstatistik', 'Så fungerar det'],
+  da: ['Valgfri besøgsstatistik', 'Sådan virker det'],
+};
+const lang = document.documentElement.lang.split('-')[0];
+const labels = copy[lang] || copy.en;
+const [compactTitle, detailsLabel] = compactCopy[lang] || compactCopy.en;
+const mobile = window.matchMedia('(max-width: 760px), (max-width: 1050px) and (pointer: coarse)');
+let openedFromFooter = false;
 const create = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const open = create('button', labels[0]);
 open.type = 'button';
@@ -35,6 +45,10 @@ title.tabIndex = -1;
 const state = create('span', '');
 const notice = create('a', labels[4]);
 notice.href = labels[5];
+if (lang === 'he') notice.hreflang = 'en';
+const disclosure = document.createElement('details');
+disclosure.className = 'sundai-privacy-details';
+disclosure.append(create('summary', detailsLabel), create('p', labels[1]), notice);
 const controls = create('div', '');
 controls.className = 'sundai-privacy-actions';
 for (const [value, label] of [['allow',labels[2]], ['deny',labels[3]]]) {
@@ -48,24 +62,52 @@ for (const [value, label] of [['allow',labels[2]], ['deny',labels[3]]]) {
     }
     preference = value;
     toggle(false);
-    open.focus({preventScroll:true});
+    if (openedFromFooter || !mobile.matches) open.focus({preventScroll:true});
+    openedFromFooter = false;
   });
   controls.append(button);
 }
-panel.append(title, create('p',labels[1]), notice, state, controls);
-(document.querySelector('footer') || document.body).append(open);
-document.body.append(panel);
+panel.append(title, disclosure, state, controls);
+const footer = document.querySelector('footer');
+(footer || document.body).append(open);
+
+function placePanel() {
+  title.textContent = mobile.matches ? compactTitle : labels[0];
+  disclosure.open = !mobile.matches;
+  if (!mobile.matches) {
+    document.body.append(panel);
+    return;
+  }
+  // In the page flow, visitors can read the offer and use the booking controls
+  // while optional analytics stays off. Reopening uses the footer's location.
+  const hero = document.querySelector('main > .fr-landing');
+  if (openedFromFooter) open.before(panel);
+  else if (hero) hero.after(panel);
+  else if (footer) footer.before(panel);
+  else open.before(panel);
+}
 function toggle(show) {
   panel.hidden = !show;
   open.setAttribute('aria-expanded', String(show));
   state.textContent = preference === 'allow' ? labels[6] : preference === 'deny' ? labels[7] : '';
 }
-open.addEventListener('click', () => { toggle(true); title.focus({preventScroll:true}); });
+open.addEventListener('click', () => {
+  openedFromFooter = true;
+  placePanel();
+  toggle(true);
+  title.focus({preventScroll:!mobile.matches});
+});
+mobile.addEventListener('change', placePanel);
+placePanel();
 window.addEventListener('storage', event => {
   if (event.key !== preferenceKey && event.key !== null) return;
   preference = readPreference();
   if (preference === 'allow') analytics.optInCapturing();
   else analytics.optOutCapturing();
+  if (!preference) {
+    openedFromFooter = false;
+    placePanel();
+  }
   toggle(!preference);
 });
 toggle(preference !== 'allow' && preference !== 'deny');

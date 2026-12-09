@@ -53,3 +53,13 @@ h1{font-size:clamp(3.15rem,5.8vw,6rem);font-weight:600;line-height:1.04;letter-s
 .teacher-model-text p { margin: 0; color: #f4f7ff; font-size: .9rem; line-height: 1.5; }
 .teacher-model .sd-context-cue { width: 100%; transform: translateX(-6%); }
 .related .course-partner a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 540px) {
+  .intro-grid { padding-block-start: 1rem; }
+  .intro-copy .category { margin-block-start: .5rem; }
+  .crumb, .course-written, .related > p > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}

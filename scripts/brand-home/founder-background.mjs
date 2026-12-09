@@ -3,6 +3,24 @@ const azure = 'https://github.com/Popoo2020/Popoo2020/blob/aaa590d92ad0eedc01e77
 const rag = 'https://github.com/Popoo2020/RAG-Security-Eval-Harness/blob/42c9b63bfcab3073bfcd9a5cce703065ea507490/datasets/sample_cases.json#L2-L43';
 const sentinel = 'https://github.com/Popoo2020/Sentinel-AI-AutoTriage/blob/4f7f3835a2975a3de96ef1120d8c4867d987ab6f/tests/test_auto_triage.py#L167-L192';
 const run = 'https://github.com/Popoo2020/Sentinel-AI-AutoTriage/actions/runs/39241641427';
+export const founderQualifications = {
+  en: {
+    education: "I studied public service administration in Finland and graduated from Novia in 2019 with a Bachelor of Social Services (Socionom). My professional Mini-MBA at IBMI focused on economics and leadership. I also studied educational psychology at Åbo Akademi.",
+    currentStudy: "I’m studying for a Master of Science in Cyber Security (MSCS) at EC-Council University."
+  },
+  he: {
+    education: "למדתי ניהול שירותים ציבוריים בפינלנד. ב־2019 סיימתי ב־Novia תואר ראשון בשירותים חברתיים (Socionom). בהמשך השלמתי ב־IBMI תוכנית Mini-MBA עם דגש על כלכלה ומנהיגות. למדתי גם פסיכולוגיה פדגוגית באוניברסיטת Åbo Akademi.",
+    currentStudy: "כיום אני לומד לתואר שני בסייבר (MSCS) ב־EC-Council University."
+  },
+  sv: {
+    education: "Jag studerade förvaltning av offentliga tjänster i Finland och tog socionomexamen vid Yrkeshögskolan Novia 2019. Min Mini-MBA vid IBMI var en yrkesinriktad utbildning med fokus på ekonomi och ledarskap. Jag har också läst pedagogisk psykologi vid Åbo Akademi.",
+    currentStudy: "Jag läser en masterutbildning i cybersäkerhet (MSCS) vid EC-Council University."
+  },
+  da: {
+    education: "Jeg studerede offentlig administration i Finland og tog i 2019 en Bachelor of Social Services (Socionom) fra Novia. Min Mini-MBA fra IBMI var en erhvervsrettet uddannelse med fokus på økonomi og ledelse. Jeg har også læst pædagogisk psykologi på Åbo Akademi.",
+    currentStudy: "Jeg læser en kandidatuddannelse i cybersikkerhed (MSCS) på EC-Council University."
+  }
+};
 const copy = {
   en: {
     title: 'My work and training', close: 'Close',
@@ -15,7 +33,6 @@ const copy = {
     project: 'Azure case study',
     work: 'Business and public services',
     onboarding: 'In Finland’s public sector, I coordinated onboarding and training for over 45 colleagues.',
-    education: 'My background spans entrepreneurship, business development and public service management. I have a degree in economics and management and a Bachelor of Social Services from Novia in Finland. My studies in education and educational psychology inform how I train teams.',
     training: 'AI and cybersecurity',
     courses: 'Over the past two years I’ve completed training in ethical hacking and secure development with EC-Council, AI for Cybersecurity with Johns Hopkins University and AI impact assessment with BSI.',
     verify: 'Selected certificates'
@@ -31,7 +48,6 @@ const copy = {
     project: 'הפרויקט ב־Azure',
     work: 'ניהול, יזמות והדרכה',
     onboarding: 'בשירות הציבורי בפינלנד ריכזתי קליטה והדרכה של יותר מ־45 עובדים.',
-    education: 'הרקע שלי משלב ניהול שירותים ציבוריים, יזמות ופיתוח עסקי. יש לי תואר בכלכלה וניהול ותואר ראשון בשירותים חברתיים מ־Novia בפינלנד. בליווי צוותים אני נעזר גם בלימודי חינוך ופסיכולוגיה פדגוגית.',
     training: 'בינה מלאכותית ואבטחת מידע',
     courses: 'בשנתיים האחרונות השלמתי הכשרות בהאקינג אתי ובפיתוח מאובטח ב־EC-Council, בשימוש ב־AI לאבטחת סייבר באוניברסיטת ג׳ונס הופקינס (Johns Hopkins) ובהערכת ההשפעה של מערכות AI מטעם BSI.',
     verify: 'לתעודות נבחרות באנגלית'
@@ -47,7 +63,6 @@ const copy = {
     project: 'Projektet i Azure',
     work: 'Företagande och offentlig service',
     onboarding: 'I Finlands offentliga sektor samordnade jag introduktion och utbildning för över 45 medarbetare.',
-    education: 'Jag har arbetat med företagande, affärsutveckling och ledning inom offentlig service. Jag har en examen i ekonomi och ledarskap och en socionomexamen från Yrkeshögskolan Novia i Finland. När jag utbildar personal har jag också nytta av mina studier i pedagogik och pedagogisk psykologi.',
     training: 'AI och cybersäkerhet',
     courses: 'Under de senaste två åren har jag gått utbildningar i etisk hackning och säker utveckling hos EC-Council, AI för cybersäkerhet vid Johns Hopkins University och konsekvensbedömning av AI-system hos BSI.',
     verify: 'Utvalda intyg på engelska'
@@ -63,7 +78,6 @@ const copy = {
     project: 'Projektet i Azure',
     work: 'Forretning og offentlig service',
     onboarding: 'I den offentlige sektor i Finland koordinerede jeg introduktion og oplæring af over 45 medarbejdere.',
-    education: 'Jeg har arbejdet med iværksætteri, forretningsudvikling og ledelse i det offentlige. Jeg har en uddannelse i økonomi og ledelse og en bachelor i socialt arbejde fra Novia i Finland. Når jeg underviser, trækker jeg også på mine studier i pædagogik og pædagogisk psykologi.',
     training: 'AI og cybersikkerhed',
     courses: 'De seneste to år har jeg gennemført kurser i etisk hacking og sikker udvikling hos EC-Council, AI til cybersikkerhed på Johns Hopkins University og vurdering af AI-systemers konsekvenser hos BSI.',
     verify: 'Udvalgte kursusbeviser på engelsk'
@@ -87,8 +101,8 @@ export function backgroundDialog(locale) {
         <p class="access-scope">${c.scope}</p>
       </div>
       <div><h3><bdi>Python &amp; Microsoft Azure</bdi></h3><p>${c.delivery}</p><a href="${azure}" hreflang="en">${c.project}</a></div>
-      <div><h3>${c.work}</h3><p>${c.onboarding}</p><p>${c.education}</p></div>
-      <div><h3>${c.training}</h3><p>${c.courses}</p><a href="${backgroundUrl}" hreflang="en">${c.verify}</a></div>
+      <div><h3>${c.work}</h3><p>${c.onboarding}</p><p>${founderQualifications[locale].education}</p></div>
+      <div><h3>${c.training}</h3><p>${founderQualifications[locale].currentStudy} ${c.courses}</p><a href="${backgroundUrl}" hreflang="en">${c.verify}</a></div>
     </div>
   </dialog>`;
 }

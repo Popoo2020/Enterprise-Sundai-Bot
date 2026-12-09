@@ -47,6 +47,19 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
   }
   if (pageType==='CollectionPage') Object.assign(entity,{inLanguage:lang,publisher:org});
   if(pageType==='WebPage') Object.assign(entity,{inLanguage:lang,publisher:org});
+  if (html.includes('data-page-kind="eric-profile"')) {
+    Object.assign(entity, {
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        '@id': localizedUrl('en') + '#eric',
+        name: 'Eric Ariel Rimón',
+        url: canonical,
+        image: origin + '/assets/brand-home/eric-ariel-rimon-540.webp',
+        worksFor: {'@id': org['@id']}
+      }
+    });
+  }
   if(pageType==='Course') Object.assign(entity, {inLanguage:lang, provider:org});
   if(pageType==='Service') entity.provider=org;
   if(pageType==='Service') entity.mainEntityOfPage = {'@type':'WebPage','@id':canonical,inLanguage:lang};

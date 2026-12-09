@@ -18,3 +18,12 @@
 .fc-ticket .fc-kickoff label{display:flex;align-items:center;gap:.65rem;min-height:40px;margin:0;cursor:pointer}
 .fc-ticket .fc-kickoff input{width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none;accent-color:#315ce0}
 .fc-kickoff small{display:block;color:#575b68;font-size:.9375rem;line-height:1.5;padding-inline-start:calc(18px + .65rem)}
+
+@media (max-width: 760px) {
+  .fc-main { padding-block-start: 12px; }
+  .fc-back, .fc-subtle, .fc-ticket .fc-kickoff label { min-height: 44px; }
+  .fc-intro h1 { margin-block-start: 4px; }
+  .fc-ticket { scroll-margin-block-start: 69px; }
+  .fc-choice + .fc-choice { margin-block-start: 14px; }
+  .fc-ticket :is(input, select, summary) { scroll-margin-block: 72px 16px; }
+}

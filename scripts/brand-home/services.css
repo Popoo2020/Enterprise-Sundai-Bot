@@ -100,3 +100,23 @@
 .os-page .os-example-label{color:#36556d;margin-block-end:8px}
 @media(max-width:690px){.os-offers,.os-example{grid-template-columns:1fr}.os-example{gap:12px}}
 .os-share{display:inline-block;margin-block-start:1rem;font-size:.9375rem;font-weight:600;color:var(--brand-ink,#243d99);text-decoration:underline;text-underline-offset:.2em}
+
+@media (max-width: 540px) {
+  .os-hero-grid { padding-block-start: .75rem; }
+  .os-breadcrumb {
+    min-block-size: 44px;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .os-page .os-category { margin-block: .65rem .7rem; }
+  .os-page .os-copy h1 { font-size: clamp(2.25rem, 10.6vw, 3.125rem); line-height: 1.06; }
+  .os-page:lang(he) .os-copy h1 { line-height: 1.12; }
+  .os-page main h2 { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+  .os-go { max-inline-size: 100%; text-align: center; }
+  .os-share, .os-page :is(#planner, #proposal) > a, .os-related > p > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}

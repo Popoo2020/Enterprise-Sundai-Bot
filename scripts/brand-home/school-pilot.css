@@ -51,3 +51,7 @@
   .school-quote-fields { grid-template-columns: minmax(0, 1fr); }
   .school-quote-submit { width: 100%; }
 }
+
+@media (max-width: 540px) {
+  .school-quote-note a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
+}

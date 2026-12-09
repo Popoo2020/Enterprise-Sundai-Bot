@@ -19,6 +19,7 @@ const serviceSlugs = ['compliance-ai-governance','cloud-security','secure-ai-aut
 const workflowSlug = 'enterprise-ai-agents';
 const shopifyPilot = 'shopify-first-order';
 const caseRoutes = {en:'/case-studies/ariels-pizza/', he:'/he/case-studies/ariels-pizza/', sv:'/sv/fallstudier/ariels-pizza/', da:'/da/cases/ariels-pizza/'};
+const profileRoutes = {en:'/about-eric/', he:'/he/about-eric/', sv:'/sv/om-eric/', da:'/da/om-eric/'};
 const trustRoutes = {en:'/trust/', he:'/he/trust/', sv:'/sv/tillit/', da:'/da/tillid/'};
 const parentService = 'private-ai-agents-rag';
 const servicePages = [...serviceSlugs, workflowSlug];
@@ -74,7 +75,7 @@ test('rendered pages use their requested language and have working local links',
   for (const locale of languages) {
     const titles = new Set();
     const routes = [
-      ['',''], ['intro-call',''], ['read',''], ...articleSlugs.map(slug=>['read',slug]),
+      ['',''], [profileRoutes[locale].split('/').at(-2),''], ['intro-call',''], ['read',''], ...articleSlugs.map(slug=>['read',slug]),
       ['free-guides',''], ...legacyGuideSlugs.map(slug=>['free-guides',slug]),
       ...courseSlugs.map(slug => ['courses', slug]),
       ...[...servicePages, shopifyPilot].map(slug => ['services', slug])
@@ -95,10 +96,10 @@ test('rendered pages use their requested language and have working local links',
       if (section === 'courses' && slug === 'beginners') {
         const bio = html.match(/<div class="course-teacher">([\s\S]*?)<\/div>/)?.[1] ?? '';
         const degree = {
-          he: 'למדתי בפינלנד. יש לי תואר בניהול שירותי ממשל עם תוספת לפסיכולוגיה פדגוגית.',
-          en: 'I have a degree in public services management from Finland with additional studies in pedagogical psychology.',
-          sv: 'Jag har en finländsk examen i ledning av offentlig verksamhet med kompletterande studier i pedagogisk psykologi.',
-          da: 'Jeg har en finsk uddannelse i ledelse af offentlige tjenester med supplerende studier i pædagogisk psykologi.',
+          he: 'למדתי מנהל ציבורי בפינלנד ויש לי תואר ראשון בשירותים חברתיים מ־Novia. בנוסף למדתי פסיכולוגיה פדגוגית.',
+          en: 'I studied public service administration in Finland and earned a Bachelor of Social Services from Novia. I also studied educational psychology.',
+          sv: 'Jag studerade offentlig förvaltning i Finland och tog socionomexamen (YH) vid Novia. Jag har även läst pedagogisk psykologi.',
+          da: 'Jeg læste offentlig administration i Finland og tog en bachelor i socialt arbejde ved Novia. Jeg har også læst pædagogisk psykologi.',
         };
         for (const term of ['Eric Ariel Rimón', degree[locale], 'IBMI', '234']) {
           assert.ok(bio.includes(term), route + ' instructor profile missing ' + term);
@@ -117,7 +118,18 @@ test('rendered pages use their requested language and have working local links',
       }
       const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
       anchorCache.set(route, ids);
-      if (section === 'intro-call') {
+      if (route === profileRoutes[locale]) {
+        assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]).mainEntity.name, 'Eric Ariel Rimón');
+        assert.equal((main(html).match(/<article class="eric-project">/g) || []).length, 3);
+        for (const qualification of ['Novia', 'IBMI', 'Mini-MBA', 'MSCS', 'EC-Council University']) {
+          assert.ok(main(html).includes(qualification), route + ' missing qualification ' + qualification);
+        }
+        const certificates = main(html).match(/<details class="eric-credentials">([\s\S]*?)<\/details>/)[1];
+        assert.equal(hrefs(certificates).filter(url => url.includes('/verify/') || url.includes('/validate/')).length, 6);
+        assert.ok(hrefs(certificates).some(url => url.endsWith('/education-and-training.md')));
+        assert.ok(hrefs(main(html)).some(url => url.endsWith('/career-portfolio/README.md')));
+        assert.ok(html.includes('dir="' + (locale === 'he' ? 'rtl' : 'ltr') + '"'));
+      } else if (section === 'intro-call') {
         assert.ok(ids.has('fc-native') && ids.has('request'), route + ' contact controls');
         assert.match(html, /action="\/api\/contact"/);
         assert.match(html, /<option value="training-partner" data-heading="[^"]+" data-outcome="[^"]+">[^<]+<\/option>/, route + ' localized training partnership');
@@ -126,6 +138,9 @@ test('rendered pages use their requested language and have working local links',
         assert.ok(hrefs(html).includes('https://sundaibot.com' + (locale === 'he' || locale === 'en' ? '/' : '/' + locale + '/') + 'book/'), route + ' existing online booking form');
         for (const topic of [...courseSlugs, ...serviceSlugs]) assert.ok(html.includes('value="' + topic + '"'), route + ' missing topic ' + topic);
       } else if (!section) {
+        const profileLink = 'href="' + profileRoutes[locale] + '"';
+        assert.ok(html.match(/<div class="biz-proof-links">([\s\S]*?)<\/div>/)[1].includes(profileLink));
+        assert.ok(!html.slice(0, html.indexOf('<main')).includes(profileLink), route + ' founder link belongs in the content');
         for (const id of ['schools','organisations','courses','evidence','sd-demo-school','sd-demo-governance','sd-demo-assistant']) {
           assert.ok(ids.has(id), route + ' missing section or interactive demo ' + id);
         }
@@ -342,7 +357,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
   const xml = await readFile(path.join(target,'sitemap-sundai.xml'),'utf8');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
   const routes = languages.flatMap(lang=>[
-    routeFor(lang),trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'governance-quote'),
+    routeFor(lang),profileRoutes[lang],trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'governance-quote'),
     routeFor(lang,'free-guides'),...legacyGuideSlugs.map(slug=>routeFor(lang,'free-guides',slug)),
     ...articleSlugs.map(slug=>routeFor(lang,'read',slug)),
     ...courseSlugs.map(slug=>routeFor(lang,'courses',slug)),
@@ -403,9 +418,15 @@ async function verifyFrameworkDestinations(output) {
   }
 }
 
+let publicBuild;
+async function builtPublicSite() {
+  publicBuild ??= buildReferencePreview(true);
+  await publicBuild;
+  return path.join(repo, 'dist/brand-public');
+}
+
 test('public pages use localized trust links and publish discoverable guides and agent services', async () => {
-  await buildReferencePreview(true);
-  const output = path.join(repo,'dist/brand-public');
+  const output = await builtPublicSite();
   await verifyFrameworkDestinations(output);
   const publicPage = route => readFile(path.join(output,route,'index.html'),'utf8');
   const canonical = route => new URL(route,'https://sundaibot.com').href;
@@ -551,12 +572,23 @@ test('the library exposes each retained guide at its established URL in the curr
 
 test('automation, workshops and editorial series stay localised and actionable', async () => {
   const headlines = {
-    en: 'AI workflows & workshops that protect client data — built only when ROI holds up.',
-    he: 'אוטומציות AI והדרכות שמגנות על מידע לקוחות — ונבנות רק כשזה משתלם.',
-    sv: 'AI-automatisering och utbildning som skyddar kunddata — bara när kalkylen håller.',
-    da: 'AI-automatisering og workshops der beskytter kundedata — kun når økonomien holder.'
+    en: 'AI workflows and workshops that protect client data. Built only when it pays off.',
+    he: 'אוטומציית AI והדרכות ששומרות על מידע הלקוחות. רק כשזה משתלם.',
+    sv: 'AI-automatisering och utbildning som skyddar kunddata. Bara när det lönar sig.',
+    da: 'AI-automatisering og workshops der beskytter kundedata. Kun når det betaler sig.'
   };
-  const principle = {"en": "Data control first. ROI second. Then AI.", "he": "שליטה בנתונים. כדאיות כלכלית. אחר כך AI.", "sv": "Datakontroll först. Lönsamhet sedan. Därefter AI.", "da": "Datakontrol først. Rentabilitet bagefter. Så AI."};
+  const principle = {
+    en: 'Compliance first. AI second.',
+    he: 'קודם בקרה ואבטחה. אחר כך AI.',
+    sv: 'Kraven först. AI sedan.',
+    da: 'Kravene først. AI bagefter.'
+  };
+  const closing = {
+    en: 'Bring one task. Leave with a clear first step.',
+    he: 'מביאים משימה אחת. יוצאים עם צעד ראשון ברור.',
+    sv: 'Ta med en uppgift. Gå därifrån med ett tydligt första steg.',
+    da: 'Tag én opgave med. Gå herfra med et klart første skridt.'
+  };
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
     'ai-token-waste-architecture-audit':'secure-ai-automation',
@@ -567,6 +599,9 @@ test('automation, workshops and editorial series stay localised and actionable',
   assert.equal(new Set(articleSlugs).size,articleSlugs.length);
   for (const lang of languages) {
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
+    assert.ok(home.includes('<h2>' + closing[lang] + '</h2>'), lang + ' closing invitation');
+    const pageCopy = home.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(pageCopy, /—|&mdash;|&#(?:8212|x2014);|--/i, lang + ' homepage punctuation');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
     assert.equal(title?.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim(), headlines[lang], lang + ' complete headline');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
@@ -690,4 +725,4 @@ test('business examples pair a short project title with evidence and a local cal
   }
 });
 
-test('homepage layouts and language continuity in Chrome', t => checkHomeViewports(target, t));
+test('homepage layouts and language continuity in Chrome', async t => checkHomeViewports(await builtPublicSite(), t));

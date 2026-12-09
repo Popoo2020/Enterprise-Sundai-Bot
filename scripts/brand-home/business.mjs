@@ -4,6 +4,8 @@ import { workflowExamples } from './workflow-examples.mjs';
 import { accessReport, reportUrl } from './access-report.mjs';
 import { providerCollaboration } from './provider-collaboration.mjs';
 import { agentWorkflowLink } from './agent-workflows.mjs';
+import { ericProfilePaths } from './eric-profile.mjs';
+import { profileCopy } from './eric-profile-copy.mjs';
 import { callUrl } from './call.mjs';
 
 const serviceSlugs = ['secure-ai-automation','compliance-ai-governance','private-ai-agents-rag','cloud-security'];
@@ -18,7 +20,7 @@ const copy = {
     team: "Our team", growth: "Founder-led · Multidisciplinary practice",
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
     experience: "Over a decade building businesses and leading teams, combining hands-on cybersecurity, AI, and GRC (ISO, GDPR, EU AI Act) with a background in psychology and economics.",
-    lead: "I don’t sell AI hype — I design <strong>human-centred, secure systems</strong> that make <strong>long-term financial sense</strong>.",
+    lead: "I design <strong>secure systems people can use</strong> and check that they <strong>make financial sense over time</strong>.",
     result: "My Microsoft Sentinel prototype passed <strong>48 automated tests</strong>.",
     demo: "See 7 access tests",
     servicesTitle: "Business services", planner: "Plan a workflow",
@@ -35,13 +37,13 @@ const copy = {
     category: "בנייה מאובטחת · כלכלה ו-GRC",
     title: ["האם האוטומציה בכלל משתלמת לכם?"],
     offer: "לפני שכותבים שורת קוד, אנחנו מודדים זמן שנחסך מול עלות הקמה, תחזוקה וסיכוני אבטחה (ISO, GDPR, EU AI Act).",
-    design: "אם המספרים והגנת המידע לא מסתדרים לטווח ארוך — אנחנו ממליצים לא לבנות.",
+    design: "אם המספרים והגנת המידע לא מסתדרים לטווח ארוך, אנחנו ממליצים לא לבנות.",
     background: "פרויקטים והכשרות",
     providerCall: "תכנון בדיקת הרשאות · 20 דקות חינם",
     team: "הצוות שלנו", growth: "בהובלת המייסד · ניסיון רב-תחומי בשטח",
     name: 'אריק אריאל רימון', role: 'מייסד SundAI',
     experience: "מעל עשור של הקמה וניהול עסקים וצוותים, בשילוב רקע בסייבר, AI, ממשל תאגידי ורגולציה (ISO, GDPR, EU AI Act), פסיכולוגיה וכלכלה.",
-    lead: "אני לא מוכר הייפ — אני מתכנן <strong>מערכות מאובטחות מראש</strong> שעובדות עם בני אדם ומוכיחות את עצמן <strong><bdi>לאורך זמן</bdi></strong>.",
+    lead: "אני מתכנן <strong>מערכות מאובטחות</strong> שקל לצוות לעבוד איתן, ובודק אם הן <strong>משתלמות <bdi>לאורך זמן</bdi></strong>.",
     result: "אב-הטיפוס שלי ב-<bdi>Microsoft Sentinel</bdi> עבר <strong>48 בדיקות אוטומטיות</strong>.",
     demo: "לשבע בדיקות ההרשאה",
     servicesTitle: "שירותים לארגונים", planner: "לתכנון תהליך עבודה (באנגלית)",
@@ -64,7 +66,7 @@ const copy = {
     team: "Vårt team", growth: "Grundarledd · Tvärvetenskaplig expertis",
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
     experience: "Över ett decennium av att bygga företag och leda team, i kombination med praktisk erfarenhet av cybersäkerhet, AI, GRC (ISO, GDPR, EU AI Act) samt psykologi och ekonomi.",
-    lead: "Jag säljer inte AI-hype — jag bygger <strong>säkra system för människor</strong> som håller <strong>ekonomiskt över tid</strong>.",
+    lead: "Jag bygger <strong>säkra system som är lätta att använda</strong> och som <strong>lönar sig på sikt</strong>.",
     result: "Min Microsoft Sentinel-prototyp klarade <strong>48 automatiserade tester</strong>.",
     demo: "Se 7 behörighetstester",
     servicesTitle: "Tjänster för företag", planner: "Planera ett arbetsflöde",
@@ -87,7 +89,7 @@ const copy = {
     team: "Vores team", growth: "Stifterledet · Tværfaglig ekspertise",
     name: 'Eric Ariel Rimón', role: 'Stifter af SundAI',
     experience: "Over et årti med at opbygge virksomheder og lede teams, kombineret med praktisk erfaring i cybersikkerhed, AI, GRC (ISO, GDPR, EU AI Act) samt psykologi og økonomi.",
-    lead: "Jeg sælger ikke AI-hype — jeg designer <strong>sikre systemer til mennesker</strong>, der giver <strong>økonomisk mening på lang sigt</strong>.",
+    lead: "Jeg bygger <strong>sikre system, der er lette at bruge</strong> og <strong>betaler sig på sigt</strong>.",
     result: "Min Microsoft Sentinel-prototype bestod <strong>48 automatiserede tests</strong>.",
     demo: "Se 7 adgangstest",
     servicesTitle: "Ydelser til virksomheder", planner: "Planlæg en arbejdsgang",
@@ -109,7 +111,7 @@ const icons = {
   'private-ai-agents-rag': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14a2 2 0 0 1 2 2v8H9l-6 4V4Zm5 4h6m-6 3h4m1 7h4l4 3V9"/></svg>'
 };
 
-function offerHeading(c, call) {
+function offerHeading(c, call, locale) {
   return `<header class="biz-heading">
   <div class="biz-question">
     <p class="biz-category">${c.category}</p>
@@ -135,6 +137,7 @@ function offerHeading(c, call) {
       <p class="biz-lead">${c.lead}</p>
       <p class="biz-result-line">${c.result}</p>
       <div class="biz-proof-links">
+        <a href="${ericProfilePaths[locale]}">${profileCopy[locale].aboutLabel}</a>
         <a class="biz-background" href="${backgroundUrl}" aria-haspopup="dialog" aria-controls="founder-background">${c.background}</a>
         <a class="biz-demo" href="${reportUrl}" aria-haspopup="dialog" aria-controls="access-report">${c.demo}</a>
       </div>
@@ -168,7 +171,7 @@ export function businessSection(locale, base, providerArt) {
   return `<div class="pc-sections pc-business">
     <section class="pc-catalogue" id="organisations" aria-labelledby="biz-title">
       <div class="pc-wrap">
-        ${offerHeading(c, callUrl(locale, 'organisations', 'service'))}
+        ${offerHeading(c, callUrl(locale, 'organisations', 'service'), locale)}
         <div class="biz-services-head">
           <h2 id="services-title">${c.servicesTitle}</h2>
           <a href="https://sundaibot.com/${plannerPath}/secure-ai-automation/#planner" hreflang="${plannerLang}">${c.planner}</a>
