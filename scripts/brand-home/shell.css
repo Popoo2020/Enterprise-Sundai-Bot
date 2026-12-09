@@ -70,8 +70,10 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 @media(max-width:365px){.fr-title{font-size:37px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.fr-track,.fr-enter{animation:none!important}.fr-action{transition:none}}
 .fr-title span.fr-line{white-space:normal}
-.fr-title{font-size:clamp(3.1rem,5.8vw,6.7rem)}
-@media(max-width:690px){.fr-title{font-size:clamp(2.4rem,9.4vw,3.8rem)}}
+/* Size the two headline phrases to the copy column beside the illustration. */
+.fr-landing .fr-copy{container-type:inline-size}
+.fr-copy .fr-title{max-inline-size:100%;font-size:clamp(1.5rem,8.9cqi,5.75rem)}
+.fr-copy .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.375rem,8.1cqi,5.5rem)}
 
 /* Use the supplied light Odense mark and preserve the colours of the print marks. */
 .fr-ribbon .fr-track-group img:is(.fr-odense,.fr-gdansk,.fr-ely){filter:none;opacity:1;box-sizing:border-box;object-fit:contain}
@@ -85,10 +87,6 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 }
 @media(max-width:349px){.fr-hero-links{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.fr-hero-intro{order:2;margin-block-end:8px}.fr-hero-intro .fr-lead{margin-block-end:0}}
-@media(max-width:450px){
-  .fr-title{font-size:clamp(1.95rem,10vw,2.5rem)}
-  .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.75rem,9.3vw,2.45rem)}
-}
 @media(min-width:761px) and (max-width:1000px){
  .fr-copy .fr-deck{grid-template-columns:minmax(0,1fr);row-gap:1rem}
  .fr-hero-links{grid-template-columns:repeat(2,minmax(0,1fr))}

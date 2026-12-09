@@ -132,12 +132,16 @@ const featuredTitles = {
   da: ['Sikker udrulning af sprogmodeller', 'Find ud af, hvor brugerne falder fra', 'Tjek en video, før du deler den']
 };
 
+export function homeFaqs(lang) {
+  const market = searchCopy[lang];
+  return [...knowledge[lang].q, starting[lang], literacyQuestion(lang), [market.marketQ, market.marketA]];
+}
+
 export function resourcesSection(lang) {
   const c = knowledge[lang];
   const articles = [secureLlmGuide.slug, signupEvidenceGuide.slug, legacyArticleSlugs[1]]
     .map((slug, index) => articleCard(lang, slug, featuredTitles[lang][index])).join('');
-  const market = searchCopy[lang];
-  const faqs = [...c.q, starting[lang], literacyQuestion(lang), [market.marketQ, market.marketA]]
+  const faqs = homeFaqs(lang)
     .map(([question, answer]) => `<details name="homepage-faq"><summary>${question}</summary><p>${answer}</p></details>`).join('');
   return `<div class="kn-home"><section id="articles" class="kn-section"><header><h2>${c.articles}</h2></header><div class="kn-articles">${articles}</div><a class="kn-archive" href="${hubUrl(lang)}">${guideIndex[lang].browse}</a></section><section id="faq" class="kn-section kn-faq"><header><h2>${c.faq}</h2><p>${c.faqIntro}</p></header><div>${faqs}</div></section></div>`;
 }

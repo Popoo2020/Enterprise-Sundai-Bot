@@ -59,6 +59,10 @@ function restyleResource(html, lang, family, languagePaths, isPublic) {
     .replaceAll('class="authority-table-wrap"', region)
     .replace(/(<table class="comparison-table"[\s\S]*?<\/table>)/g, `<div ${region}>$1</div>`);
 
+  if (family === 'toolkit') {
+    const heading = {en: 'Governance tools', sv: 'Verktyg för AI-styrning', da: 'Værktøjer til AI-governance'}[lang];
+    adaptiveHtml = adaptiveHtml.replace('<div class="geo-proof">', `<h2 class="fr-only-sr">${heading}</h2><div class="geo-proof">`);
+  }
   if (family === 'brief') {
     adaptiveHtml = adaptiveHtml.replace(/(<div class="answer-first">[\s\S]*?<\/div>)/, '$1' + legalUpdate(lang));
   }

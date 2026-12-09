@@ -18,6 +18,7 @@ const courseSlugs = ['youth','teachers','hospital','public','beginners'];
 const serviceSlugs = ['compliance-ai-governance','cloud-security','secure-ai-automation','private-ai-agents-rag'];
 const workflowSlug = 'enterprise-ai-agents';
 const shopifyPilot = 'shopify-first-order';
+const caseRoutes = {en:'/case-studies/ariels-pizza/', he:'/he/case-studies/ariels-pizza/', sv:'/sv/fallstudier/ariels-pizza/', da:'/da/cases/ariels-pizza/'};
 const trustRoutes = {en:'/trust/', he:'/he/trust/', sv:'/sv/tillit/', da:'/da/tillid/'};
 const parentService = 'private-ai-agents-rag';
 const servicePages = [...serviceSlugs, workflowSlug];
@@ -341,7 +342,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
   const xml = await readFile(path.join(target,'sitemap-sundai.xml'),'utf8');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
   const routes = languages.flatMap(lang=>[
-    routeFor(lang),trustRoutes[lang],routeFor(lang,'read'),routeFor(lang,'governance-quote'),
+    routeFor(lang),trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'governance-quote'),
     routeFor(lang,'free-guides'),...legacyGuideSlugs.map(slug=>routeFor(lang,'free-guides',slug)),
     ...articleSlugs.map(slug=>routeFor(lang,'read',slug)),
     ...courseSlugs.map(slug=>routeFor(lang,'courses',slug)),
@@ -361,8 +362,8 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
       assert.ok(translated.includes('href="'+url+'"'),language+' lacks return link');
     }
     assert.match(html,/<meta name="robots" content="noindex,follow">/);
-    const entity=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
-    assert.equal(entity.url,url);
+    const entities = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map(match => JSON.parse(match[1]));
+    assert.ok(entities.some(entity => entity.url === url), url + ' canonical structured entity');
   }
 });
 
@@ -416,29 +417,44 @@ test('public pages use localized trust links and publish discoverable guides and
   assert.ok(publicRobots.startsWith(robots.trimEnd()), 'existing crawler policies and sitemap declarations');
   assert.match(publicRobots,/^Sitemap: https:\/\/sundaibot\.com\/sitemap-sundai\.xml$/m);
   for (const lang of languages) {
-    const home = main(await publicPage(routeFor(lang)));
+    const homeHtml = await publicPage(routeFor(lang));
+    const home = main(homeHtml);
+    const schema = nodes(homeHtml);
+    const org = schema.find(node => node['@type'] === 'WebPage')?.publisher;
+    assert.equal(org?.founder?.name, 'Eric Ariel Rimón', lang + ' organization founder');
+    assert.deepEqual([...org.contactPoint.availableLanguage].sort(), [...languages].sort());
+    const faq = schema.find(node => node['@type'] === 'FAQPage');
+    const visibleFaq = [...home.matchAll(/<details name="homepage-faq"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
+    assert.ok(visibleFaq.length > 0, lang + ' visible frequently asked questions');
+    assert.deepEqual(faq?.mainEntity.map(q => [q.name,q.acceptedAnswer.text]), visibleFaq.map(([,q,a]) => [q,a]), lang + ' FAQ schema matches the page');
     const article = home.match(/<article class="pc-service [^"]*">[\s\S]*?<\/article>/g)?.find(card => hrefs(card).includes(routeFor(lang,'services','secure-ai-automation')));
     assert.ok(article && hrefs(article).includes('#example-enquiries'), lang + ' automation links to the relevant workflow');
     const onboarding = home.match(/<details [^>]*id="example-onboarding"[\s\S]*?<\/details>/)?.[0];
     assert.ok(onboarding?.includes('Ariel’s Pizza') && onboarding.includes('WhatsApp'), lang + ' operations example retains real project evidence');
     const caseLink = onboarding.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>(.*?)<\/a>/s);
     assert.ok(caseLink, lang + ' direct case link inside the operations example');
-    const expectedLang = lang === 'he' ? 'en' : lang;
+    const plannerLang = lang === 'he' ? 'en' : lang;
     const casePath = new URL(caseLink[1], canonical('/')).pathname;
     const evidence = home.match(/<section\b[^>]*id="evidence"[\s\S]*?<\/section>/)?.[0];
+    assert.equal(casePath, caseRoutes[lang], lang + ' translated case study path');
+    const resultSection = home.match(/<section\b[^>]*id="results"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(resultSection?.includes('TechBuddy') && hrefs(resultSection).includes(casePath), lang + ' result links to its local case study');
     const fullCaseLink = evidence?.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>([\s\S]*?)<\/a>/);
     assert.ok(fullCaseLink && new URL(fullCaseLink[1], canonical('/')).pathname === casePath, lang + ' full case link matches early evidence');
     const casePage = await publicPage(casePath);
-    assert.match(casePage, new RegExp('<html[^>]*lang="' + expectedLang + '"'), lang + ' case study destination language');
+    assert.match(resultSection, /73\s*%/, lang + ' onboarding saving on the homepage');
+    assert.match(main(casePage), /73\s*%/, lang + ' same onboarding saving on the case page');
+    assert.match(main(casePage), /DKK/, lang + ' currency for the case comparison');
+    assert.match(casePage, new RegExp('<html[^>]*lang="' + lang + '"'), lang + ' case study destination language');
     const planner = home.match(/<a\b[^>]*href="([^"]*#planner)"[^>]*>([\s\S]*?)<\/a>/);
     assert.ok(planner, lang + ' workflow planner link');
     const plannerPage = await publicPage(new URL(planner[1], canonical('/')).pathname);
     assert.match(plannerPage, /<[^>]*id="planner"[^>]*data-service-planner/, lang + ' direct link to interactive controls');
-    assert.match(plannerPage, new RegExp('<html[^>]*lang="' + expectedLang + '"'), lang + ' planner destination language');
+    assert.match(plannerPage, new RegExp('<html[^>]*lang="' + plannerLang + '"'), lang + ' planner destination language');
     if (lang === 'he') {
       const englishNotice = /(?:^|>)[^<>]*\(באנגלית\)[^<>]*(?:<|$)/;
-      assert.match(caseLink[2], englishNotice, 'Hebrew case link identifies English content');
-      assert.match(fullCaseLink[2], englishNotice, 'Hebrew full case link identifies English content');
+      assert.doesNotMatch(caseLink[2], englishNotice, 'case study is in Hebrew');
+      assert.doesNotMatch(fullCaseLink[2], englishNotice, 'full case study is in Hebrew');
       assert.match(planner[2], englishNotice, 'Hebrew planner link identifies English content');
     }
     const hub = routeFor(lang,'read');
@@ -534,9 +550,13 @@ test('the library exposes each retained guide at its established URL in the curr
 });
 
 test('automation, workshops and editorial series stay localised and actionable', async () => {
-  const first = {"en":"AI automation.","he":"אוטומציה לעסקים.","sv":"AI-automatisering.","da":"AI-automatisering."};
-  const second = {"en":"AI workshops.","he":"סדנאות AI.","sv":"AI-workshoppar.","da":"AI-workshops."};
-  const principle = {en:'Compliance first. AI second.',he:'קודם דרישות ובקרות. אחר כך AI.',sv:'Kraven först. AI sedan.',da:'Kravene først. AI bagefter.'};
+  const headlines = {
+    en: 'AI workflows & workshops that protect client data — built only when ROI holds up.',
+    he: 'אוטומציות AI והדרכות שמגנות על מידע לקוחות — ונבנות רק כשזה משתלם.',
+    sv: 'AI-automatisering och utbildning som skyddar kunddata — bara när kalkylen håller.',
+    da: 'AI-automatisering og workshops der beskytter kundedata — kun når økonomien holder.'
+  };
+  const principle = {"en": "Data control first. ROI second. Then AI.", "he": "שליטה בנתונים. כדאיות כלכלית. אחר כך AI.", "sv": "Datakontroll först. Lönsamhet sedan. Därefter AI.", "da": "Datakontrol først. Rentabilitet bagefter. Så AI."};
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
     'ai-token-waste-architecture-audit':'secure-ai-automation',
@@ -548,8 +568,7 @@ test('automation, workshops and editorial series stay localised and actionable',
   for (const lang of languages) {
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
-    assert.ok(title?.includes('<span class="fr-line">'+first[lang]+'</span> <span class="fr-line">'), lang+' headline and separating space');
-    assert.ok(title.includes(second[lang]), lang+' names the workshops alongside automation');
+    assert.equal(title?.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim(), headlines[lang], lang + ' complete headline');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero?.includes(`<p class="fr-principle">${principle[lang]}</p><h1`), lang+' places the principle above the offer');
     assert.ok(hero.includes('<a class="fr-action" href="#organisations">'), lang+' links to the founder and business offer');
@@ -560,8 +579,8 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.equal(hero.match(/<p class="fr-lead(?: |")/g)?.length, 2, lang+' separate automation and workshop messages');
     assert.match(hero, /<p class="fr-lead fr-workshop">[^<]+<\/p>/, lang+' workshop outcome');
     assert.match(hero, /<p class="fr-lead"><strong>[^<]+<\/strong> [^<]+<\/p>/);
-    const brand = {en:'SundAI builds', he:'ב־SundAI אנחנו', sv:'SundAI bygger', da:'SundAI udvikler'};
-    assert.ok(hero.includes('</strong> ' + brand[lang]), lang + ' opens in the company voice');
+    const opening = {"en": "We build secure AI workflows", "he": "אנחנו בונים אוטומציות מאובטחות", "sv": "Vi bygger säkra AI-flöden", "da": "Vi bygger sikre AI-workflows,"};
+    assert.ok(hero.includes('<strong>' + opening[lang] + '</strong>'), lang+' opens with the secure workflow offer');
     assert.ok(hero.indexOf('id="sd-hero-pills"') > hero.indexOf('class="fr-art"'), lang+' demo controls sit with the illustration');
     assert.ok(hrefs(hero).includes(trust[lang]+'#before-launch'), lang+' links to project evidence');
     const evidencePage = await readFile(publicFile(trust[lang]), 'utf8');
@@ -593,7 +612,7 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
     const reportUrl = '/assets/brand-home/SundAI_Access_Test.pdf';
-    assert.ok(['Python', 'Microsoft Azure', 'Microsoft Sentinel', '48'].every(term => founder.includes(term)), lang + ' technical profile');
+    assert.ok(['ISO', 'GDPR', 'EU AI Act', 'Microsoft Sentinel', '48'].every(term => founder.includes(term)), lang + ' technical profile');
     assert.ok(hrefs(founder).includes(reportUrl), lang + ' printable report');
     assert.equal((await readFile(publicFile(reportUrl))).toString('ascii', 0, 5), '%PDF-');
     const report = page.match(/<dialog id="access-report"[\s\S]*?<\/dialog>/)?.[0];
@@ -614,9 +633,9 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const partners = page.match(/<section id="it-providers"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hrefs(partners).includes(reportUrl) && !hrefs(partners).includes('#it-providers'), lang + ' provider report without a self-link');
     const offer = page.match(/<div class="biz-question">([\s\S]*?)<\/div>/)?.[1];
-    assert.ok(offer.includes(({"en": "Is it worth automating?", "he": "איפה AI ישתלם לכם?", "sv": "När lönar sig AI?", "da": "Hvor kan AI betale sig?"})[lang]) && offer.includes('GRC'), lang + ' cost and controls');
-    assert.match(offer, /upkeep|תחזוקה|underhålla|vedligeholdelse/);
-    assert.match(offer, /record|לתעד|dokumentera|dokumentere/);
+    assert.ok(offer.includes(({"en": "Should you automate it at all?", "he": "האם האוטומציה בכלל משתלמת לכם?", "sv": "Lönar det sig ens att automatisera?", "da": "Kan det overhovedet betale sig at automatisere?"})[lang]) && offer.includes('GRC'), lang + ' cost and controls');
+    assert.match(offer, /upkeep|תחזוקה|drift/);
+    assert.match(offer, /time saved|זמן שנחסך|sparad tid|sparet tid/);
     const profile = page.match(/<dialog id="founder-background"[\s\S]*?<\/dialog>/)?.[0];
     assert.ok(profile?.includes('RAG-Security-Eval-Harness') && profile.includes('Sentinel-AI-AutoTriage'), lang + ' linked test evidence');
     assert.ok(profile.includes('45') && hrefs(profile).some(url => url.includes('/denmark-in-5-azure/')), lang + ' training experience and delivery example');

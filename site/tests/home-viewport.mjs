@@ -39,11 +39,19 @@ async function probe() {
       check(box('.fr-hero-links').bottom - box('.fr-landing').top <= 645, 'service links too far down the page');
       check(box('#sd-hero-pills').top >= box('#sd-hero-art').bottom - 1, 'controls should follow the demo');
       for (const line of doc.querySelectorAll('.fr-title .fr-line')) {
-        check(line.getBoundingClientRect().height < 1.5 * parseFloat(win.getComputedStyle(line).lineHeight), 'headline wraps: ' + line.textContent);
+        const bounds = line.getBoundingClientRect();
+        const height = parseFloat(win.getComputedStyle(line).lineHeight);
+        check(bounds.height <= 2 * height + 1 && bounds.left >= -1 && bounds.right <= width + 1,
+          'headline must fit within two lines per phrase: ' + line.textContent);
       }
       const controls = [...doc.querySelectorAll('#sd-hero-pills [aria-controls]')];
       check(controls.map(el => el.getAttribute('aria-controls')).join(' ') ===
         'sd-demo-governance sd-demo-assistant sd-demo-school', 'demo order');
+      const expectedTabs = {en:['Access','Source','Schools'], he:['הרשאות','מקור','בתי ספר'],
+        sv:['Åtkomst','Källa','Skolor'], da:['Adgang','Kilde','Skoler']};
+      check(controls.every((button, i) => button.textContent.trim() === expectedTabs[lang][i] &&
+        doc.getElementById(button.getAttribute('aria-controls')).getAttribute('aria-label') === expectedTabs[lang][i]),
+        'localised visible and accessible demo labels');
       check(!get('#sd-demo-governance').hidden && controls[0].getAttribute('aria-pressed') === 'true', 'governance must be first');
       for (let step = 1; step <= 3; step++) {
         get('[data-governance]').click();
@@ -62,6 +70,25 @@ async function probe() {
         }
       };
       checkWidth();
+      const results = get('#results');
+      check(get('#evidence').nextElementSibling === results, 'results immediately follow the examples');
+      const cards = [...results.querySelectorAll('article')];
+      check(cards.length === 2, 'one business and one education result');
+      const [business, education] = cards.map(el => el.getBoundingClientRect());
+      check(width <= 800 ? education.top > business.bottom :
+        Math.abs(business.top - education.top) < 1 && (lang === 'he' ? business.left > education.right : education.left > business.right),
+        'results card layout and reading order');
+      cards.forEach((card, index) => {
+        const link = card.querySelector('a');
+        const destination = index ? link.hash === '#schools' && get('#schools') :
+          link.pathname === {en:'/case-studies/ariels-pizza/', he:'/he/case-studies/ariels-pizza/', sv:'/sv/fallstudier/ariels-pizza/', da:'/da/cases/ariels-pizza/'}[lang];
+        check(destination && link.getBoundingClientRect().height >= 44, 'localised results card link');
+        for (const el of [card, ...card.querySelectorAll('.pc-cat,h3,p,a')]) {
+          const rect = el.getBoundingClientRect();
+          check(rect.width > 0 && rect.left >= 0 && rect.right <= width + 1 && el.scrollWidth <= el.clientWidth + 1,
+            'results content fits: ' + el.tagName);
+        }
+      });
       // Wait for each native toggle, including the mobile drawer's default group.
       const toggle = el => new Promise(resolve => {
         el.addEventListener('toggle', resolve, {once:true});
@@ -115,7 +142,7 @@ async function probe() {
       const separate = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
       const team = box('.biz-team-intro');
       check(team.height > 0 && team.bottom < box('.biz-founder').top, 'team label must sit above the profile');
-      check(separate(box('#team-title'), box('.biz-team-intro p')), 'team label overlaps hiring plans');
+      check(separate(box('#team-title'), box('.biz-team-intro p')), 'team heading overlaps founder label');
       check(separate(box('.biz-team'), box('.biz-question')), 'team overlaps offer');
       check(separate(box('.biz-founder img'), box('.biz-identity h3')), 'portrait overlaps name');
       const proof = [...doc.querySelectorAll('.biz-proof-links a')].map(a => a.getBoundingClientRect());
