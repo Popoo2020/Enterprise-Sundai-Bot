@@ -6,23 +6,23 @@
   controls.dataset.mounted = 'true';
   const words = {
     en:{
-      pills:["Class","Access","Source"], group:'Choose a demonstration', pause:'Pause automatic rotation', play:'Play automatic rotation',
+      pills:["Schools","Access","Source"], group:'Choose a demonstration', pause:'Pause automatic rotation', play:'Play automatic rotation',
       schoolTitle:'Outside the frame', question:'Is this balloon alone in the sky?', answer:'There’s a yellow balloon, too. Which detail changed your answer?', reveal:'Show the full photo', crop:'Back to the close-up', altCrop:'A close-up of a red and cream hot-air balloon.', altWide:'Two hot-air balloons, one red and cream and one yellow, above a rocky valley.',
       review:'Test contract access',gov:["Own client · Allowed","Other client · Blocked","Send · Approval required"],ragTitle:'Ask your AI assistant',ragQuestion:'Who approves incident closure?',ragSource:'Incident policy · §2',inspect:'Check the source',source:'§2 · The security team lead.'
     },
     he:{
-      pills:["כיתה","הרשאות","מקור"],group:'בחירת הדגמה',pause:'השהיית המעבר האוטומטי',play:'הפעלת המעבר האוטומטי',
+      pills:["בתי ספר","הרשאות","מקור"],group:'בחירת הדגמה',pause:'השהיית המעבר האוטומטי',play:'הפעלת המעבר האוטומטי',
         answer:'עכשיו רואים גם כדור פורח צהוב. מה בתמונה גרם לכם לחשוב אחרת?',  crop:'חזרה לתקריב',  altWide:'שני כדורים פורחים מעל עמק סלעי. אחד באדום ושמנת והשני צהוב.',
       gov:["הלקוח שלי · גישה מותרת","לקוח אחר · גישה חסומה","שליחה · נדרש אישור"],source:'סעיף 2 · ראש צוות האבטחה.'
     },
     sv:{
-      pills:["Skola","Åtkomst","Källa"],group:'Välj demonstration',pause:'Pausa automatiskt byte',play:'Starta automatiskt byte',
+      pills:["Skolor","Åtkomst","Källa"],group:'Välj demonstration',pause:'Pausa automatiskt byte',play:'Starta automatiskt byte',
       answer:'Nu syns en gul ballong också. Vilken detalj fick dig att tänka om?', crop:'Tillbaka till närbilden', altWide:'Två luftballonger över en klippig dal. Den ena är röd och gräddvit, den andra gul.',
       review:'Testa avtalsåtkomst',ragTitle:'Fråga din AI-assistent',ragQuestion:'Vem får avsluta en säkerhetsincident?',ragSource:'Incidentrutin · §2',inspect:'Kontrollera källan',
       gov:["Egen kund · Tillåtet","Annan kund · Nekat","Svar kräver godkännande"],source:'§2 · Säkerhetschefen.'
     },
     da:{
-      pills:["Skole","Adgang","Kilde"],group:'Vælg demonstration',pause:'Sæt automatisk skift på pause',play:'Start automatisk skift',
+      pills:["Skoler","Adgang","Kilde"],group:'Vælg demonstration',pause:'Sæt automatisk skift på pause',play:'Start automatisk skift',
       answer:'Nu kan du også se en gul ballon. Hvilken detalje ændrede dit svar?', crop:'Tilbage til nærbilledet', altWide:'To luftballoner over en klippedal. Den ene er rød og cremefarvet, den anden gul.',
       review:'Test adgang til aftaler',ragTitle:'Spørg din AI-assistent',ragQuestion:'Hvem må lukke en sikkerhedssag?',ragSource:'Sikkerhedsprocedure · §2',inspect:'Tjek kilden',
       gov:["Egen kunde · Tilladt","Anden kunde · Afvist","Svar kræver godkendelse"],source:'§2 · Sikkerhedschefen.'

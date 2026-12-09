@@ -534,9 +534,9 @@ test('the library exposes each retained guide at its established URL in the curr
 });
 
 test('automation, workshops and editorial series stay localised and actionable', async () => {
-  const first = {"en":"AI automation.","he":"אוטומציה לעסקים.","sv":"AI-automatisering.","da":"AI-automatisering."};
-  const second = {"en":"AI workshops.","he":"סדנאות AI.","sv":"AI-workshoppar.","da":"AI-workshops."};
-  const principle = {en:'Compliance first. AI second.',he:'קודם דרישות ובקרות. אחר כך AI.',sv:'Kraven först. AI sedan.',da:'Kravene først. AI bagefter.'};
+  const first = {"en": "AI that pays off —", "he": "AI שעובד בשבילכם —", "sv": "AI som lönar sig —", "da": "AI der betaler sig —"};
+  const second = {"en": "without risking client data.", "he": "בלי לסכן מידע של לקוחות.", "sv": "utan att riskera kunddata.", "da": "uden at risikere kundedata."};
+  const principle = {"en": "Data control first. ROI second. Then AI.", "he": "שליטה בנתונים. כדאיות כלכלית. אחר כך AI.", "sv": "Datakontroll först. Lönsamhet sedan. Därefter AI.", "da": "Datakontrol først. Rentabilitet bagefter. Så AI."};
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
     'ai-token-waste-architecture-audit':'secure-ai-automation',
@@ -549,7 +549,7 @@ test('automation, workshops and editorial series stay localised and actionable',
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
     assert.ok(title?.includes('<span class="fr-line">'+first[lang]+'</span> <span class="fr-line">'), lang+' headline and separating space');
-    assert.ok(title.includes(second[lang]), lang+' names the workshops alongside automation');
+    assert.ok(title.includes(second[lang]), lang+' names the client-data benefit');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero?.includes(`<p class="fr-principle">${principle[lang]}</p><h1`), lang+' places the principle above the offer');
     assert.ok(hero.includes('<a class="fr-action" href="#organisations">'), lang+' links to the founder and business offer');
@@ -560,8 +560,8 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.equal(hero.match(/<p class="fr-lead(?: |")/g)?.length, 2, lang+' separate automation and workshop messages');
     assert.match(hero, /<p class="fr-lead fr-workshop">[^<]+<\/p>/, lang+' workshop outcome');
     assert.match(hero, /<p class="fr-lead"><strong>[^<]+<\/strong> [^<]+<\/p>/);
-    const brand = {en:'SundAI builds', he:'ב־SundAI אנחנו', sv:'SundAI bygger', da:'SundAI udvikler'};
-    assert.ok(hero.includes('</strong> ' + brand[lang]), lang + ' opens in the company voice');
+    const opening = {"en": "We build secure AI workflows", "he": "אנחנו בונים אוטומציות מאובטחות", "sv": "Vi bygger säkra AI-flöden", "da": "Vi bygger sikre AI-workflows,"};
+    assert.ok(hero.includes('<strong>' + opening[lang] + '</strong>'), lang+' opens with the secure workflow offer');
     assert.ok(hero.indexOf('id="sd-hero-pills"') > hero.indexOf('class="fr-art"'), lang+' demo controls sit with the illustration');
     assert.ok(hrefs(hero).includes(trust[lang]+'#before-launch'), lang+' links to project evidence');
     const evidencePage = await readFile(publicFile(trust[lang]), 'utf8');
@@ -593,7 +593,7 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
     const reportUrl = '/assets/brand-home/SundAI_Access_Test.pdf';
-    assert.ok(['Python', 'Microsoft Azure', 'Microsoft Sentinel', '48'].every(term => founder.includes(term)), lang + ' technical profile');
+    assert.ok(['ISO', 'GDPR', 'EU AI Act', 'Microsoft Sentinel', '48'].every(term => founder.includes(term)), lang + ' technical profile');
     assert.ok(hrefs(founder).includes(reportUrl), lang + ' printable report');
     assert.equal((await readFile(publicFile(reportUrl))).toString('ascii', 0, 5), '%PDF-');
     const report = page.match(/<dialog id="access-report"[\s\S]*?<\/dialog>/)?.[0];
@@ -614,9 +614,9 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     const partners = page.match(/<section id="it-providers"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hrefs(partners).includes(reportUrl) && !hrefs(partners).includes('#it-providers'), lang + ' provider report without a self-link');
     const offer = page.match(/<div class="biz-question">([\s\S]*?)<\/div>/)?.[1];
-    assert.ok(offer.includes(({"en": "Is it worth automating?", "he": "איפה AI ישתלם לכם?", "sv": "När lönar sig AI?", "da": "Hvor kan AI betale sig?"})[lang]) && offer.includes('GRC'), lang + ' cost and controls');
-    assert.match(offer, /upkeep|תחזוקה|underhålla|vedligeholdelse/);
-    assert.match(offer, /record|לתעד|dokumentera|dokumentere/);
+    assert.ok(offer.includes(({"en": "Should you automate it at all?", "he": "האם האוטומציה בכלל משתלמת לכם?", "sv": "Lönar det sig ens att automatisera?", "da": "Kan det overhovedet betale sig at automatisere?"})[lang]) && offer.includes('GRC'), lang + ' cost and controls');
+    assert.match(offer, /upkeep|תחזוקה|drift/);
+    assert.match(offer, /time saved|זמן שנחסך|sparad tid|sparet tid/);
     const profile = page.match(/<dialog id="founder-background"[\s\S]*?<\/dialog>/)?.[0];
     assert.ok(profile?.includes('RAG-Security-Eval-Harness') && profile.includes('Sentinel-AI-AutoTriage'), lang + ' linked test evidence');
     assert.ok(profile.includes('45') && hrefs(profile).some(url => url.includes('/denmark-in-5-azure/')), lang + ' training experience and delivery example');
