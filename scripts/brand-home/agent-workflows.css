@@ -84,3 +84,6 @@
   .aw-page .aw-section h3 { font-size: 24px; }
   .aw-guide { grid-column: 1; }
 }
+@media (max-width: 610px) {
+  .aw-guide { min-block-size: 44px; }
+}

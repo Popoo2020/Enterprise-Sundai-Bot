@@ -136,3 +136,15 @@ for (const panel of document.querySelectorAll('dialog.access-report')) {
   for (const button of buttons) button.addEventListener('click', () => choose(button.dataset.filter));
   filters.hidden = false;
 })();
+
+// Show the detailed case text in the two-column layout and make it optional on phones.
+(() => {
+  const details = document.querySelectorAll('.home-results .result-detail');
+  if (!details.length) return;
+  const compact = window.matchMedia('(max-width: 800px)');
+  const syncLayout = () => {
+    for (const item of details) item.open = !compact.matches;
+  };
+  syncLayout();
+  compact.addEventListener('change', syncLayout);
+})();

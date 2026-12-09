@@ -418,9 +418,15 @@ async function verifyFrameworkDestinations(output) {
   }
 }
 
+let publicBuild;
+async function builtPublicSite() {
+  publicBuild ??= buildReferencePreview(true);
+  await publicBuild;
+  return path.join(repo, 'dist/brand-public');
+}
+
 test('public pages use localized trust links and publish discoverable guides and agent services', async () => {
-  await buildReferencePreview(true);
-  const output = path.join(repo,'dist/brand-public');
+  const output = await builtPublicSite();
   await verifyFrameworkDestinations(output);
   const publicPage = route => readFile(path.join(output,route,'index.html'),'utf8');
   const canonical = route => new URL(route,'https://sundaibot.com').href;
@@ -719,4 +725,4 @@ test('business examples pair a short project title with evidence and a local cal
   }
 });
 
-test('homepage layouts and language continuity in Chrome', t => checkHomeViewports(target, t));
+test('homepage layouts and language continuity in Chrome', async t => checkHomeViewports(await builtPublicSite(), t));

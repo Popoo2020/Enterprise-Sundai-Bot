@@ -177,3 +177,13 @@
   .eric-profile .eric-photo { border-radius: .6rem; }
   .eric-profile .eric-pitch .fr-action { margin-block-start: 1rem; }
 }
+
+@media (max-width: 640px) {
+  .eric-profile .eric-crumb { padding-block: .5rem; }
+  .eric-profile .eric-crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}

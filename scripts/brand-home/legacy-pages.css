@@ -134,3 +134,7 @@
   .lp-page :is(.container,.geo-shell) { max-width: 100%; }
   .lp-page table { font-size: .94rem; }
 }
+
+@media (max-width: 640px) {
+  .lp-page .page-hero .project-context { color: #cbd5e4; }
+}

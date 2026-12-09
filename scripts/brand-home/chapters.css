@@ -232,6 +232,24 @@
 .home-results h3{text-wrap:pretty}
 .home-results:lang(he) h3{letter-spacing:-.015em;line-height:1.16}
 .home-results .biz-links{margin-block-start:auto;padding-block-start:.75rem}
+.home-results .result-compact{display:none}
+.home-results .result-detail{inline-size:100%;min-inline-size:0}
+.home-results .result-detail[open] > summary{display:none}
+@media(max-width:800px){
+  .home-results .result-wide{display:none}
+  .home-results .result-compact{display:block}
+  .home-results .pc-cat{margin-block-end:.55rem;text-transform:none;letter-spacing:normal}
+  .home-results .pc-service{padding:1.1rem 1.2rem .65rem}
+  .home-results .pc-service h3{font-size:clamp(1.35rem,5.6vw,1.6rem);line-height:1.15;margin-block-end:.5rem;text-wrap:pretty}
+  .home-results .result-detail{margin-block-start:.5rem}
+  .home-results .result-detail > summary,.home-results .result-detail[open] > summary{
+    display:list-item;align-content:center;min-block-size:44px;padding-block:.6rem;
+    font-size:1rem;line-height:1.45;font-weight:550;color:var(--brand-ink);cursor:pointer
+  }
+  .home-results .result-detail[open] p{padding-block:.25rem .75rem}
+  .home-results .biz-links{width:100%;margin-block-start:0;padding-block-start:0;border-block-start:1px solid #dedfe4}
+}
+
 /* Native disclosures follow the course list, with one independent column per audience. */
 .biz-services-head a,.pc-business .biz-partner,.biz-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:.22em}
 .biz-services-head a:hover,.pc-business .biz-partner:hover,.biz-links a:hover{color:var(--brand-hover)}
