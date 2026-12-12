@@ -75,7 +75,7 @@ const categories = ['work', 'school', 'governance'];
 
 const shopifyServiceLabel = {
   en: 'Plan your Shopify store through its first order with Ariel',
-  he: 'ליווי אישי עם אריאל בהקמת חנות Shopify עד להזמנה הראשונה',
+  he: 'ליווי אישי עם אריק בהקמת חנות Shopify עד להזמנה הראשונה',
   sv: 'Planera er Shopify-butik fram till den första ordern med Ariel',
   da: 'Planlæg jeres Shopify-butik frem til den første ordre sammen med Ariel'
 };
@@ -86,8 +86,8 @@ const editorialActions = {
     signup: ['Open the signup calculator', 'Review one signup step with Ariel · 20 minutes, free']
   },
   he: {
-    market: ['לגיליון בדיקת המקורות', 'לשיחה עם אריאל על שאלת שוק אחת · 20 דקות ללא עלות'],
-    signup: ['למחשבון ההרשמה', 'לבדיקת שלב אחד בהרשמה עם אריאל · 20 דקות ללא עלות']
+    market: ['לגיליון בדיקת המקורות', 'לשיחה עם אריק על שאלת שוק אחת · 20 דקות ללא עלות'],
+    signup: ['למחשבון ההרשמה', 'לבדיקת שלב אחד בהרשמה עם אריק · 20 דקות ללא עלות']
   },
   sv: {
     market: ['Öppna arbetsbladet för källgranskning', 'Gå igenom en marknadsfråga med Ariel · 20 minuter utan kostnad'],

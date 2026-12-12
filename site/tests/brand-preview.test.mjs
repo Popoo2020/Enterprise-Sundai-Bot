@@ -14,6 +14,7 @@ const repo = path.resolve(import.meta.dirname, '../..');
 const target = path.join(repo, 'dist/reference-preview');
 const origin = 'https://preview.invalid';
 const languages = ['en','he','sv','da'];
+const founderName = lang => lang === 'he' ? 'אריק אריאל רימון מזיג' : 'Eric Ariel Rimón';
 const courseSlugs = ['youth','teachers','hospital','public','beginners'];
 const serviceSlugs = ['compliance-ai-governance','cloud-security','secure-ai-automation','private-ai-agents-rag'];
 const workflowSlug = 'enterprise-ai-agents';
@@ -93,10 +94,22 @@ test('rendered pages use their requested language and have working local links',
         assert.equal(hrefs(html).filter(url => url.endsWith('/crew-demos.js')).length, 1, route);
       }
       assert.doesNotMatch(html, /(?<!Eric )Ariel Rimón|(?<!אריק )אריאל רימון/, route + ' abbreviated founder name');
-      if (section === 'courses' && slug === 'beginners') {
+      if (locale === 'he') {
+        assert.doesNotMatch(html, /אריק אריאל רימון(?! מזיג)|Eric Ariel Rimón/, route + ' Hebrew founder name');
+      } else {
+        assert.ok(!html.includes('מזיג'), route + ' Hebrew surname stays local');
+      }
+      if (section === 'courses' && locale === 'he') {
+        const instructor = html.match(/<div class="course-teacher">([\s\S]*?)<\/div>/)?.[1] ?? '';
+        assert.ok(instructor.includes(founderName(locale)), route + ' instructor name');
+        assert.ok(hrefs(instructor).includes(profileRoutes.he + '#background'), route + ' instructor background');
+        assert.ok(instructor.includes('<p>'), route + ' teaching experience');
+        if (slug === 'beginners') {
+          assert.ok(instructor.includes('פסיכולוגיה פדגוגית') && instructor.includes('234'), route);
+        }
+      } else if (section === 'courses' && slug === 'beginners') {
         const bio = html.match(/<div class="course-teacher">([\s\S]*?)<\/div>/)?.[1] ?? '';
         const degree = {
-          he: 'למדתי מנהל ציבורי בפינלנד ויש לי תואר ראשון בשירותים חברתיים מ־Novia. בנוסף למדתי פסיכולוגיה פדגוגית.',
           en: 'I studied public service administration in Finland and earned a Bachelor of Social Services from Novia. I also studied educational psychology.',
           sv: 'Jag studerade offentlig förvaltning i Finland och tog socionomexamen (YH) vid Novia. Jag har även läst pedagogisk psykologi.',
           da: 'Jeg læste offentlig administration i Finland og tog en bachelor i socialt arbejde ved Novia. Jeg har også læst pædagogisk psykologi.',
@@ -119,10 +132,15 @@ test('rendered pages use their requested language and have working local links',
       const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
       anchorCache.set(route, ids);
       if (route === profileRoutes[locale]) {
-        assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]).mainEntity.name, 'Eric Ariel Rimón');
+        assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]).mainEntity.name, founderName(locale));
         assert.equal((main(html).match(/<article class="eric-project">/g) || []).length, 3);
         for (const qualification of ['Novia', 'IBMI', 'Mini-MBA', 'MSCS', 'EC-Council University']) {
           assert.ok(main(html).includes(qualification), route + ' missing qualification ' + qualification);
+        }
+        if (locale === 'he') {
+          assert.ok(main(html).includes('ב־2020 סיימתי את הקורס Elements of AI'));
+          assert.ok(main(html).includes('\u2066Erasmus+\u2069'));
+          assert.ok(main(html).includes('פסיכולוגיה פדגוגית') && main(html).includes('Åbo Akademi'));
         }
         const certificates = main(html).match(/<details class="eric-credentials">([\s\S]*?)<\/details>/)[1];
         assert.equal(hrefs(certificates).filter(url => url.includes('/verify/') || url.includes('/validate/')).length, 6);
@@ -442,7 +460,7 @@ test('public pages use localized trust links and publish discoverable guides and
     const home = main(homeHtml);
     const schema = nodes(homeHtml);
     const org = schema.find(node => node['@type'] === 'WebPage')?.publisher;
-    assert.equal(org?.founder?.name, 'Eric Ariel Rimón', lang + ' organization founder');
+    assert.equal(org?.founder?.name, founderName(lang), lang + ' organization founder');
     assert.deepEqual([...org.contactPoint.availableLanguage].sort(), [...languages].sort());
     const faq = schema.find(node => node['@type'] === 'FAQPage');
     const visibleFaq = [...home.matchAll(/<details name="homepage-faq"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
@@ -651,7 +669,17 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     assert.match(team, /<\/h2>\s*<p>[^<]+<\/p>/);
     assert.ok(team.includes('class="biz-founder"'), lang + ' existing profile belongs to the team');
     const founder = page.match(/<div class="biz-founder">([\s\S]*?)<\/header>/)?.[1];
-    assert.ok(founder?.includes(lang === 'he' ? 'אריק אריאל רימון' : 'Eric Ariel Rimón'), lang);
+    assert.ok(founder?.includes(founderName(lang)), lang);
+    if (lang === 'he') {
+      const institutions = page.match(/<div class="fr-studies"[\s\S]*?<\/div><\/div>/)?.[0] ?? '';
+      assert.ok(institutions.includes('Erasmus+') && institutions.includes('Johns Hopkins University'));
+      assert.ok(hrefs(institutions).includes(profileRoutes.he + '#exchange'));
+      assert.ok(team.includes('משרד בוטיק'));
+      assert.ok(page.includes('class="fr-education-partner"') && hrefs(page).includes('https://techbuddy.co.il/academy'));
+      assert.ok(page.includes('/assets/brands/techbuddy-white.svg'));
+    } else {
+      assert.ok(!page.includes('class="fr-education"'));
+    }
     const reportUrl = '/assets/brand-home/SundAI_Access_Test.pdf';
     assert.ok(['ISO', 'GDPR', 'EU AI Act', 'Microsoft Sentinel', '48'].every(term => founder.includes(term)), lang + ' technical profile');
     assert.ok(hrefs(founder).includes(reportUrl), lang + ' printable report');

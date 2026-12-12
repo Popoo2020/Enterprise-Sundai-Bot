@@ -1,4 +1,5 @@
 import { homeFaqs } from './knowledge.mjs';
+import { profileCopy } from './eric-profile-copy.mjs';
 import { locales, searchCopy } from './search-copy.mjs';
 import { adoptionGuides } from './adoption-guides.mjs';
 import { guideIndex } from './knowledge-data.mjs';
@@ -25,7 +26,7 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
     '@id': origin + '/#organization',
     name: 'SundAI',
     url: origin + '/',
-    founder: {'@type': 'Person', name: 'Eric Ariel Rimón'},
+    founder: {'@type': 'Person', name: profileCopy[lang].name},
     areaServed: ['Israel', 'Sweden', 'Denmark', 'Norway', 'Finland', 'Cyprus']
       .map(name => ({'@type': 'Country', name})),
     contactPoint: {
@@ -53,7 +54,7 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
       mainEntity: {
         '@type': 'Person',
         '@id': localizedUrl('en') + '#eric',
-        name: 'Eric Ariel Rimón',
+        name: profileCopy[lang].name,
         url: canonical,
         image: origin + '/assets/brand-home/eric-ariel-rimon-540.webp',
         worksFor: {'@id': org['@id']}

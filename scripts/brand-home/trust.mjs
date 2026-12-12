@@ -1,3 +1,4 @@
+import { hebrewFounderName } from './founder-background.mjs';
 import { readFileSync } from 'node:fs';
 import { renderHeader, renderFooter } from './frame.mjs';
 import { trustPaths } from './framework-strip.mjs';
@@ -39,7 +40,7 @@ const legalLanguage = {en:'eng', he:'eng', sv:'swe', da:'dan'};
 
 const projectEvidence = {
   en: ['What we agree before launch', 'We document the workflow, the data it may use and who owns the decision to go live. We agree what the pilot must prove, including access checks, human approval and what happens if the system fails.', 'Explore secure AI automation', 'Eric Ariel Rimón’s training and credentials'],
-  he: ['מה מסכמים לפני ההשקה', 'מתעדים איך התהליך יעבוד, לאיזה מידע מותר למערכת לגשת ומי מחליט אם להפעיל אותה. מסכמים מה הפיילוט צריך להוכיח: שההרשאות מוגבלות, שאישור אנושי מתקבל כשצריך ושהצוות יודע מה לעשות במקרה של תקלה.', 'לאוטומציה מאובטחת עם AI', 'ההכשרות והתעודות של אריאל רימון (באנגלית)'],
+  he: ['מה מסכמים לפני ההשקה', 'מתעדים איך התהליך יעבוד, לאיזה מידע מותר למערכת לגשת ומי מחליט אם להפעיל אותה. מסכמים מה הפיילוט צריך להוכיח: שההרשאות מוגבלות, שאישור אנושי מתקבל כשצריך ושהצוות יודע מה לעשות במקרה של תקלה.', 'לאוטומציה מאובטחת עם AI', `ההכשרות והתעודות של ${hebrewFounderName} (באנגלית)`],
   sv: ['Det här enas vi om före driftsättning', 'Vi dokumenterar arbetsflödet, vilka uppgifter det får använda och vem som fattar beslutet om driftsättning. Vi enas om vad piloten ska visa, bland annat hur behörighet och mänskligt godkännande kontrolleras och vad som händer vid fel.', 'Se säker AI-automatisering', 'Eric Ariel Rimóns utbildning och meriter (på engelska)'],
   da: ['Det aftaler vi før lancering', 'Vi dokumenterer arbejdsgangen, hvilke oplysninger den må bruge, og hvem der beslutter, om den må sættes i drift. Vi aftaler, hvad piloten skal vise, herunder hvordan vi tester adgang, godkendelse og håndtering af fejl.', 'Se sikker AI-automatisering', 'Eric Ariel Rimóns uddannelse og kvalifikationer (på engelsk)']
 };

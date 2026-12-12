@@ -1,3 +1,4 @@
+import { hebrewFounderName } from './founder-background.mjs';
 import { renderHeader, renderFooter } from './frame.mjs';
 import { renderShopifyMain } from './shopify-content.mjs';
 
@@ -11,7 +12,7 @@ const pageCopy = {
   },
   he: {
     title: 'מבחן ההזמנה הראשונה לחנויות Shopify',
-    description: 'ליווי אישי של אריק אריאל רימון לבעלי חנויות. נשווה דרכים לטיפול בהזמנות, נחשב כמה נשאר מכל מכירה וכמה כסף צריך מראש, ונתרגל הזמנה אחת עם הצוות שלכם.',
+    description: `ליווי אישי של ${hebrewFounderName} לבעלי חנויות. נשווה דרכים לטיפול בהזמנות, נחשב כמה נשאר מכל מכירה וכמה כסף צריך מראש, ונתרגל הזמנה אחת עם הצוות שלכם.`,
     skip: 'דילוג לתוכן'
   },
   sv: {

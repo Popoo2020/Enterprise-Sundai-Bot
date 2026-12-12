@@ -19,7 +19,7 @@ export function renderEricProfile(lang) {
   const styles = ['shell', 'frame', 'eric-profile'].map(name =>
     `<link rel="stylesheet" href="/assets/brand-home/${name}.css">`).join('\n');
   const background = copy.background.items.map(item =>
-    `<div><h3>${esc(item.title)}</h3><p>${esc(item.body)}</p></div>`).join('\n');
+    `<div><h3${item.id ? ` id="${esc(item.id)}"` : ''}>${esc(item.title)}</h3><p>${esc(item.body)}</p></div>`).join('\n');
   const projects = copy.projects.items.map(item => `
     <article class="eric-project">
       <h3>${esc(item.title)}</h3>
