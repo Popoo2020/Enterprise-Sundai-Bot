@@ -20,7 +20,7 @@ export const automation = {
     example: ['Example calculation', '8 staff hours per month', 'If 120 monthly enquiries each take four fewer minutes including approval, that frees eight staff hours. To estimate monthly net value, multiply those hours by your internal hourly cost. Deduct monthly model and maintenance costs and the monthly share of setup costs.']
   },
   he: {
-    firstOrder: ["כמה יישאר לכם מההזמנה הראשונה ב־Shopify?", "בדקו את הכדאיות, תרגלו הזמנה עם ספק אחד ולמדו מאריאל איך לנהל את התהליך בעצמכם.", "נסו את מבחן ההזמנה הראשונה"],
+    firstOrder: ["כמה יישאר לכם מההזמנה הראשונה ב־Shopify?", "בדקו את הכדאיות, תרגלו הזמנה עם ספק אחד ולמדו מאריק איך לנהל את התהליך בעצמכם.", "נסו את מבחן ההזמנה הראשונה"],
     category: 'אוטומציה מאובטחת עם AI',
     title: ['פחות זמן הקלדה,','יותר זמן למענה ללקוחות'],
     lead: 'למשרדי שירותים מקצועיים ולחברות עם 10–100 עובדים. כשהצוות מעתיק פניות מהמייל למערכת ניהול הלקוחות (CRM), הוא משקיע זמן עוד לפני שהתחיל לענות. נחבר בין המערכות ונכין טיוטה לאישור. נמדוד כמה זמן וכסף עולה לטפל בכל פנייה, לפני הפיילוט ואחריו.',

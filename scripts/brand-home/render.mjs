@@ -1,6 +1,7 @@
 import { staffWorkshop } from './provider-collaboration.mjs';
 import { beginners } from './beginners.mjs';
 import { resourcesSection } from './knowledge.mjs';
+import { ericProfilePaths } from './eric-profile.mjs';
 import { businessSection } from './business.mjs';
 import { trainingLanguages } from './training-languages.mjs';
 import { renderTrainingPartners } from './training-partners.mjs';
@@ -37,12 +38,30 @@ const resources=[
  ['ELY-keskus','ely.jpg','https://www.ely-keskus.fi/','fr-ely']
 ];
 const bulb='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 22.5c0-3-5-4.6-5-10.4a9 9 0 0 1 18 0c0 5.8-5 7.4-5 10.4ZM12.5 26h7M14.5 29h3M12 13l4 3 4-3M16 16v6"/></svg>';
+function hebrewEducationLinks() {
+ const institutions = [
+   ['University of Helsinki', 'ai-studies'],
+   ['Johns Hopkins University', 'ai-studies'],
+   ['EC-Council University', 'cyber-studies'],
+   ['Erasmus+', 'exchange']
+ ];
+ const links = institutions.map(([name, section]) =>
+   `<a lang="en" dir="ltr" href="${ericProfilePaths.he}#${section}">${name}</a>`
+ ).join('');
+ return `<div class="fr-education" dir="rtl">
+   <div class="fr-education-partner">
+     <span>שותפות חינוכית</span>
+     <a href="https://techbuddy.co.il/academy"><img src="/assets/brands/techbuddy-white.svg" alt="TechBuddy, שותפה להדרכות בינה מלאכותית" width="138" height="25"></a>
+   </div>
+   <div class="fr-studies"><span>לימודים, הכשרות וחילופי סטודנטים של המייסד</span><div>${links}</div></div>
+ </div>`;
+}
 function ribbon(copy){
  const items=resources.map(([name,file,href,cls])=>{
    const image='<img class="'+cls+'" src="/assets/brands/'+file+'" alt="'+escape(name)+'" width="108" height="38">';
    return {link:'<a href="'+href+'">'+image+'</a>',twin:'<span>'+image.replace(/alt="[^"]*"/,'alt=""')+'</span>'};
  });
- return '<div class="fr-ribbon"><div class="fr-ribbon-head"><span>'+escape(copy.stack)+'</span><button type="button" class="fr-motion" data-pause="'+escape(copy.pause)+'" data-play="'+escape(copy.play)+'" aria-label="'+escape(copy.pause)+'" aria-pressed="false"><svg viewBox="0 0 15 14" aria-hidden="true"><path d="M3 2h3v10H3zM9 2h3v10H9z"/></svg></button></div><div class="fr-track"><div class="fr-track-group">'+items.map(x=>x.link).join('')+'</div><div class="fr-track-group" aria-hidden="true">'+items.map(x=>x.twin).join('')+'</div></div></div>';
+ return '<div class="fr-ribbon"><div class="fr-ribbon-head"><span>'+escape(copy.stack)+'</span><button type="button" class="fr-motion" data-pause="'+escape(copy.pause)+'" data-play="'+escape(copy.play)+'" aria-label="'+escape(copy.pause)+'" aria-pressed="false"><svg viewBox="0 0 15 14" aria-hidden="true"><path d="M3 2h3v10H3zM9 2h3v10H9z"/></svg></button></div><div class="fr-track"><div class="fr-track-group">'+items.map(x=>x.link).join('')+'</div><div class="fr-track-group" aria-hidden="true">'+items.map(x=>x.twin).join('')+'</div></div>'+(copy===homeCopy.he ? hebrewEducationLinks() : '')+'</div>';
 }
 function chaptersFor(locale){
  const slugs={YOUTH:'youth',TEACHERS:'teachers',HOSPITAL:'hospital',PUBLIC:'public'};
@@ -101,7 +120,7 @@ export function renderHome(locale='en'){
  </section>`;
  const banner='<aside class="fr-banner" id="schools" aria-labelledby="class-workshop-title"><h2 id="class-workshop-title">'+escape(c.banner)+'</h2><div class="fr-banner-side"><div class="fr-school-crew fr-enter" aria-hidden="true"><img src="/brand/crew/v2/mark.webp" width="256" height="256" loading="lazy" decoding="async" alt=""><img src="/brand/crew/v2/bot.webp" width="256" height="256" loading="lazy" decoding="async" alt=""></div><p>'+escape(c.bannerLine)+'</p><a class="fr-action" href="'+course(locale,'youth')+'#school-proposal">'+escape(schoolPilotQuoteLabel(locale))+'</a><a class="fc-banner-link" href="'+course(locale,'youth')+'">'+escape(c.bannerCta)+' '+callArrow+'</a></div></aside>';
  // Keep the markup and the changed hero, catalogue and profile assets in sync for returning visitors.
- const versions = {chapters:'?v=dec09-results', shell:locale==='he'?'?v=dec09-he-title':'?v=dec09-headline', hero:'?v=dec08-compact'};
+ const versions = {chapters:'?v=dec09-results', shell:locale==='he'?'?v=dec12-he-studies':'?v=dec09-headline', hero:'?v=dec08-compact'};
  const version = name => versions[name] || '';
  const css=['shell','frame','hero','chapters','providers','knowledge'].map(n=>'<link rel="stylesheet" href="'+assetRoot+n+'.css'+version(n)+'">').join('\n');
  const js=['frame','hero','chapters','shell'].map(n=>'<script defer src="'+assetRoot+n+'.js'+version(n)+'"></script>').join('\n');

@@ -1,6 +1,8 @@
 import { crewMotionScript, renderContextCue, renderOfferExercise } from './crew-demos.mjs';
 import { renderSchoolPilot, schoolPilotQuoteLabel } from './school-pilot.mjs';
 import { beginners } from './beginners.mjs';
+import { hebrewFounderName } from './founder-background.mjs';
+import { ericProfilePaths } from './eric-profile.mjs';
 import { relatedGuide } from './knowledge.mjs';
 import { courseTopics, searchCopy } from './search-copy.mjs';
 import { trainingLanguages } from './training-languages.mjs';
@@ -29,6 +31,7 @@ const courses = {
   youth: {
     he: {
       title:'הייתם משתפים את זה?', label:'Teen Tech AI', lead:'בארבעה מפגשים התלמידים בודקים מי פרסם סרטון, משווים מבצעים ובונים אתר שעוזר לחבר לכיתה לקבל החלטה.',
+      teacher: ['לימדתי בבית ספר בפינלנד והשלמתי את ההתמחות המקוונת של אוניברסיטת ג׳ונס הופקינס ביישומי AI בסייבר. נבדוק יחד סרטון שנראה אמיתי וננסה למצוא מי פרסם אותו ראשון ומה השתנה בדרך.'],
       who:'כיתות ח׳–ט׳ · עד 24 תלמידים', time:'4 מפגשים בני 90 דקות',
       skills:['להצליב טענה מול מקור עצמאי ולהסביר מה עדיין אינו ידוע.','לחשב מחיר כולל ולבחור תגובה בטוחה לבקשת פרטים.','לשנות אתר בעזרת AI, להזין בו שתי דוגמאות ולבדוק אם הוא מחזיר את התוצאה הצפויה.'],
       units:['חוקרים סרטון ואת מקורו','משווים מבצעים ומתרגלים תגובה לפישינג','בונים אתר מתבנית ובודקים שני מקרי שימוש','מחליפים אתרים, מתעדים משוב ומשפרים'],
@@ -63,6 +66,7 @@ const courses = {
   teachers: {
     he: {
       title:'השיעור של השבוע הבא', label:'AI לצוותי הוראה', lead:'בחרו שיעור שתלמדו בשבוע הבא. בסדנה תכינו שתי פעילויות לאותה מטרת לימוד, ואחרי שתנסו אותן בכיתה, תבדקו מה התלמידים הבינו ומה כדאי לשנות.',
+      teacher: ['אני מביא לסדנה ניסיון בהוראה בפינלנד ולימודי פסיכולוגיה פדגוגית באוניברסיטת Åbo Akademi. נבדוק איך תשובה של תלמיד יכולה לחשוף טעות בהסבר שיצר ה־AI, ונתקן את ההסבר לקראת השיעור הבא.'],
       who:'עד 12 מורים מאותו תחום דעת', time:'שני מפגשים בני 90 דקות וחצי שעה של עבודה עצמאית',
       skills:['לנסח יעד משותף לשתי דרכי הוראה.','לבדוק טיוטת AI מול חומר לימוד מאושר.','לשפר פעילות על בסיס תשובות מכרטיס יציאה.'],
       units:['מתכננים ומאמתים · 90 דקות','מתאימים ומנתחים · 30 דקות עצמאיות. ההוראה עצמה בשיעור הרגיל','מפרשים תשובות, מתקנים ומעבירים לעמית · 90 דקות'],
@@ -101,6 +105,7 @@ const courses = {
   hospital: {
     he: {
       title:'המשמרת הראשונה', label:'AI למדריכי קליטה ושירות', lead:'הפכו שיחה מאתגרת בדלפק המרפאה לסימולציה בת חמש דקות שמדריך אחר יוכל להעביר לעובד חדש.',
+      teacher: ['בשירות הציבורי בפינלנד ריכזתי קליטה והדרכה של יותר מ־45 עובדים. בסדנה נתרגל שיחה בדלפק בעזרת פרטים בדויים, ונבדוק מה עובד חדש יכול לומר למלווה בלי לחשוף מידע אישי.'],
       who:'6–10 מדריכי קליטה ושירות בבתי חולים', time:'שני מפגשים בני שעתיים ושעה של עבודה עצמאית',
       skills:['להגדיר התנהגות שאפשר לראות או לשמוע בשיחה.','לתכנן שני רגעים שבהם העובד צריך לבחור איך להגיב, ולבדוק שהתגובות תואמות את נוהלי היחידה.','לתת משוב על מה שהעובד אמר ועשה, ולשפר את התרגיל אחרי שעמית התנסה בהעברתו.'],
       units:['כתיבת תרחיש ותדריך עם כלי AI · 120 דקות','עמית מעביר את התרגיל ומתעד מה עבד ומה דרש הסבר נוסף · שעה של עבודה עצמאית','משוחחים על התרגול, משפרים את חומרי ההנחיה ומעבירים אותם למדריך נוסף · שעתיים'],
@@ -135,6 +140,7 @@ const courses = {
   public: {
     he: {
       title:'מי נשאר מחוץ לסיכום?', label:'AI לצוותי שיתוף ציבור', lead:'התקבלו שלושים תגובות על הצעה של הרשות. איך מסכמים אותן בעמוד אחד לקראת ישיבה, בלי להחמיץ הסתייגות שהופיעה רק באחת התגובות?',
+      teacher: ['למדתי מינהל שירותי ציבור ועבדתי בשירות הציבורי בפינלנד. נבדוק יחד מה קורה כשה־AI משמיט הסתייגות של תושב אחד, ואיך מחזירים אותה לסיכום לפני הישיבה.'],
       who:'עד עשרה משתתפים מקרב עובדי הרשות וצוותי שיתוף הציבור', time:'2 מפגשים בני 90 דקות',
       skills:['לשייך תגובה לכמה נושאים ולזהות תמיכה מותנית.','לבדוק כל ציטוט מול המקור ולמצוא טענה שנשמטה.','להסביר אילו עמדות מיוצגות בתגובות ולהראות איך הגיעו מהן למסקנות שבתקציר.'],
       units:['קריאת התגובות, בניית מפתח נושאים וקידוד · 90 דקות','כתיבת תקציר, אימות כל הציטוטים וביקורת מדגמית · 90 דקות'],
@@ -225,11 +231,14 @@ export function renderCourse(locale, slug) {
   const sample = renderCourseExample(lang, slug, t, c);
   const skills = c.skills.map(s => '<li>' + escapeHtml(s) + '</li>').join('');
   const units = c.units.map(s => '<li>' + escapeHtml(s) + '</li>').join('');
-  const teacher = c.teacher ? '<div class="course-teacher"><h2>' + escapeHtml(c.teacherTitle) + '</h2>' + c.teacher.map(paragraph => '<p>' + escapeHtml(paragraph) + '</p>').join('') + '</div>' : '';
+  const teacherTitle = lang === 'he' ? `מנחה הקורס · ${hebrewFounderName}` : c.teacherTitle;
+  const instructorLink = lang === 'he'
+    ? `<a href="${ericProfilePaths.he}#background">לניסיון ולהכשרה של אריק</a>` : '';
+  const teacher = c.teacher ? `<div class="course-teacher"><h2>${escapeHtml(teacherTitle)}</h2>${c.teacher.map(paragraph => '<p>' + escapeHtml(paragraph) + '</p>').join('')}${instructorLink}</div>` : '';
   const guide = relatedGuide(lang, 'courses/' + slug + '/');
   const guideLink = guide ? '<p><a href="' + escapeHtml(guide.url) + '">' + escapeHtml(guide.title) + '</a></p>' : '';
   const partnerLink = '<p class="course-partner"><a href="' + home + '#training-partners">' + escapeHtml(trainingPartners[lang].courseLink) + '</a></p>';
   const more = courseSlugs.filter(s => s!==slug).map(k=>'<a href="' + courseUrl(lang,k) + '">' + escapeHtml(searchCopy[lang].course[courseTopics.indexOf(k)]) + '<span aria-hidden="true">↗</span></a>').join('');
   const direction = lang === 'he' ? 'rtl' : 'ltr';
-  return '<!doctype html><html lang="' + lang + '" dir="' + direction + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101012"><title>' + escapeHtml(c.seoTitle || courseName) + ' | SundAI</title><meta name="description" content="' + escapeHtml(c.description || c.lead) + '"><link rel="canonical" href="https://sundaibot.com' + courseUrl(lang,slug) + '">' + alternates + '<link rel="alternate" hreflang="x-default" href="https://sundaibot.com' + courseUrl('en',slug) + '"><link rel="stylesheet" href="' + directory + 'courses.css"><link rel="stylesheet" href="' + directory + 'frame.css">' + (school ? '<link rel="stylesheet" href="' + directory + 'crew-demos.css">' : '') + pilotAssets + '<script defer src="' + directory + 'frame.js"></script></head><body class="course-' + slug + '"><a class="skip" href="#main">' + t.skip + '</a>'+renderHeader(lang,{innerPage:true,course:slug})+'<main id="main"><section class="intro"><div class="course-wrap intro-grid"><div class="intro-copy"><a class="crumb" href="' + home + '">SundAI <span aria-hidden="true">/</span> ' + t.home + '</a><p class="category"><span aria-hidden="true">' + symbols[slug] + '</span>' + escapeHtml(c.label) + (c.title === courseName ? '' : ' · ' + escapeHtml(c.title)) + '</p><h1>' + escapeHtml(courseName) + '</h1><p class="lead">' + escapeHtml(c.lead) + '</p><div class="actions"><a class="btn filled" href="' + primaryUrl + '">' + primaryLabel + '</a><a class="btn outlined" href="' + pdf + '" download>' + t.pdf + '<span aria-hidden="true">↓</span></a></div><p class="course-call-meta">' + callMeta + '</p></div>' + sample + '</div></section><div class="facts"><dl class="course-wrap facts-grid">' + facts + '</dl></div><section class="programme course-wrap"><div><h2>' + escapeHtml(c.skillsHeading || t.skills) + '</h2><ul class="skills">' + skills + '</ul>' + teacher + '</div><div><h2>' + t.outline + '</h2><ol class="units">' + units + '</ol></div></section><section class="deliverable"><div class="course-wrap take"><div><h2>' + t.take + '</h2><p>' + escapeHtml(c.take) + '</p></div><div><a class="btn white-btn" href="' + closeCall + '">' + cta + '</a><p class="fine">' + info.outcomes[topicKeys.indexOf(slug)] + '</p>' + written + '</div></div></section>' + (pilot ? renderSchoolPilot(lang) : '') + '<section class="course-wrap related"><h2>' + t.more + '</h2><nav>' + more + '</nav>' + guideLink + partnerLink + '</section></main>'+renderFooter(lang,{innerPage:true,course:slug,showClose:false})+'</body></html>';
+  return '<!doctype html><html lang="' + lang + '" dir="' + direction + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101012"><title>' + escapeHtml(c.seoTitle || courseName) + ' | SundAI</title><meta name="description" content="' + escapeHtml(c.description || c.lead) + '"><link rel="canonical" href="https://sundaibot.com' + courseUrl(lang,slug) + '">' + alternates + '<link rel="alternate" hreflang="x-default" href="https://sundaibot.com' + courseUrl('en',slug) + '"><link rel="stylesheet" href="' + directory + 'courses.css' + (lang === 'he' ? '?v=dec12-instructor' : '') + '"><link rel="stylesheet" href="' + directory + 'frame.css">' + (school ? '<link rel="stylesheet" href="' + directory + 'crew-demos.css">' : '') + pilotAssets + '<script defer src="' + directory + 'frame.js"></script></head><body class="course-' + slug + '"><a class="skip" href="#main">' + t.skip + '</a>'+renderHeader(lang,{innerPage:true,course:slug})+'<main id="main"><section class="intro"><div class="course-wrap intro-grid"><div class="intro-copy"><a class="crumb" href="' + home + '">SundAI <span aria-hidden="true">/</span> ' + t.home + '</a><p class="category"><span aria-hidden="true">' + symbols[slug] + '</span>' + escapeHtml(c.label) + (c.title === courseName ? '' : ' · ' + escapeHtml(c.title)) + '</p><h1>' + escapeHtml(courseName) + '</h1><p class="lead">' + escapeHtml(c.lead) + '</p><div class="actions"><a class="btn filled" href="' + primaryUrl + '">' + primaryLabel + '</a><a class="btn outlined" href="' + pdf + '" download>' + t.pdf + '<span aria-hidden="true">↓</span></a></div><p class="course-call-meta">' + callMeta + '</p></div>' + sample + '</div></section><div class="facts"><dl class="course-wrap facts-grid">' + facts + '</dl></div><section class="programme course-wrap"><div><h2>' + escapeHtml(c.skillsHeading || t.skills) + '</h2><ul class="skills">' + skills + '</ul>' + teacher + '</div><div><h2>' + t.outline + '</h2><ol class="units">' + units + '</ol></div></section><section class="deliverable"><div class="course-wrap take"><div><h2>' + t.take + '</h2><p>' + escapeHtml(c.take) + '</p></div><div><a class="btn white-btn" href="' + closeCall + '">' + cta + '</a><p class="fine">' + info.outcomes[topicKeys.indexOf(slug)] + '</p>' + written + '</div></div></section>' + (pilot ? renderSchoolPilot(lang) : '') + '<section class="course-wrap related"><h2>' + t.more + '</h2><nav>' + more + '</nav>' + guideLink + partnerLink + '</section></main>'+renderFooter(lang,{innerPage:true,course:slug,showClose:false})+'</body></html>';
 }

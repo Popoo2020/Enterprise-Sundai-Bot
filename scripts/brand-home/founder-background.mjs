@@ -3,14 +3,16 @@ const azure = 'https://github.com/Popoo2020/Popoo2020/blob/aaa590d92ad0eedc01e77
 const rag = 'https://github.com/Popoo2020/RAG-Security-Eval-Harness/blob/42c9b63bfcab3073bfcd9a5cce703065ea507490/datasets/sample_cases.json#L2-L43';
 const sentinel = 'https://github.com/Popoo2020/Sentinel-AI-AutoTriage/blob/4f7f3835a2975a3de96ef1120d8c4867d987ab6f/tests/test_auto_triage.py#L167-L192';
 const run = 'https://github.com/Popoo2020/Sentinel-AI-AutoTriage/actions/runs/39241641427';
+export const hebrewFounderName = 'אריק אריאל רימון מזיג';
+
 export const founderQualifications = {
   en: {
     education: "I studied public service administration in Finland and graduated from Novia in 2019 with a Bachelor of Social Services (Socionom). My professional Mini-MBA at IBMI focused on economics and leadership. I also studied educational psychology at Åbo Akademi.",
     currentStudy: "I’m studying for a Master of Science in Cyber Security (MSCS) at EC-Council University."
   },
   he: {
-    education: "למדתי ניהול שירותים ציבוריים בפינלנד. ב־2019 סיימתי ב־Novia תואר ראשון בשירותים חברתיים (Socionom). בהמשך השלמתי ב־IBMI תוכנית Mini-MBA עם דגש על כלכלה ומנהיגות. למדתי גם פסיכולוגיה פדגוגית באוניברסיטת Åbo Akademi.",
-    currentStudy: "כיום אני לומד לתואר שני בסייבר (MSCS) ב־EC-Council University."
+    education: "בפינלנד למדתי מינהל שירותי ציבור וסיימתי תואר ראשון בשירותים חברתיים ב־Novia. באוניברסיטת Åbo Akademi למדתי פסיכולוגיה פדגוגית. ב־2021 השלמתי ב־IBMI תוכנית Mini-MBA בכלכלה וניהול.",
+    currentStudy: "אני לומד לתואר שני בסייבר (MSCS) ב־EC-Council University, אוניברסיטה אמריקאית המתמחה בסייבר ומוסמכת על ידי DEAC."
   },
   sv: {
     education: "Jag studerade förvaltning av offentliga tjänster i Finland och tog socionomexamen vid Yrkeshögskolan Novia 2019. Min Mini-MBA vid IBMI var en yrkesinriktad utbildning med fokus på ekonomi och ledarskap. Jag har också läst pedagogisk psykologi vid Åbo Akademi.",
@@ -49,7 +51,7 @@ const copy = {
     work: 'ניהול, יזמות והדרכה',
     onboarding: 'בשירות הציבורי בפינלנד ריכזתי קליטה והדרכה של יותר מ־45 עובדים.',
     training: 'בינה מלאכותית ואבטחת מידע',
-    courses: 'בשנתיים האחרונות השלמתי הכשרות בהאקינג אתי ובפיתוח מאובטח ב־EC-Council, בשימוש ב־AI לאבטחת סייבר באוניברסיטת ג׳ונס הופקינס (Johns Hopkins) ובהערכת ההשפעה של מערכות AI מטעם BSI.',
+    courses: 'ב־2020 סיימתי את הקורס Elements of AI של אוניברסיטאות הלסינקי ולינשפינג. בהמשך השלמתי התמחות מקוונת של אוניברסיטת ג׳ונס הופקינס (Johns Hopkins) ביישומי AI בסייבר והכשרה של BSI בהערכת ההשפעה של מערכות AI.',
     verify: 'לתעודות נבחרות באנגלית'
   },
   sv: {

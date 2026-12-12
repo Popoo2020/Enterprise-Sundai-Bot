@@ -44,3 +44,7 @@ These marks identify links to the companies' own service descriptions. Inclusion
 | --- | --- | --- |
 | `advania-provider.png` | [Advania press images and logos](https://www.advania.com/newsroom/pictures-logos/), [primary digital logo](https://www.advania.com/library/content-assets/Digital%20Primary%20Logo.png?download=true) | [Cloud services and IT operations](https://www.advania.com/what-we-offer/) |
 | `eficode-provider.png` | [Eficode newsroom, press resources](https://www.eficode.com/newsroom), [official black logo asset](https://www.datocms-assets.com/202684/1782137462-eficode-logo-black-png.png) | [GitLab managed services](https://www.eficode.com/gitlab/managed-services) |
+
+## Hebrew education partnership
+
+The Hebrew homepage links the education partnership to [TechBuddy Academy](https://techbuddy.co.il/academy). The unmodified [white TechBuddy Israel wordmark](https://techbuddy.co.il/assets/public/techbuddy-logo-white.svg) is used on a dark background. The founder's education and exchange links are presented separately.
