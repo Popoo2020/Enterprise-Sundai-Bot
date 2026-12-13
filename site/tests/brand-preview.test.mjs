@@ -697,9 +697,18 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.ok(hero.includes('<strong>' + opening[lang] + '</strong>'), lang+' identifies the audience');
     assert.ok(hero.indexOf('id="sd-hero-pills"') > hero.indexOf('class="fr-art"'), lang+' demo controls sit with the illustration');
     const sample = home.match(/<section [^>]*id="sample-report"[\s\S]*?<\/section>/)?.[0];
-    assert.equal(sample.match(/<h3\b/g)?.length, 3, lang + ' three sample findings');
-    assert.match(sample, /30\s*%/, lang + ' sample direct cost difference');
-    assert.match(sample, /3[.,]50/, lang + ' after review including tool cost');
+    assert.ok(sample, lang + ' sample report');
+    const sampleTitle = sample.match(/<h2\b[^>]*id="sample-title"[^>]*>([\s\S]*?)<\/h2>/)?.[1];
+    assert.match(sampleTitle?.replace(/<[^>]+>|&thinsp;/g, ''), /30\s*%/, lang + ' sample direct cost difference');
+    const disclosure = {en:'Illustrative figures', he:'נתונים להמחשה', sv:'Räkneexempel', da:'Regneeksempel'};
+    assert.ok(sample.includes(disclosure[lang]), lang + ' example is clearly labelled');
+    const findings = sample.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/)?.[1];
+    assert.equal(findings?.match(/<tr\b/g)?.length, 3, lang + ' three sample findings');
+    assert.equal(findings.match(/<td\b/g)?.length, 6, lang + ' before and after values');
+    assert.match(findings, /3[.,]50/, lang + ' after review including tool cost');
+    assert.equal(sample.match(/role="tab"/g)?.length, 3, lang + ' report controls');
+    assert.equal(sample.match(/role="tabpanel"/g)?.length, 3, lang + ' report panels');
+    assert.match(sample, /<input\b[^>]*type="range"/, lang + ' quote volume control');
     const closingSection = home.match(/<section class="fr-close"[\s\S]*?<\/section>/)?.[0];
     assert.deepEqual(hrefs(closingSection), ['organisations','schools'].map(topic =>
       routeFor(lang,'intro-call')+'?topic='+topic+'&via=footer'), lang + ' business first, education still available');
