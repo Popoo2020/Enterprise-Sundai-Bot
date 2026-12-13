@@ -77,7 +77,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-hero-links, .fr-lead, .fr-workshop, #sample-report, .review-findings, .pc-service, .fr-hero-links .fr-action, .fr-art, #sd-hero-pills, .pc-audience, .biz-team-intro, .biz-team-intro p, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-hero-links, .fr-lead, .fr-workshop, #sample-report, #sample-report .lab-paper, .pc-service, .fr-hero-links .fr-action, .fr-art, #sd-hero-pills, .pc-audience, .biz-team-intro, .biz-team-intro p, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -156,8 +156,53 @@ async function probe() {
       // A closed native details element can retain layout boxes for its hidden descendants.
       const summaryHeight = box('#examples-title').height;
       check(!library.open && box('.biz-library').height <= summaryHeight + 1, 'project list should collapse to one row');
+      // Exercise the report after the language-switch checks, since its tabs move keyboard focus.
+      const sample = get('#sample-report');
+      const tabs = [...sample.querySelectorAll('[role="tab"]')];
+      const panels = [...sample.querySelectorAll('[role="tabpanel"]')];
+      const initialHeight = sample.getBoundingClientRect().height;
+      const expectPanel = index => {
+        check(tabs.length === 3 && panels.length === 3 && tabs.every((tab, i) =>
+          tab.getAttribute('aria-controls') === panels[i].id && panels[i].getAttribute('aria-labelledby') === tab.id &&
+          tab.getAttribute('aria-selected') === String(i === index) && tab.tabIndex === (i === index ? 0 : -1) &&
+          tab.getBoundingClientRect().height >= 44 && panels[i].hidden === (i !== index)), 'report tab state ' + index);
+        check(Math.abs(sample.getBoundingClientRect().height - initialHeight) <= 1, 'report layout shifted on tab change');
+        for (const item of sample.querySelectorAll('.lab-tabs, [role="tabpanel"]:not([hidden]), button, th, td')) {
+          check(item.scrollWidth <= item.clientWidth + 1, 'report clipping in ' + item.tagName);
+        }
+      };
+      expectPanel(0);
+      const press = key => doc.activeElement.dispatchEvent(new win.KeyboardEvent('keydown', {key, bubbles:true, cancelable:true}));
+      tabs[0].focus({preventScroll:true});
+      press(lang === 'he' ? 'ArrowLeft' : 'ArrowRight');
+      expectPanel(1);
+      check(doc.activeElement === tabs[1], 'report keyboard focus follows reading direction');
+      const volume = sample.querySelector('input[type="range"]');
+      const savings = sample.querySelector('.lab-saved output');
+      check(volume.value === '100' && savings.textContent.includes('150'), 'initial monthly savings');
+      volume.value = '300';
+      volume.dispatchEvent(new win.Event('input', {bubbles:true}));
+      check(savings.textContent.includes('450') && savings.textContent.includes('€'), 'monthly savings for 300 quotes');
+      tabs[2].click();
+      expectPanel(2);
+      const clients = [...sample.querySelectorAll('.lab-clients button')];
+      const states = {en:['Allowed','Blocked'], he:['גישה מותרת','גישה חסומה'],
+        sv:['Åtkomst tillåten','Åtkomst nekad'], da:['Adgang tilladt','Adgang blokeret']};
+      check(clients.length === 2, 'two fictional clients');
+      clients.forEach((button, i) => {
+        button.click();
+        check(button.getAttribute('aria-pressed') === 'true' && clients[1-i].getAttribute('aria-pressed') === 'false' &&
+          sample.querySelector('[role="status"]').textContent.includes(states[lang][i]), 'client access result ' + i);
+      });
+      tabs[2].focus({preventScroll:true});
+      press('Home');
+      expectPanel(0);
+      check(doc.activeElement === tabs[0], 'return to report overview');
+      if (win.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        check(!sample.querySelector('.lab-mark.moving'), 'reduced motion skips Mark gesture');
+      }
       const linked = new Promise(resolve => win.addEventListener('hashchange', resolve, {once:true}));
-      get('a[href="#example-enquiries"]').click();
+      sample.querySelector('a[href="#example-enquiries"]').click();
       await linked;
       check(library.open && next.open && box('.biz-library').height > summaryHeight &&
         box('#example-enquiries .biz-measure').height > 0, 'automation link opens matching example');
@@ -281,7 +326,7 @@ export async function checkHomeViewports(target, t) {
       'http://127.0.0.1:' + server.address().port + '/probe'], {timeout:90000, maxBuffer:2**20});
     const result = stdout.match(/<output>([^<]*)<\/output>/)?.[1];
     assert.equal(result, 'passed 24', result || 'Missing browser test output');
-    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the compact hero, course filters, pilot, team introduction, founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
+    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the interactive quote report, compact hero, course filters, pilot, team introduction, founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
   } finally {
     server.close();
     server.closeAllConnections();

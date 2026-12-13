@@ -4,9 +4,7 @@ import { resultsSection } from './results.mjs';
 import { workflowExamples } from './workflow-examples.mjs';
 import { accessReport, reportUrl } from './access-report.mjs';
 import { providerCollaboration } from './provider-collaboration.mjs';
-import { homeCopy } from './home-copy.mjs';
-import { trustPaths } from './framework-strip.mjs';
-import { reviewCopy } from './review-copy.mjs';
+import { sampleReport } from './sample-report.mjs';
 import { ericProfilePaths } from './eric-profile.mjs';
 import { profileCopy } from './eric-profile-copy.mjs';
 import { callUrl } from './call.mjs';
@@ -162,7 +160,6 @@ export function businessSection(locale, base, providerArt) {
   const plannerPath = {en:'tools/project-brief', sv:'sv/tjanster', da:'da/ydelser'}[plannerLang];
   const c = copy[locale];
   const planner = `<a href="https://sundaibot.com/${plannerPath}/secure-ai-automation/#planner" hreflang="${plannerLang}">${c.planner}</a>`;
-  const report = reviewCopy[locale];
   const cards = c.services.map(([name, example, result], i) => {
     const slug = serviceSlugs[i];
     const monthly = i === 2;
@@ -181,24 +178,7 @@ export function businessSection(locale, base, providerArt) {
           <a href="${base}services/secure-ai-automation/">${c.automation}</a>
         </div>
         <div class="biz-grid" role="group" aria-labelledby="services-title">${cards.join('')}</div>
-        <section class="review-sample" id="sample-report" tabindex="-1" aria-labelledby="sample-title">
-          <span class="review-label">${report.demo}</span>
-          <h2 id="sample-title">${report.question}</h2>
-          <p class="review-intro">${report.summary}</p>
-          <div class="review-findings">${report.parts.map(([title, before, after]) =>
-            `<div><h3>${title}</h3>
-              <dl>
-                <div><dt>${report.before}</dt><dd>${before}</dd></div>
-                <div><dt>${report.after}</dt><dd>${after}</dd></div>
-              </dl>
-            </div>`).join('')}</div>
-          <p class="review-basis">${report.basis}</p>
-          <div class="biz-links">
-            <a href="${callUrl(locale,'organisations','service')}">${c.call}</a>
-            <a href="#example-enquiries">${report.workflow}</a>
-            <a href="${trustPaths[locale]}#before-launch">${homeCopy[locale].trust}</a>
-          </div>
-        </section>
+        ${sampleReport(locale)}
         ${offerHeading(c, callUrl(locale, 'organisations', 'service'), locale)}
         ${workflowExamples(locale, planner)}
         ${resultsSection(locale)}
