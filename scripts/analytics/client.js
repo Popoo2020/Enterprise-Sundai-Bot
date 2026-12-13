@@ -30,6 +30,8 @@ const lang = document.documentElement.lang.split('-')[0];
 const labels = copy[lang] || copy.en;
 const [compactTitle, detailsLabel] = compactCopy[lang] || compactCopy.en;
 const mobile = window.matchMedia('(max-width: 760px), (max-width: 1050px) and (pointer: coarse)');
+const hero = document.querySelector('main > .fr-landing');
+const inlineChoice = () => mobile.matches || Boolean(hero);
 let openedFromFooter = false;
 const create = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const open = create('button', labels[0]);
@@ -62,7 +64,7 @@ for (const [value, label] of [['allow',labels[2]], ['deny',labels[3]]]) {
     }
     preference = value;
     toggle(false);
-    if (openedFromFooter || !mobile.matches) open.focus({preventScroll:true});
+    if (openedFromFooter || !inlineChoice()) open.focus({preventScroll:true});
     openedFromFooter = false;
   });
   controls.append(button);
@@ -74,13 +76,12 @@ const footer = document.querySelector('footer');
 function placePanel() {
   title.textContent = mobile.matches ? compactTitle : labels[0];
   disclosure.open = !mobile.matches;
-  if (!mobile.matches) {
+  if (!inlineChoice()) {
     document.body.append(panel);
     return;
   }
   // In the page flow, visitors can read the offer and use the booking controls
   // while optional analytics stays off. Reopening uses the footer's location.
-  const hero = document.querySelector('main > .fr-landing');
   if (openedFromFooter) open.before(panel);
   else if (hero) hero.after(panel);
   else if (footer) footer.before(panel);
@@ -95,7 +96,7 @@ open.addEventListener('click', () => {
   openedFromFooter = true;
   placePanel();
   toggle(true);
-  title.focus({preventScroll:!mobile.matches});
+  title.focus({preventScroll:!inlineChoice()});
 });
 mobile.addEventListener('change', placePanel);
 placePanel();

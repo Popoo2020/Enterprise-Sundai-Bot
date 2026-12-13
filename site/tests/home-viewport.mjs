@@ -29,14 +29,14 @@ async function probe() {
       check(doc.documentElement.lang === lang && win.innerWidth === width, 'wrong locale or viewport');
       check(get('.biz-library').open && get('#example-onboarding').open, 'linked case did not open');
       const actions = [...doc.querySelectorAll('.fr-hero-links .fr-action')];
-      check(actions.length === 2 && actions.every((button, index) => {
-        const target = index ? '#courses' : '#organisations';
-        return button.hash === target && get(target) && button.getBoundingClientRect().height >= 44;
-      }), 'two usable service paths');
+      const base = lang === 'en' ? '/' : '/' + lang + '/';
+      check(actions.length === 2 && actions.every(button => button.getBoundingClientRect().height >= 44), 'two usable actions');
+      check(actions[0].pathname === base + 'intro-call/' && actions[0].search === '?topic=organisations&via=hero', 'localised introductory call');
+      check(actions[1].hash === '#sample-report' && get('#sample-report') && get('#monthly-oversight'), 'sample and monthly review targets');
+      const privacy = get('.sundai-privacy-panel');
+      check(privacy && !privacy.hidden && win.getComputedStyle(privacy).position === 'static', 'first visit consent stays in the page flow');
       if (width <= 390) {
         win.scrollTo({top:0, behavior:'instant'});
-        const privacy = get('.sundai-privacy-panel');
-        check(privacy && !privacy.hidden && win.getComputedStyle(privacy).position === 'static', 'first visit consent stays in the page flow');
         for (const action of actions) {
           const rect = action.getBoundingClientRect();
           const hit = doc.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
@@ -45,15 +45,16 @@ async function probe() {
         check([...privacy.querySelectorAll('button')].every(button => button.getBoundingClientRect().height >= 44), 'consent touch targets');
       }
       check(box('.fr-hero-intro').height > 0 && box('.fr-hero-links').top >= box('.fr-title').bottom - 1, 'compact hero');
-      const automation = box('.fr-hero-intro .fr-lead'), workshop = box('.fr-workshop');
-      check(workshop.height > 0 && workshop.top > automation.bottom && box('.fr-trust-link').top >= workshop.bottom - 1, 'separate readable service pitches');
+      const lead = box('.fr-hero-intro .fr-lead'), workshop = get('.fr-hero-intro .fr-workshop');
+      check(workshop.hash === '#courses' && get('#courses') && workshop.getBoundingClientRect().height >= 44 &&
+        workshop.getBoundingClientRect().top >= lead.bottom - 1, 'separate workshop link below business pitch');
       check(box('.fr-hero-links').bottom - box('.fr-landing').top <= 645, 'service links too far down the page');
       check(box('#sd-hero-pills').top >= box('#sd-hero-art').bottom - 1, 'controls should follow the demo');
       for (const line of doc.querySelectorAll('.fr-title .fr-line')) {
         const bounds = line.getBoundingClientRect();
         const height = parseFloat(win.getComputedStyle(line).lineHeight);
-        check(bounds.height <= 2 * height + 1 && bounds.left >= -1 && bounds.right <= width + 1,
-          'headline must fit within two lines per phrase: ' + line.textContent);
+        check(bounds.height <= height + 1 && bounds.left >= -1 && bounds.right <= width + 1,
+          'headline must fit within one line per phrase: ' + line.textContent);
       }
       const controls = [...doc.querySelectorAll('#sd-hero-pills [aria-controls]')];
       check(controls.map(el => el.getAttribute('aria-controls')).join(' ') ===
@@ -76,7 +77,7 @@ async function probe() {
       check(get('#sd-demo-school').dataset.view === 'wide', 'school photo did not expand');
       controls[0].click();
       const checkWidth = () => {
-        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-hero-links, .fr-lead, .fr-hero-links .fr-action, .fr-art, #sd-hero-pills, .pc-audience, .biz-team-intro, .biz-team-intro p, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
+        for (const el of [doc.documentElement, ...doc.querySelectorAll('.fr-copy, .fr-title, .fr-hero-links, .fr-lead, .fr-workshop, #sample-report, .review-findings, .pc-service, .fr-hero-links .fr-action, .fr-art, #sd-hero-pills, .pc-audience, .biz-team-intro, .biz-team-intro p, .biz-proof-links, .biz-lead, .biz-result-line, .biz-identity h3, #biz-title, #msp-title, .biz-heading, .biz-actions, .biz-founder, .biz-case[open], .biz-links, .biz-grid, .msp-inner, .biz-library, .pc-course-list, .pc-course-art, .biz-services-head, .school-intro, .kn-home')]) {
           check(el.scrollWidth <= el.clientWidth + 1, (el.id || el.className || el.tagName) + ' overflow by ' + (el.scrollWidth - el.clientWidth));
         }
       };
@@ -159,7 +160,7 @@ async function probe() {
       get('a[href="#example-enquiries"]').click();
       await linked;
       check(library.open && next.open && box('.biz-library').height > summaryHeight &&
-        box('#example-enquiries .biz-measure').height > 0, 'service card opens matching example');
+        box('#example-enquiries .biz-measure').height > 0, 'automation link opens matching example');
       await toggle(library);
       check(doc.querySelectorAll('.biz-founder').length === 1, 'founder repeated');
       const separate = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;

@@ -12,8 +12,8 @@ article,.pc-service,.fr-action,.fc-primary{scroll-margin-block-start:6rem}
 .kn-articles article{border-top-color:var(--brand-blue)}
 .kn-reading aside{border-inline-start-color:var(--brand-blue);background:var(--brand-pale)}
 @media(max-width:690px){.fr-title{font-size:clamp(2.2rem,8.2vw,3.5rem)}}
-.biz-grid .pc-service:nth-child(-n+2){border-block-start:3px solid var(--brand-blue);background:linear-gradient(160deg,#f2f6ff 0%,#fff 55%)}
-.biz-grid .pc-service:nth-child(-n+2):is(:hover,:focus-visible){border-color:var(--brand-blue);background:#f2f6ff}
+.biz-grid .pc-service{border-block-start:3px solid var(--brand-blue);background:linear-gradient(160deg,#f2f6ff 0%,#fff 55%)}
+.biz-grid .pc-service:is(:hover,:focus-visible){border-color:var(--brand-blue);background:#f2f6ff}
 .kn-faq details p a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:.18em}
 
 

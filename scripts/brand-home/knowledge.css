@@ -90,3 +90,6 @@ html:has(#work-tool:target){scroll-behavior:auto}
 .kn-home:not(.kn-hub) .kn-section:lang(he) h2{letter-spacing:-.015em}
 @media(max-width:940px){.kn-home:not(.kn-hub) .kn-section{width:calc(100% - 56px)}}
 @media(max-width:690px){.kn-home:not(.kn-hub) .kn-section{width:calc(100% - 36px)}}
+
+@media(min-width:701px){.kn-home .kn-articles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kn-home .kn-articles h3{text-wrap:balance}
