@@ -14,12 +14,12 @@ const copy = {
 'compliance-ai-governance':governance,
 'cloud-security':{
  en:{
-  category:'Cloud security & identity',title:['Who still has','admin access?'],lead:'For teams running on Azure, AWS or Google Cloud, we map who can access critical resources and put a named person behind each agreed alert.',cta:'Discuss your cloud review',
+  category: 'AI access reviews and cloud security',title: ['Which files can', 'your AI see?'],lead: 'We check who can see client files through one AI workflow in your cloud. You get a list of fixes in priority order and a cost per task that includes staff review.',cta: 'Discuss an access review',
   cards:[['Permission map','See selected accounts, privileged roles and the resources they can reach.'],['Logging and alerts','Review audit visibility and agree up to five alert rules, each with an owner.'],['Recovery handover','Document emergency access, recovery settings and the changes your team still needs to make.']],
   steps:[['Choose one environment','Agree on a cloud account, subscription or project and the identities that matter most.'],['Trace the access','Review permissions, multifactor authentication and audit records with authorised staff.'],['Verify the changes','Test agreed changes with the owner before activation and hand over the action list.']],
   scope:'The initial review covers one provider, up to ten identities and ten selected resources. We agree access and permitted changes in writing.'
  },he:{
-  category:'אבטחת ענן וניהול זהויות',title:['למי עדיין יש','הרשאת מנהל?'],lead:'אם הצוות שלכם עובד עם Azure, AWS או Google Cloud, נבדוק יחד מי יכול לגשת למשאבים החשובים, אילו הרשאות נחוצות ומי מטפל בכל התראה.',cta:'לתיאום שיחת אבטחת ענן',
+  category: 'בדיקת הרשאות AI ואבטחת ענן',title: ['לאילו קבצים', 'יש ל־AI גישה?'],lead: 'נבדוק מי יכול לראות קובצי לקוחות דרך תהליך AI אחד בענן שלכם. תקבלו רשימת תיקונים לפי סדר עדיפות וחישוב עלות למשימה, כולל זמן הבדיקה של הצוות.',cta: 'לשיחה על בדיקת הרשאות',
   cards:[['מפת הרשאות','תקבלו רשימה של החשבונות שנבדקו, הרשאות הניהול של כל חשבון והמשאבים שאליהם הוא יכול לגשת.'],['תיעוד והתראות','בודקים מה מופיע ביומני הפעילות ומגדירים עד חמישה כללי התראה עם אחראי לכל כלל.'],['נוהל התאוששות','מתעדים גישת חירום, הגדרות שחזור ופעולות שהצוות עדיין צריך להשלים.']],
   steps:[['בוחרים סביבה אחת','בוחרים חשבון ענן, מינוי או פרויקט ומחליטים אילו משתמשים וחשבונות שירות ייכללו בבדיקה.'],['בודקים את הגישה','עוברים עם בעלי ההרשאה על תפקידי גישה, אימות רב־שלבי ויומני פעילות.'],['מאמתים את השינויים','בודקים את השינויים שסוכמו עם הגורם האחראי לפני הפעלתם ומוסרים רשימת פעולות.']],
   scope:'הבדיקה הראשונית כוללת עד עשר זהויות ועד עשרה משאבים אצל ספק ענן אחד. לפני שמתחילים, נסכם בכתב לאילו מערכות נוכל לגשת ואילו שינויים מותר לבצע.'
@@ -41,10 +41,10 @@ const copy = {
 const nordic = {
   'cloud-security': {
     sv: {
-      category: 'Molnsäkerhet och behörigheter',
-      title: ['Vem har åtkomst', 'till vad?'],
-      lead: 'Vi hjälper ert driftteam att upptäcka för breda behörigheter i molnet och se till att utvalda säkerhetslarm når rätt person.',
-      cta: 'Boka samtal om molnsäkerhet',
+      category: 'AI-behörigheter och molnsäkerhet',
+      title: ['Vilka filer kan', 'er AI läsa?'],
+      lead: 'Vi granskar vem som kan se kundfiler i ett AI-flöde i molnet. Ni får en prioriterad åtgärdslista och kostnaden per uppgift inklusive granskning.',
+      cta: 'Prata om era behörigheter',
       cards: [
         ['Behörighetskarta', 'Ni ser vilka identiteter som har åtkomst till de valda resurserna och var åtkomsten kan begränsas.'],
         ['Loggar och larm', 'Vi dokumenterar vilka händelser som ska loggas, vilka som ska utlösa larm och vem som tar emot dem.'],
@@ -58,10 +58,10 @@ const nordic = {
       scope: 'Grunduppdraget omfattar en prenumeration, ett konto eller ett projekt hos en molnleverantör, med upp till tio identiteter och tio utvalda resurser.'
     },
     da: {
-      category: 'Cloudsikkerhed og adgangsstyring',
-      title: ['Hvem har adgang', 'til hvad?'],
-      lead: 'Vi hjælper jeres driftsteam med at finde for brede rettigheder i skyen og sikre, at udvalgte sikkerhedsalarmer når den rette person.',
-      cta: 'Book samtale om cloudsikkerhed',
+      category: 'AI-adgang og cloudsikkerhed',
+      title: ['Hvilke filer kan', 'jeres AI læse?'],
+      lead: 'Vi tjekker, hvem der kan se kundefiler i én arbejdsgang med AI i skyen. I får en prioriteret liste over rettelser og en pris pr. opgave inklusive kontrol.',
+      cta: 'Tal med os om adgang',
       cards: [
         ['Adgangskort', 'I ser, hvilke identiteter der har adgang til de valgte ressourcer, og hvor rettighederne kan begrænses.'],
         ['Logning og alarmer', 'Vi dokumenterer, hvilke hændelser der skal logges, hvornår en alarm skal udløses, og hvem der modtager den.'],
@@ -137,11 +137,20 @@ function artwork(index,t) {
 function renderCards(lang, c, index) {
  return c.cards.map(([name,description],i)=>`<article class="os-card"><span class="os-card-icon">${mark((index+i)%4)}</span><h3>${escapeHtml(name)}</h3><p>${escapeHtml(description)}</p>${serviceSlugs[index] === 'secure-ai-automation' && i === 1 ? renderReviewExample(lang) : ''}</article>`).join('');
 }
+function renderMonthlyReview(lang, monthly) {
+ const audit = escapeHtml(monthly.audit).replace(/ISO\/IEC (?:27001|42001)/g, '<bdi dir="ltr">$&</bdi>');
+ return `<section class="os-example os-monthly" id="monthly-review" aria-labelledby="monthly-title" tabindex="-1">
+   <div><p class="os-example-label">${escapeHtml(monthly.label)}</p><h3 id="monthly-title">${escapeHtml(monthly.title)}</h3>
+     <a class="os-offer-link" href="${callUrl(lang, 'compliance-ai-governance', 'service')}">${escapeHtml(monthly.contact)}${arrow}</a></div>
+   <div><p class="os-offer-description">${escapeHtml(monthly.report)}</p><p class="os-offer-description">${audit}</p>
+     <a class="os-share" href="${base(lang)}read/monthly-ai-review/">${escapeHtml(monthly.guide)}</a></div>
+ </section>`;
+}
 function renderDeliverables(lang, c, t, index) {
  if (c.offers) {
    const topics = ['decision-review','readiness-review'];
    const offers = c.offers.map(([name,price,fit,description,cta],i)=>`<article class="os-offer"><p class="os-offer-fit">${escapeHtml(fit)}</p><h3><bdi>${escapeHtml(name)}</bdi></h3>${price ? `<bdi class="os-price" dir="ltr">${escapeHtml(price)}</bdi>` : ''}<p class="os-offer-description">${escapeHtml(description)}</p>${i === 0 ? renderMemoJump(lang) : ''}<a class="os-offer-link" href="${i === 0 ? `${base(lang)}governance-quote/#request` : callUrl(lang,topics[i],'service')}">${escapeHtml(cta)}${arrow}</a></article>`).join('');
-   return `<section class="os-deliver" id="review-options" aria-labelledby="outcomes-title"><div class="os-wrap"><h2 id="outcomes-title">${escapeHtml(c.offersHeading)}</h2><div class="os-offers">${offers}</div>${renderDecisionMemo(lang, callUrl(lang, 'decision-review', 'service'))}</div></section>`;
+   return `<section class="os-deliver" id="review-options" aria-labelledby="outcomes-title"><div class="os-wrap"><h2 id="outcomes-title">${escapeHtml(c.offersHeading)}</h2><div class="os-offers">${offers}</div>${renderDecisionMemo(lang, callUrl(lang, 'decision-review', 'service'))}${renderMonthlyReview(lang,c.monthly)}</div></section>`;
  }
  const illustration = c.example ? `<aside class="os-example"><div><p class="os-example-label">${escapeHtml(c.example[0])}</p><h3>${escapeHtml(c.example[1])}</h3></div><p>${escapeHtml(c.example[2])}</p></aside>` : '';
  return `<section class="os-deliver" aria-labelledby="outcomes-title"><div class="os-wrap"><h2 id="outcomes-title">${t.out}</h2><div class="os-cards">${renderCards(lang,c,index)}</div>${illustration}</div></section>`;

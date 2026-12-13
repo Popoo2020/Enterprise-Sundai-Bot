@@ -1,3 +1,4 @@
+import { reviewCopy } from './review-copy.mjs';
 import { trustPaths } from './framework-strip.mjs';
 import { searchCopy } from './search-copy.mjs';
 import { callUrl } from './call.mjs';
@@ -7,7 +8,7 @@ import { renderFeaturedWorkGuides } from './featured-work-guide.mjs';
 import { signupEvidenceGuide } from './signup-evidence-guide.mjs';
 import { marketEvidenceGuide } from './market-evidence-guide.mjs';
 import { renderHeader, renderFooter } from './frame.mjs';
-import { guides, guideIndex, legacyArticleSlugs, knowledge } from './knowledge-data.mjs';
+import { guides, reviewGuides, guideIndex, legacyArticleSlugs, knowledge } from './knowledge-data.mjs';
 
 const base = lang => lang === 'en' ? '/' : '/' + lang + '/';
 const hubUrl = lang => base(lang) + 'read/';
@@ -124,23 +125,14 @@ function articleCard(lang, slug, title, summary) {
   return `<article><h3><a href="${articleUrl(lang, slug)}">${escape(title)}</a></h3>${description}</article>`;
 }
 
-// Short link text for the homepage. The reading hub keeps full titles and summaries.
-const featuredTitles = {
-  en: ['Secure deployment of language models', 'Finding where sign-ups stall', 'Checking a video before sharing it'],
-  he: ['הטמעה מאובטחת של מודלי שפה', 'איתור השלב שבו משתמשים נוטשים את ההרשמה', 'בדיקת אמינות של סרטון לפני שיתוף'],
-  sv: ['Säker driftsättning av språkmodeller', 'Hitta avbrott i registreringen', 'Granska en video innan du delar den'],
-  da: ['Sikker udrulning af sprogmodeller', 'Find ud af, hvor brugerne falder fra', 'Tjek en video, før du deler den']
-};
-
 export function homeFaqs(lang) {
   const market = searchCopy[lang];
-  return [...knowledge[lang].q, starting[lang], literacyQuestion(lang), [market.marketQ, market.marketA]];
+  return [...reviewCopy[lang].faq, ...knowledge[lang].q, starting[lang], literacyQuestion(lang), [market.marketQ, market.marketA]];
 }
 
 export function resourcesSection(lang) {
   const c = knowledge[lang];
-  const articles = [secureLlmGuide.slug, signupEvidenceGuide.slug, legacyArticleSlugs[1]]
-    .map((slug, index) => articleCard(lang, slug, featuredTitles[lang][index])).join('');
+  const articles = reviewGuides.map(guide => articleCard(lang, guide.slug, guide.text[lang].title)).join('');
   const faqs = homeFaqs(lang)
     .map(([question, answer]) => `<details name="homepage-faq"><summary>${question}</summary><p>${answer}</p></details>`).join('');
   return `<div class="kn-home"><section id="articles" class="kn-section"><header><h2>${c.articles}</h2></header><div class="kn-articles">${articles}</div><a class="kn-archive" href="${hubUrl(lang)}">${guideIndex[lang].browse}</a></section><section id="faq" class="kn-section kn-faq"><header><h2>${c.faq}</h2><p>${c.faqIntro}</p></header><div>${faqs}</div></section></div>`;
@@ -212,6 +204,10 @@ export function renderArticle(lang, slug) {
     return `<section><h2>${escape(heading)}</h2>${prose}${list}</section>`;
   }).join('');
   const adoptionTopic = ({
+    'ai-client-access-review': 'cloud-security',
+    'ai-cost-per-approved-quote': 'secure-ai-automation',
+    'iso-27001-42001-ai-evidence': 'readiness-review',
+    'monthly-ai-review': 'compliance-ai-governance',
     'ai-token-waste-architecture-audit': 'secure-ai-automation',
     'ai-headcount-savings-realised-value': 'secure-ai-automation',
     'secure-ai-adoption-release-gates': 'decision-review',
@@ -219,7 +215,7 @@ export function renderArticle(lang, slug) {
   })[slug];
   const adoptionCallLabel = {en:'Discuss your AI project in a free 20-minute call',he:'לשיחת היכרות ללא עלות · 20 דקות',sv:'Diskutera ert AI-projekt i ett kostnadsfritt samtal på 20 minuter',da:'Tal om jeres AI-projekt i en gratis samtale på 20 minutter'};
   const consultation = adoptionTopic
-    ? `<p class="kn-article-call"><a href="${callUrl(lang, adoptionTopic, slug)}">${escape(adoptionCallLabel[lang])}</a></p>`
+    ? `<p class="kn-article-call"><a href="${callUrl(lang, adoptionTopic, reviewGuides.some(guide => guide.slug === slug) ? 'article' : slug)}">${escape(adoptionCallLabel[lang])}</a></p>`
     : slug === secureLlmGuide.slug
       ? `<p class="kn-article-call"><a href="${callUrl(lang, 'decision-review', 'article')}">${collectionCopy[lang].call}</a></p>` : '';
   const formatDate = date => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {dateStyle:'long', timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
@@ -239,7 +235,7 @@ export function renderArticle(lang, slug) {
     <header><h1>${escape(a.title)}</h1>${byline}<p class="kn-lead">${escape(a.intro ?? a.summary)}</p>${tool ? '<a class="kn-work-jump" href="#work-tool">'+escape(actions[0])+'</a>' : ''}</header>
     ${body}${consultation}${tool}<aside><h2>${knowledge[lang].apply}</h2><p>${escape(a.exercise)}</p>${action}</aside>
     <section class="kn-sources"><h2>${c.sources}</h2><${sourceList}>${sources}</${sourceList}></section>
-    <nav aria-label="${knowledge[lang].further}"><h2>${knowledge[lang].further}</h2><a href="${base(lang) + a.related}">${c.services[a.related]}</a>${shopifyLink}${evidenceLink}<a href="${articleUrl(lang, next.slug)}">${escape(next.title)}</a></nav>
+    <nav aria-label="${knowledge[lang].further}"><h2>${knowledge[lang].further}</h2><a href="${base(lang) + a.related}${slug === 'monthly-ai-review' ? '#monthly-review' : ''}">${c.services[a.related]}</a>${shopifyLink}${evidenceLink}<a href="${articleUrl(lang, next.slug)}">${escape(next.title)}</a></nav>
   </article></main>`;
   return readingPage(lang, a.title, a.summary, {innerPage:true, article:slug}, main, Boolean(tool));
 }

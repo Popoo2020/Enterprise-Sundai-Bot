@@ -7,10 +7,9 @@ import { trainingLanguages } from './training-languages.mjs';
 import { renderTrainingPartners } from './training-partners.mjs';
 import { readFileSync } from 'node:fs';
 import { renderHeader, renderFooter } from './frame.mjs';
-import { callArrow } from './call.mjs';
+import { callArrow, callUrl } from './call.mjs';
 import { schoolPilotQuoteLabel } from './school-pilot.mjs';
 import { homeCopy } from './home-copy.mjs';
-import { trustPaths } from './framework-strip.mjs';
 const assetRoot='/assets/brand-home/';
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const hero=read('hero.html.fragment');
@@ -104,13 +103,13 @@ export function renderHome(locale='en'){
     <p class="fr-principle">${escape(c.principle)}</p><h1 class="fr-title" id="fr-title"><span class="fr-line">${escape(c.first)}</span> <span class="fr-line"><i class="fr-mark" aria-hidden="true">${bulb}</i>${escape(c.second)}</span></h1>
     <div class="fr-deck">
      <div class="fr-hero-links">
-      <a class="fr-action" href="#organisations">${escape(c.organisations)}</a>
-      <a class="fr-action fr-action-outline" href="#courses">${escape(c.schools)}</a>
+      <a class="fr-action" href="${callUrl(locale,'organisations','hero')}">${escape(c.book)}</a>
+      <a class="fr-action fr-action-outline" href="#sample-report">${escape(c.sample)}</a>
+      <small>${escape(c.duration)}</small>
      </div>
      <div class="fr-hero-intro">
       <p class="fr-lead"><strong>${escape(c.benefit)}</strong> ${escape(c.lead)}</p>
-      <p class="fr-lead fr-workshop">${escape(c.workshop)}</p>
-      <a class="fr-trust-link" href="${trustPaths[locale]}#before-launch">${escape(c.trust)}</a>
+      <a class="fr-trust-link fr-workshop" href="#courses">${escape(c.workshop)}</a>
      </div>
     </div>
    </div>
@@ -120,7 +119,7 @@ export function renderHome(locale='en'){
  </section>`;
  const banner='<aside class="fr-banner" id="schools" aria-labelledby="class-workshop-title"><h2 id="class-workshop-title">'+escape(c.banner)+'</h2><div class="fr-banner-side"><div class="fr-school-crew fr-enter" aria-hidden="true"><img src="/brand/crew/v2/mark.webp" width="256" height="256" loading="lazy" decoding="async" alt=""><img src="/brand/crew/v2/bot.webp" width="256" height="256" loading="lazy" decoding="async" alt=""></div><p>'+escape(c.bannerLine)+'</p><a class="fr-action" href="'+course(locale,'youth')+'#school-proposal">'+escape(schoolPilotQuoteLabel(locale))+'</a><a class="fc-banner-link" href="'+course(locale,'youth')+'">'+escape(c.bannerCta)+' '+callArrow+'</a></div></aside>';
  // Keep the markup and the changed hero, catalogue and profile assets in sync for returning visitors.
- const versions = {chapters:'?v=dec09-results', shell:locale==='he'?'?v=dec12-he-studies':'?v=dec09-headline', hero:'?v=dec08-compact'};
+ const versions = {chapters:'?v=dec13-review', shell:'?v=dec13-review', knowledge:'?v=dec13-guides', hero:'?v=dec08-compact'};
  const version = name => versions[name] || '';
  const css=['shell','frame','hero','chapters','providers','knowledge'].map(n=>'<link rel="stylesheet" href="'+assetRoot+n+'.css'+version(n)+'">').join('\n');
  const js=['frame','hero','chapters','shell'].map(n=>'<script defer src="'+assetRoot+n+'.js'+version(n)+'"></script>').join('\n');

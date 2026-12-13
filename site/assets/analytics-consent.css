@@ -52,3 +52,15 @@
     outline-offset:2px;
   }
 }
+
+/* Keep the full desktop choice visible in the page flow, clear of the hero and sample. */
+@media (min-width:761px) {
+  :is(main,footer) > .sundai-privacy-panel {
+    position:static;
+    width:min(70rem,100% - 3rem);
+    max-height:none;
+    margin:1rem auto;
+    box-shadow:none;
+  }
+  :is(main,footer) > .sundai-privacy-panel .sundai-privacy-actions button { min-height:44px; }
+}

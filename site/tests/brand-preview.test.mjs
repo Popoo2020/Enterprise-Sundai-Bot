@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import {access, readdir, readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {searchCopy} from '../../scripts/brand-home/search-copy.mjs';
 import {articleSlugs, guides} from '../../scripts/brand-home/knowledge-data.mjs';
 import {buildReferencePreview} from '../../scripts/build-brand-preview.mjs';
 import {legacyGuideSlugs} from '../../scripts/brand-home/legacy-guides.mjs';
@@ -159,17 +160,18 @@ test('rendered pages use their requested language and have working local links',
         const profileLink = 'href="' + profileRoutes[locale] + '"';
         assert.ok(html.match(/<div class="biz-proof-links">([\s\S]*?)<\/div>/)[1].includes(profileLink));
         assert.ok(!html.slice(0, html.indexOf('<main')).includes(profileLink), route + ' founder link belongs in the content');
-        for (const id of ['schools','organisations','courses','evidence','sd-demo-school','sd-demo-governance','sd-demo-assistant']) {
+        for (const id of ['schools','organisations','monthly-oversight','sample-report','courses','evidence','example-enquiries','sd-demo-school','sd-demo-governance','sd-demo-assistant']) {
           assert.ok(ids.has(id), route + ' missing section or interactive demo ' + id);
         }
         const schoolDemo = html.slice(html.indexOf('id="sd-demo-school"'), html.indexOf('id="sd-demo-governance"'));
         assert.match(schoolDemo, /src="\/assets\/brand-home\/balloon-source\.webp"/, route);
         assert.match(schoolDemo, /data-reveal-frame[^>]*aria-expanded="false"/, route);
         assert.doesNotMatch(schoolDemo, /data-offer|headphones|€/, route);
-        const catalogue = html.match(/<section[^>]+id=["']organisations["'][^>]*>([\s\S]*?)<\/section>/i)?.[1];
+        // Include nested sample, examples and results sections up to the provider offer.
+        const catalogue = html.match(/<section[^>]+id="organisations"[^>]*>([\s\S]*?)<\/section>\s*<section id="it-providers"/)?.[1];
         assert.ok(catalogue, route + ' missing organisation catalogue');
         for (const service of servicePages) {
-          assert.ok(hrefs(catalogue).includes(routeFor(locale, 'services', service)), route + ' organisation card ' + service);
+          assert.ok(hrefs(catalogue).includes(routeFor(locale, 'services', service)), route + ' business service link ' + service);
         }
         assert.ok(hrefs(html).includes(routeFor(locale,'read')), route + ' guide hub link');
         for (const [detailSection, detailSlug] of routes.filter(([section,pageSlug]) => ['courses','services'].includes(section) && pageSlug)) {
@@ -448,6 +450,14 @@ test('public pages use localized trust links and publish discoverable guides and
   await verifyFrameworkDestinations(output);
   const publicPage = route => readFile(path.join(output,route,'index.html'),'utf8');
   const canonical = route => new URL(route,'https://sundaibot.com').href;
+  const cover = canonical('/assets/brand-home/compliance-first.jpg');
+  const socialLocales = {en:'en_GB', he:'he_IL', sv:'sv_SE', da:'da_DK'};
+  const reviewTopics = {
+    'ai-client-access-review':'cloud-security',
+    'ai-cost-per-approved-quote':'secure-ai-automation',
+    'iso-27001-42001-ai-evidence':'readiness-review',
+    'monthly-ai-review':'compliance-ai-governance'
+  };
   const nodes = html => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(match=>JSON.parse(match[1]));
   const directory = JSON.parse(await readFile(path.join(output,'discovery.json'),'utf8'));
   const llms = await readFile(path.join(output,'llms.txt'),'utf8');
@@ -462,12 +472,29 @@ test('public pages use localized trust links and publish discoverable guides and
     const org = schema.find(node => node['@type'] === 'WebPage')?.publisher;
     assert.equal(org?.founder?.name, founderName(lang), lang + ' organization founder');
     assert.deepEqual([...org.contactPoint.availableLanguage].sort(), [...languages].sort());
+    const services = org.hasOfferCatalog.itemListElement.map(offer => offer.itemOffered);
+    const serviceUrlFor = slug => routeFor(lang,'services',slug);
+    assert.deepEqual(services.map(service => service.url).sort(), [
+      ...['cloud-security','secure-ai-automation','compliance-ai-governance'].map(slug => canonical(serviceUrlFor(slug))),
+      canonical(routeFor(lang))+'#monthly-oversight', canonical(routeFor(lang))+'#courses'
+    ].sort(), lang + ' localised service catalogue');
+    assert.ok(services.every(service => service['@type'] === 'Service' && service.name && service.provider['@id'] === org['@id']));
+    const meta = searchCopy[lang];
+    assert.ok(homeHtml.includes('<title>'+meta.home+' | SundAI</title>'), lang + ' search title');
+    assert.ok(homeHtml.includes('<meta name="description" content="'+meta.homeLead+'">'), lang + ' search description');
+    assert.ok(homeHtml.includes('<meta property="og:image" content="'+cover+'">'), lang + ' social image');
+    assert.ok(homeHtml.includes('<meta property="og:locale" content="'+socialLocales[lang]+'">'));
+    const alternates = [...homeHtml.matchAll(/<meta property="og:locale:alternate" content="([^"]+)">/g)].map(m => m[1]);
+    assert.deepEqual(alternates.sort(),languages.filter(l => l !== lang).map(l => socialLocales[l]).sort());
     const faq = schema.find(node => node['@type'] === 'FAQPage');
     const visibleFaq = [...home.matchAll(/<details name="homepage-faq"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
     assert.ok(visibleFaq.length > 0, lang + ' visible frequently asked questions');
     assert.deepEqual(faq?.mainEntity.map(q => [q.name,q.acceptedAnswer.text]), visibleFaq.map(([,q,a]) => [q,a]), lang + ' FAQ schema matches the page');
-    const article = home.match(/<article class="pc-service [^"]*">[\s\S]*?<\/article>/g)?.find(card => hrefs(card).includes(routeFor(lang,'services','secure-ai-automation')));
-    assert.ok(article && hrefs(article).includes('#example-enquiries'), lang + ' automation links to the relevant workflow');
+    const cards = home.slice(home.indexOf('class="biz-grid"'),home.indexOf('id="sample-report"'));
+    assert.equal(cards.match(/class="pc-service"/g)?.length, 3, lang + ' three service cards');
+    const governance = serviceUrlFor('compliance-ai-governance');
+    assert.deepEqual(hrefs(cards), [serviceUrlFor('cloud-security'),governance,governance+'#monthly-review']);
+    assert.match(await publicPage(governance), /id="monthly-review"/, lang + ' monthly review destination');
     const onboarding = home.match(/<details [^>]*id="example-onboarding"[\s\S]*?<\/details>/)?.[0];
     assert.ok(onboarding?.includes('Ariel’s Pizza') && onboarding.includes('WhatsApp'), lang + ' operations example retains real project evidence');
     const caseLink = onboarding.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>(.*?)<\/a>/s);
@@ -492,7 +519,7 @@ test('public pages use localized trust links and publish discoverable guides and
     assert.match(main(casePage), /DKK/, lang + ' currency for the case comparison');
     assert.match(casePage, new RegExp('<html[^>]*lang="' + lang + '"'), lang + ' case study destination language');
     const planner = home.match(/<a\b[^>]*href="([^"]*#planner)"[^>]*>([\s\S]*?)<\/a>/);
-    assert.ok(planner, lang + ' workflow planner link');
+    assert.ok(planner && hrefs(evidence).includes(planner[1]), lang + ' workflow planner in the examples');
     const plannerPage = await publicPage(new URL(planner[1], canonical('/')).pathname);
     assert.match(plannerPage, /<[^>]*id="planner"[^>]*data-service-planner/, lang + ' direct link to interactive controls');
     assert.match(plannerPage, new RegExp('<html[^>]*lang="' + plannerLang + '"'), lang + ' planner destination language');
@@ -529,6 +556,10 @@ test('public pages use localized trust links and publish discoverable guides and
 
     assert.ok(nodes(hubHtml).some(node=>node['@type']==='CollectionPage' && node.url===entries.hub));
     assert.match(hubHtml,/<meta name="robots" content="index,follow">/);
+    for (const slug of Object.keys(reviewTopics)) {
+      const route = routeFor(lang,'read',slug);
+      assert.ok(articleSlugs.includes(slug) && hrefs(home).includes(route) && hrefs(hubHtml).includes(route), route + ' homepage and library links');
+    }
     for (const guide of guides) {
       const route = routeFor(lang,'read',guide.slug);
       const url = canonical(route);
@@ -537,6 +568,16 @@ test('public pages use localized trust links and publish discoverable guides and
       const article = schemas.find(node=>node['@type']==='Article');
       const trail = schemas.find(node=>node['@type']==='BreadcrumbList');
       assert.equal(article.headline,guide.text[lang].title,route);
+      if (reviewTopics[guide.slug]) {
+        const links = hrefs(main(html));
+        const destination = routeFor(lang) + guide.related + (guide.slug === 'monthly-ai-review' ? '#monthly-review' : '');
+        assert.ok(links.includes(destination),route + ' related service');
+        assert.ok(links.includes(routeFor(lang,'intro-call')+'?topic='+reviewTopics[guide.slug]+'&via=article'),route + ' consultation');
+        assert.equal(article.datePublished,'2026-12-13',route);
+        assert.equal(article.image,cover,route);
+        assert.ok(guide.sources.length >= 2 && guide.text[lang].exercise,route + ' practical guide and sources');
+        assert.doesNotMatch(main(html),/>undefined</);
+      }
       assert.equal(article.inLanguage,lang,route);
       assert.equal(article.mainEntityOfPage,url,route);
       assert.equal(article.author.name,'SundAI',route);
@@ -596,10 +637,16 @@ test('the library exposes each retained guide at its established URL in the curr
 
 test('automation, workshops and editorial series stay localised and actionable', async () => {
   const headlines = {
-    en: 'Safe AI for client data. Built only when it pays off.',
-    he: 'AI ששומר על נתוני הלקוחות. נבנה אותו רק אם זה משתלם לכם.',
-    sv: 'Säker AI för kunddata. Bara när det lönar sig.',
-    da: 'Sikker AI til kundedata. Kun når det betaler sig.'
+    en: "AI security and cost control",
+    he: "אבטחת AI לעסקים ובקרת עלויות",
+    sv: "Säker AI med koll på kostnaderna",
+    da: "Sikker AI med styr på udgifterne"
+  };
+  const opening = {
+    en: "For businesses that handle client data",
+    he: "לחברות שעובדות עם נתוני לקוחות",
+    sv: "För företag som hanterar kunduppgifter",
+    da: "For virksomheder, der håndterer kundedata"
   };
   const principle = {
     en: 'Compliance first. AI second.',
@@ -608,10 +655,16 @@ test('automation, workshops and editorial series stay localised and actionable',
     da: 'Kravene først. AI bagefter.'
   };
   const closing = {
-    en: 'Bring one task. Leave with a clear first step.',
-    he: 'מביאים משימה אחת. יוצאים עם צעד ראשון ברור.',
-    sv: 'Ta med en uppgift. Gå därifrån med ett tydligt första steg.',
-    da: 'Tag én opgave med. Gå herfra med et klart første skridt.'
+    en: "What would you like AI to do for you?",
+    he: "מה תרצו שה־AI יעשה בשבילכם?",
+    sv: "Vad vill ni att AI ska göra för er?",
+    da: "Hvad vil I gerne bruge AI til?"
+  };
+  const hint = {
+    en: "In 20 minutes, we’ll choose what to check first. No documents or client data needed.",
+    he: "בשיחה של 20 דקות נבחר מה לבדוק קודם. אין צורך לשתף מסמכים או פרטי לקוחות.",
+    sv: "På 20 minuter väljer vi vad vi ska granska först. Ni behöver inte dela dokument eller kunduppgifter.",
+    da: "På 20 minutter vælger vi, hvad vi skal gennemgå først. I behøver ikke dele dokumenter eller kundedata."
   };
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
@@ -624,24 +677,30 @@ test('automation, workshops and editorial series stay localised and actionable',
   for (const lang of languages) {
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
     assert.ok(home.includes('<h2>' + closing[lang] + '</h2>'), lang + ' closing invitation');
+    assert.ok(home.includes(hint[lang]), lang + ' call scope and privacy');
     const pageCopy = home.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(pageCopy, /—|&mdash;|&#(?:8212|x2014);|--/i, lang + ' homepage punctuation');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
     assert.equal(title?.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim(), headlines[lang], lang + ' complete headline');
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero?.includes(`<p class="fr-principle">${principle[lang]}</p><h1`), lang+' places the principle above the offer');
-    assert.ok(hero.includes('<a class="fr-action" href="#organisations">'), lang+' links to the founder and business offer');
+    const actions = hero.match(/<div class="fr-hero-links">([\s\S]*?)<\/div>/)?.[1];
+    assert.deepEqual(hrefs(actions), [routeFor(lang,'intro-call')+'?topic=organisations&via=hero','#sample-report'], lang + ' call and sample report');
+    assert.match(actions, /<small>20 [^<]+<\/small>/, lang + ' call duration');
     assert.ok(hrefs(home).includes(routeFor(lang,'services','secure-ai-automation')), lang+' keeps the automation service accessible');
     const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
     assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
     assert.ok(hrefs(hero).includes('#courses'), lang+' links to the full workshop catalogue');
-    assert.equal(hero.match(/<p class="fr-lead(?: |")/g)?.length, 2, lang+' separate automation and workshop messages');
-    assert.match(hero, /<p class="fr-lead fr-workshop">[^<]+<\/p>/, lang+' workshop outcome');
+    assert.equal(hero.match(/<p class="fr-lead(?: |")/g)?.length, 1, lang+' single business message');
+    assert.match(hero, /<a class="fr-trust-link fr-workshop" href="#courses">[^<]+<\/a>/, lang+' workshop option');
     assert.match(hero, /<p class="fr-lead"><strong>[^<]+<\/strong> [^<]+<\/p>/);
-    const opening = {"en": "We build secure AI workflows", "he": "אנחנו בונים אוטומציות מאובטחות", "sv": "Vi bygger säkra AI-flöden", "da": "Vi bygger sikre AI-workflows,"};
-    assert.ok(hero.includes('<strong>' + opening[lang] + '</strong>'), lang+' opens with the secure workflow offer');
+    assert.ok(hero.includes('<strong>' + opening[lang] + '</strong>'), lang+' identifies the audience');
     assert.ok(hero.indexOf('id="sd-hero-pills"') > hero.indexOf('class="fr-art"'), lang+' demo controls sit with the illustration');
-    assert.ok(hrefs(hero).includes(trust[lang]+'#before-launch'), lang+' links to project evidence');
+    const sample = home.match(/<section [^>]*id="sample-report"[\s\S]*?<\/section>/)?.[0];
+    assert.equal(sample.match(/<h3>/g)?.length, 3, lang + ' three sample findings');
+    assert.ok(hrefs(sample).includes('#example-enquiries'), lang + ' report links to the workflow example');
+    assert.ok(hrefs(sample).includes(trust[lang]+'#before-launch'), lang+' report links to project evidence');
+    assert.ok(hrefs(sample).includes(routeFor(lang,'intro-call')+'?topic=organisations&via=service'),lang+' report links to consultation');
     const evidencePage = await readFile(publicFile(trust[lang]), 'utf8');
     assert.match(evidencePage, /id="before-launch" aria-labelledby="before-launch-title"/);
     const hub = await readFile(publicFile(routeFor(lang,'read')), 'utf8');
@@ -661,6 +720,12 @@ test('automation, workshops and editorial series stay localised and actionable',
 });
 
 test('each homepage pairs the founder with a localised IT offer, proof and two workshop exercises', async () => {
+  const providerHeading = {
+    en: "Ready to hand over an AI system?",
+    he: "רוצים לבדוק את המערכת לפני המסירה ללקוח?",
+    sv: "Ska ni leverera en AI-lösning till en kund?",
+    da: "Skal I levere en AI-løsning til en kunde?"
+  };
   for (const lang of languages) {
     const page = main(await readFile(publicFile(routeFor(lang)), 'utf8'));
     const team = page.match(/<div class="biz-team" id="our-team" role="group" aria-labelledby="team-title">([\s\S]*?)<div class="biz-actions">/)?.[1];
@@ -711,14 +776,14 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     assert.ok(profile.includes('Johns Hopkins') && profile.includes('EC-Council') && profile.includes('BSI'), lang + ' selected training');
     assert.match(report, /<details class="access-tests">/);
     assert.equal(report.match(/class="access-mobile-label"/g)?.length, 14, lang + ' paired mobile labels');
-    assert.ok(partners.includes(({en:'another client’s contract?', he:'לחשוף חוזה של לקוח אחר?', sv:'en annan kunds avtal?', da:'en anden kundes aftale?'})[lang]));
+    assert.ok(partners.includes('<h2 id="msp-title">'+providerHeading[lang]+'</h2>'), lang + ' provider handover offer');
     const training = page.slice(page.indexOf('id="courses"'), page.indexOf('id="articles"'));
     assert.equal(training.match(/class="msp-exercise"/g)?.length, 2, lang + ' exercises in staff workshop');
     assert.equal(page.match(/class="biz-founder"/g)?.length, 1, lang + ' one founder profile');
     assert.doesNotMatch(partners, /biz-founder|eric-ariel-rimon|msp-exercise/);
     assert.match(partners, /photo_team\.webp/);
     assert.doesNotMatch(page, /__[A-Z_]+__/);
-    const chapters = ['organisations','services-title','examples','it-providers','schools','courses','training-partners','articles','faq'];
+    const chapters = ['organisations','services-title','monthly-oversight','sample-report','our-team','evidence','examples','results','it-providers','schools','courses','training-partners','articles','faq'];
     let previous = -1;
     for (const id of chapters) {
       const current = page.indexOf('id="' + id + '"');

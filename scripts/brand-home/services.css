@@ -98,6 +98,9 @@
 .os-example{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);align-items:center;gap:clamp(18px,3.5vw,55px);margin-block-start:clamp(16px,2vw,30px);padding:clamp(22px,2.6vw,40px);border:1px solid #cbdfe9;background:var(--os-soft);border-radius:12px}
 .os-page .os-example h3{font-size:clamp(26px,2.8vw,44px);line-height:1.1;font-weight:550;letter-spacing:-.04em}
 .os-page .os-example-label{color:#36556d;margin-block-end:8px}
+.os-monthly{scroll-margin-block-start:6.5rem}
+.os-monthly .os-offer-description + .os-offer-description{margin-block-start:1rem}
+.os-monthly bdi{white-space:nowrap}
 @media(max-width:690px){.os-offers,.os-example{grid-template-columns:1fr}.os-example{gap:12px}}
 .os-share{display:inline-block;margin-block-start:1rem;font-size:.9375rem;font-weight:600;color:var(--brand-ink,#243d99);text-decoration:underline;text-underline-offset:.2em}
 

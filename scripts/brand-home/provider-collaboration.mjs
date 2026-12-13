@@ -3,8 +3,8 @@ import { callUrl } from './call.mjs';
 
 const copy = {
   en: {
-    title: ["Could your AI reveal", "another client’s contract?"],
-    offer: "You keep the client relationship. I help your team check who can see which files before rollout. You get a permissions map and a list of fixes ranked by risk.",
+    title: ["Ready to hand over an AI system?"],
+    offer: "We help your team verify that users see only the files they should. You get an access map and a list of fixes. You keep the client relationship.",
     demo: "Compare all seven test results",
     practice: "Passwords and secure file sharing", format: "Practical workshop", discuss: "Plan a workshop",
     exercises: [
@@ -13,8 +13,8 @@ const copy = {
     ]
   },
   he: {
-    title: ["האם ה־AI שלכם עלול", "לחשוף חוזה של לקוח אחר?"],
-    offer: "הקשר עם הלקוח נשאר בידיכם. לפני ההשקה אבדוק עם הצוות שלכם מי יכול לגשת לכל מסמך. תקבלו מפת הרשאות ורשימת תיקונים לפי רמת הסיכון.",
+    title: ["רוצים לבדוק את המערכת לפני המסירה ללקוח?"],
+    offer: "נבדוק עם הצוות שלכם אם כל משתמש רואה רק את המסמכים שמיועדים לו. תקבלו מפת הרשאות ורשימת תיקונים. הקשר עם הלקוח נשאר אצלכם.",
     demo: "להשוואת התוצאות של שבע הבדיקות",
     practice: "ניהול סיסמאות ושיתוף קבצים בטוח", format: "סדנה מעשית", discuss: "לתכנון סדנה",
     exercises: [
@@ -23,8 +23,8 @@ const copy = {
     ]
   },
   sv: {
-    title: ["Kan er AI visa", "en annan kunds avtal?"],
-    offer: "Ni behåller kundkontakten. Före lansering testar jag med ert team vem som kan se vilka filer. Ni får en översikt över behörigheter och en lista med åtgärder prioriterade efter risk.",
+    title: ["Ska ni leverera en AI-lösning till en kund?"],
+    offer: "Tillsammans kontrollerar vi att varje användare bara ser rätt dokument. Ni får en behörighetskarta och en åtgärdslista. Ni behåller kundkontakten.",
     demo: "Jämför alla sju testresultat",
     practice: "Lösenord och säker fildelning", format: "Praktisk workshop", discuss: "Planera en workshop",
     exercises: [
@@ -33,8 +33,8 @@ const copy = {
     ]
   },
   da: {
-    title: ["Kan jeres AI vise", "en anden kundes aftale?"],
-    offer: "I beholder kontakten til kunden. Før lancering tester jeg sammen med jeres team, hvem der kan se hvilke filer. I får et overblik over adgangsrettigheder og en liste over rettelser prioriteret efter risiko.",
+    title: ["Skal I levere en AI-løsning til en kunde?"],
+    offer: "Sammen med jeres team tjekker vi, at hver bruger kun ser de rette dokumenter. I får en oversigt over adgange og en liste over rettelser. I beholder kundekontakten.",
     demo: "Sammenlign alle syv testresultater",
     practice: "Adgangskoder og sikker fildeling", format: "Praktisk workshop", discuss: "Planlæg en workshop",
     exercises: [

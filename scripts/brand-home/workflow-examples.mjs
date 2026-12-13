@@ -1,3 +1,4 @@
+import { agentWorkflowLink } from './agent-workflows.mjs';
 import { callUrl } from './call.mjs';
 import { projectPaths } from '../home-story.mjs';
 
@@ -251,7 +252,17 @@ const copy = {
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-export function workflowExamples(locale) {
+export function workflowExamples(locale, planner) {
+  const base = locale === 'en' ? '/' : '/' + locale + '/';
+  const agents = agentWorkflowLink(locale);
+  const assistants = {en:'Internal AI assistants', he:'עוזרי AI לעובדים', sv:'Interna AI-assistenter', da:'Interne AI-assistenter'};
+  const governance = {en:'Request a governance quote', he:'להצעת מחיר לליווי ובקרה', sv:'Begär offert på AI-styrning', da:'Få et tilbud på AI-styring'};
+  const links = {
+    enquiries: planner,
+    'evidence-review': `<a href="${base}governance-quote/#request">${governance[locale]}</a>`,
+    onboarding: `<a href="${base}services/private-ai-agents-rag/">${assistants[locale]}</a>`,
+    approvals: `<a href="${agents.url}">${escape(agents.title)}</a>`
+  };
   const c = copy[locale];
   const rows = examples.map(([key, topic, url]) => {
     const [title, built, use, metric] = c.items[key].map(escape);
@@ -265,6 +276,7 @@ export function workflowExamples(locale) {
         <div class="biz-links">
           <a href="${callUrl(locale,topic,'example-'+key)}">${c.discuss}</a>
           <a href="${url || projectPaths[proofLang]}" hreflang="${proofLang}">${label}</a>
+          ${links[key] || ''}
         </div>
       </div>
     </details>`;

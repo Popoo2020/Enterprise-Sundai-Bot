@@ -21,7 +21,9 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fr-hero-links{display:grid;gap:10px}
 .fr-hero-links .fr-action{text-wrap:balance}
 .fr-hero-intro .fr-lead{text-wrap:balance;max-width:38ch;color:#e6e8ee}
-.fr-hero-intro .fr-workshop{margin-block-start:.55em}
+.fr-hero-links small{grid-column:1/-1;font-size:.875rem;color:#b8c4dc;line-height:1.35;text-align:center;text-wrap:balance}
+.fr-hero-intro .fr-workshop{display:block;width:fit-content;margin-block-start:.4em;color:#bdd0ff;text-decoration:underline;text-underline-offset:4px;font-weight:500;text-wrap:pretty;font-size:1rem;line-height:1.4;padding-block:10px;min-height:44px}
+.fr-copy .fr-hero-intro .fr-lead,.fr-copy .fr-hero-intro strong{text-wrap:pretty}
 .fr-lead strong{display:block;margin-block-end:.35em;color:white;font-weight:600;text-wrap:balance}
 .fr-hero-links .fr-action{padding-inline:.7rem}
 .fr-copy .fr-deck{margin-block-start:.65rem;column-gap:clamp(1.5rem,3.3vw,3.5rem)}
@@ -86,12 +88,10 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 /* Size the two headline phrases to the copy column beside the illustration. */
 .fr-landing .fr-copy{container-type:inline-size}
 .fr-copy .fr-title{max-inline-size:100%;font-size:clamp(1.5rem,8.9cqi,5.75rem)}
-.fr-copy .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.375rem,8.1cqi,5.5rem)}
-.fr-copy .fr-title:lang(he){font-size:calc(.95 * clamp(1.5rem,8.9cqi,5.75rem));text-wrap:balance}
-.fr-title:lang(he) .fr-mark{align-self:flex-start;margin-block-start:.05em}
-@media(min-width:761px){
-  .fr-copy .fr-title:lang(en){font-size:calc(.95 * clamp(1.5rem,8.9cqi,5.75rem));text-wrap:balance}
-}
+.fr-copy .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.375rem,9.5cqi,5.8rem)}
+.fr-copy .fr-title:lang(he){font-size:clamp(1.6rem,10cqi,5.8rem)}
+.fr-copy .fr-title:lang(en){font-size:clamp(1.9rem,10.8cqi,6.6rem)}
+.fr-copy .fr-title .fr-mark{align-self:center;margin-block:0}
 
 /* Use the supplied light Odense mark and preserve the colours of the print marks. */
 .fr-ribbon .fr-track-group img:is(.fr-odense,.fr-gdansk,.fr-ely){filter:none;opacity:1;box-sizing:border-box;object-fit:contain}
@@ -101,7 +101,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fr-ribbon .fr-track-group img.fr-ely{width:155px}
 
 @media(max-width:760px){
-  .fr-copy .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.6rem,8.1cqi,5.5rem)}
+  .fr-copy .fr-title:is(:lang(sv),:lang(da)){font-size:clamp(1.6rem,9.5cqi,5.8rem)}
   .fr-title .fr-line{text-wrap:balance}
   .fr-motion{position:relative;flex:none;width:44px;height:44px;border:0}
   .fr-motion::before{content:"";position:absolute;inset:8px;border:1px solid #565961;border-radius:50%;pointer-events:none}

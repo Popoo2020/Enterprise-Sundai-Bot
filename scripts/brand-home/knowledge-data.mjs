@@ -11,7 +11,13 @@ import { adoptionGuides } from './adoption-guides.mjs';
 import { handoverGuide } from './holiday-cover-guide.mjs';
 import { vendorExitGuide } from './ai-vendor-exit-guide.mjs';
 
-export const guides = [marketEvidenceGuide, signupEvidenceGuide, secureLlmGuide, ...guidesWork, ...guidesSchool, ...guidesControls, ...adoptionGuides, ...practicalReviewGuides, handoverGuide, vendorExitGuide];
+import { aiAccessGuide } from './ai-access-guide.mjs';
+import { aiCostGuide } from './ai-cost-guide.mjs';
+import { auditEvidenceGuide } from './audit-evidence-guide.mjs';
+import { aiOversightGuide } from './ai-oversight-guide.mjs';
+
+export const reviewGuides = [aiAccessGuide, aiCostGuide, auditEvidenceGuide, aiOversightGuide];
+export const guides = [...reviewGuides, marketEvidenceGuide, signupEvidenceGuide, secureLlmGuide, ...guidesWork, ...guidesSchool, ...guidesControls, ...adoptionGuides, ...practicalReviewGuides, handoverGuide, vendorExitGuide];
 export const legacyArticleSlugs = ['approve-before-sending','check-before-sharing','assistant-with-sources'];
 
 export const articleSlugs = [...legacyArticleSlugs, ...guides.map(guide => guide.slug)];
@@ -23,7 +29,7 @@ export const guideIndex = {
     browse: 'Browse all guides', navSummary: 'Workflow examples, classroom activities and AI governance guides.', topics: 'Browse by topic',
     work: 'Automating everyday work', school: 'Teaching AI and digital literacy', governance: 'AI governance and security',
     sources: 'Sources', byline: 'By SundAI', date: '19 November 2026', skip: 'Skip to content', home: 'Home',
-    services: {'services/secure-ai-automation/':'Secure AI automation for businesses','services/shopify-first-order/':'Shopify store setup and first order','services/compliance-ai-governance/':'AI governance reviews','services/private-ai-agents-rag/':'Private AI assistants for teams','courses/teachers/':'AI workshops for teachers','courses/youth/':'AI and online safety workshops for schools','courses/hospital/':'AI training for hospital educators'}
+    services: {'services/cloud-security/':'AI access and cloud security','services/secure-ai-automation/':'Secure AI automation for businesses','services/shopify-first-order/':'Shopify store setup and first order','services/compliance-ai-governance/':'AI governance reviews','services/private-ai-agents-rag/':'Private AI assistants for teams','courses/teachers/':'AI workshops for teachers','courses/youth/':'AI and online safety workshops for schools','courses/hospital/':'AI training for hospital educators'}
   },
   he: {
     title: 'מדריכי בינה מלאכותית לעסקים ולבתי ספר',
@@ -31,7 +37,7 @@ export const guideIndex = {
     browse: 'לכל המדריכים', navSummary: 'דוגמאות לאוטומציה, פעילויות לכיתה ומדריכים לממשל AI.', topics: 'בחירת נושא',
     work: 'אוטומציה של משימות בעבודה', school: 'הוראת AI ואוריינות דיגיטלית', governance: 'ממשל AI ואבטחת מידע',
     sources: 'מקורות', byline: 'מאת SundAI', date: '19 בנובמבר 2026', skip: 'דילוג לתוכן', home: 'דף הבית',
-    services: {'services/secure-ai-automation/':'אוטומציה מאובטחת לעסקים','services/shopify-first-order/':'ליווי בהקמת חנות Shopify עד להזמנה הראשונה','services/compliance-ai-governance/':'בדיקת ממשל AI לארגונים','services/private-ai-agents-rag/':'עוזרי AI פרטיים לצוותים','courses/teachers/':'סדנאות AI לצוותי הוראה','courses/youth/':'סדנאות AI ובטיחות ברשת לבתי ספר','courses/hospital/':'הדרכת AI למדריכים בבתי חולים'}
+    services: {'services/cloud-security/':'הרשאות למערכות AI ואבטחת ענן','services/secure-ai-automation/':'אוטומציה מאובטחת לעסקים','services/shopify-first-order/':'ליווי בהקמת חנות Shopify עד להזמנה הראשונה','services/compliance-ai-governance/':'בדיקת ממשל AI לארגונים','services/private-ai-agents-rag/':'עוזרי AI פרטיים לצוותים','courses/teachers/':'סדנאות AI לצוותי הוראה','courses/youth/':'סדנאות AI ובטיחות ברשת לבתי ספר','courses/hospital/':'הדרכת AI למדריכים בבתי חולים'}
   },
   sv: {
     title: 'Praktiska AI-guider för företag och skolor',
@@ -39,7 +45,7 @@ export const guideIndex = {
     browse: 'Se alla guider', navSummary: 'Arbetsflöden, lektionsupplägg och vägledning om AI-styrning.', topics: 'Välj ämne',
     work: 'Automatisering i arbetsvardagen', school: 'AI och källkritik i skolan', governance: 'AI-styrning och informationssäkerhet',
     sources: 'Källor', byline: 'Av SundAI', date: '19 november 2026', skip: 'Hoppa till innehållet', home: 'Startsidan',
-    services: {'services/secure-ai-automation/':'Säker AI-automatisering för företag','services/shopify-first-order/':'Starta Shopify-butik och ta emot första ordern','services/compliance-ai-governance/':'Granskning av AI-styrning','services/private-ai-agents-rag/':'Privata AI-assistenter för arbetsgrupper','courses/teachers/':'AI-fortbildning för lärare','courses/youth/':'AI och nätsäkerhet för skolor','courses/hospital/':'AI-utbildning för handledare på sjukhus'}
+    services: {'services/cloud-security/':'AI-behörigheter och molnsäkerhet','services/secure-ai-automation/':'Säker AI-automatisering för företag','services/shopify-first-order/':'Starta Shopify-butik och ta emot första ordern','services/compliance-ai-governance/':'Granskning av AI-styrning','services/private-ai-agents-rag/':'Privata AI-assistenter för arbetsgrupper','courses/teachers/':'AI-fortbildning för lärare','courses/youth/':'AI och nätsäkerhet för skolor','courses/hospital/':'AI-utbildning för handledare på sjukhus'}
   },
   da: {
     title: 'Praktiske AI-guides til virksomheder og skoler',
@@ -47,7 +53,7 @@ export const guideIndex = {
     browse: 'Se alle guides', navSummary: 'Arbejdsgange, undervisningsforløb og guides til AI-governance.', topics: 'Vælg emne',
     work: 'Automatisering i hverdagen', school: 'AI og kildekritik i skolen', governance: 'AI-governance og informationssikkerhed',
     sources: 'Kilder', byline: 'Af SundAI', date: '19. november 2026', skip: 'Gå til indholdet', home: 'Forsiden',
-    services: {'services/secure-ai-automation/':'Sikker AI-automatisering til virksomheder','services/shopify-first-order/':'Start en Shopify-butik, og modtag den første ordre','services/compliance-ai-governance/':'Gennemgang af AI-governance','services/private-ai-agents-rag/':'Private AI-assistenter til teams','courses/teachers/':'AI-kurser for lærere','courses/youth/':'AI og sikkerhed på nettet for skoler','courses/hospital/':'AI-kursus for oplæringsansvarlige på hospitaler'}
+    services: {'services/cloud-security/':'AI-adgang og cloudsikkerhed','services/secure-ai-automation/':'Sikker AI-automatisering til virksomheder','services/shopify-first-order/':'Start en Shopify-butik, og modtag den første ordre','services/compliance-ai-governance/':'Gennemgang af AI-governance','services/private-ai-agents-rag/':'Private AI-assistenter til teams','courses/teachers/':'AI-kurser for lærere','courses/youth/':'AI og sikkerhed på nettet for skoler','courses/hospital/':'AI-kursus for oplæringsansvarlige på hospitaler'}
   }
 };
 
