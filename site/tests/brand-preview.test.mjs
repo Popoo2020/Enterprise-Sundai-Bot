@@ -655,16 +655,16 @@ test('automation, workshops and editorial series stay localised and actionable',
     da: 'Kravene først. AI bagefter.'
   };
   const closing = {
-    en: "What would you like AI to do for you?",
-    he: "מה תרצו שה־AI יעשה בשבילכם?",
-    sv: "Vad vill ni att AI ska göra för er?",
-    da: "Hvad vil I gerne bruge AI til?"
+    en: "Is your AI secure and worth the cost?",
+    he: "האם ה־AI שלכם בטוח ומשתלם?",
+    sv: "Använder ni AI säkert och lönsamt?",
+    da: "Bruger I AI sikkert, og betaler det sig?"
   };
   const hint = {
-    en: "In 20 minutes, we’ll choose what to check first. No documents or client data needed.",
-    he: "בשיחה של 20 דקות נבחר מה לבדוק קודם. אין צורך לשתף מסמכים או פרטי לקוחות.",
-    sv: "På 20 minuter väljer vi vad vi ska granska först. Ni behöver inte dela dokument eller kunduppgifter.",
-    da: "På 20 minutter vælger vi, hvad vi skal gennemgå først. I behøver ikke dele dokumenter eller kundedata."
+    en: "In a free 20-minute call, we’ll choose one workflow and identify which risks and costs to check. No sensitive data needed.",
+    he: "בשיחת היכרות של 20 דקות נבחר יחד תהליך אחד ונבין אילו סיכונים ועלויות חשוב לבדוק. אין צורך לשתף מידע רגיש.",
+    sv: "På 20 minuter väljer vi ett arbetsflöde och går igenom vilka risker och kostnader vi bör granska. Ni behöver inte dela känsliga uppgifter.",
+    da: "På 20 minutter vælger vi én arbejdsgang og ser på, hvilke risici og udgifter vi bør undersøge. I behøver ikke dele følsomme oplysninger."
   };
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
@@ -697,7 +697,12 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.ok(hero.includes('<strong>' + opening[lang] + '</strong>'), lang+' identifies the audience');
     assert.ok(hero.indexOf('id="sd-hero-pills"') > hero.indexOf('class="fr-art"'), lang+' demo controls sit with the illustration');
     const sample = home.match(/<section [^>]*id="sample-report"[\s\S]*?<\/section>/)?.[0];
-    assert.equal(sample.match(/<h3>/g)?.length, 3, lang + ' three sample findings');
+    assert.equal(sample.match(/<h3\b/g)?.length, 3, lang + ' three sample findings');
+    assert.match(sample, /30\s*%/, lang + ' sample direct cost difference');
+    assert.match(sample, /3[.,]50/, lang + ' after review including tool cost');
+    const closingSection = home.match(/<section class="fr-close"[\s\S]*?<\/section>/)?.[0];
+    assert.deepEqual(hrefs(closingSection), ['organisations','schools'].map(topic =>
+      routeFor(lang,'intro-call')+'?topic='+topic+'&via=footer'), lang + ' business first, education still available');
     assert.ok(hrefs(sample).includes('#example-enquiries'), lang + ' report links to the workflow example');
     assert.ok(hrefs(sample).includes(trust[lang]+'#before-launch'), lang+' report links to project evidence');
     assert.ok(hrefs(sample).includes(routeFor(lang,'intro-call')+'?topic=organisations&via=service'),lang+' report links to consultation');

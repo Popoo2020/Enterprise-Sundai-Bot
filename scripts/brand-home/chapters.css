@@ -139,12 +139,20 @@
 .review-label{display:block;color:#244fc0;font-weight:600;font-size:.94rem;margin-bottom:13px}
 .review-sample h2{font-size:clamp(1.6rem,3vw,2.55rem);font-weight:600;letter-spacing:-.036em;text-wrap:balance;line-height:1.15}
 .review-sample h2:lang(he){letter-spacing:-.02em}
-.review-sample .review-intro{font-size:clamp(1.05rem,1.42vw,1.25rem);line-height:1.5;margin:12px 0 0;max-width:70ch}
-.review-findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,42px);margin-top:23px;border-top:1px solid #c5d1e9;padding-top:23px}
-.review-findings h3{font-size:1.15rem;margin-block-end:.38rem;line-height:1.25}
-.review-findings p{color:#3c485d;line-height:1.55;font-size:1rem;text-wrap:pretty}
-.review-sample .biz-links{margin-block-start:1.25rem}
-@media(max-width:800px){.review-findings{grid-template-columns:1fr}}
+.review-sample .review-intro{font-size:clamp(1.05rem,1.42vw,1.25rem);line-height:1.45;margin-block-start:.75rem;color:#006452;font-weight:600;text-wrap:pretty}
+.review-findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,42px);margin-block:1.25rem}
+.review-findings>div{display:flex;flex-direction:column;border-top:1px solid #c5d1e9;padding-block-start:1rem}
+.review-findings h3{font-size:1.1rem;line-height:1.25;text-wrap:balance;flex:1}
+.review-findings dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.75rem 0 0}
+.review-findings dt,.review-sample .review-basis{color:#3c485d;font-size:1rem;line-height:1.45;text-wrap:pretty}
+.review-findings dd{font-size:clamp(1.06rem,1.52vw,1.32rem);line-height:1.22;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:.2rem 0 0;text-wrap:balance}
+.review-findings dl>div:last-child dd{font-weight:600;color:#006452}
+.review-sample .biz-links{margin-block-start:.75rem}
+@media(max-width:800px){
+  .review-findings{grid-template-columns:1fr;gap:.875rem;margin-block:1rem}
+  .review-findings>div{padding-block-start:.8rem}
+  .review-findings dl{margin-block-start:.45rem}
+}
 .biz-grid .pc-service{min-height:0;padding:clamp(1rem,1.6vw,1.4rem);overflow-wrap:anywhere}
 .biz-grid h3{font-size:clamp(1.25rem,1.7vw,1.45rem);text-wrap:balance;line-height:1.14}
 .biz-grid .pc-service-icon{width:42px;height:42px;margin-bottom:1rem}
