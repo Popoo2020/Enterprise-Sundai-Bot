@@ -21,18 +21,18 @@ const copy = {
     savingsLink: "How one business cut onboarding and training costs by about 73%",
     background: "Projects & training",
     providerCall: "Plan a pre-launch access review",
-    team: "Our team", growth: "Founder-led · Multidisciplinary practice",
+    team: "Our team", growth: "Work directly with the founder",
     name: 'Eric Ariel Rimón', role: 'Founder of SundAI',
-    experience: "Over a decade building businesses and leading teams, combining hands-on cybersecurity, AI, and GRC (ISO, GDPR, EU AI Act) with a background in psychology and economics.",
-    lead: "I design <strong>secure systems people can use</strong> and check that they <strong>make financial sense over time</strong>.",
+    experience: "I’ve spent over a decade building businesses and leading teams. I look at each AI system as both a business owner and a cybersecurity specialist.",
+    lead: "I check <strong>how much time your team saves and which data your AI can access</strong>. I tailor the review to relevant ISO standards, GDPR and the EU AI Act.",
     result: "My Microsoft Sentinel prototype passed <strong>48 automated tests</strong>.",
     demo: "See 7 access tests",
     automation: "Automate quote preparation",
-    servicesTitle: "What do you get?", planner: "Plan a workflow",
+    servicesTitle: "How can we help your business?", planner: "Plan a workflow",
     services: [
-      ["Access and costs", "We check which files your AI can read, which actions need approval and how long your team spends reviewing each reply.", "A short report with priorities"],
-      ["Fixes and retesting", "We work with your team to make the access changes you approve. Then we repeat the tests and document what changed.", "Evidence for a client or ISO audit"],
-      ["Monthly oversight", "We track permission changes, recurring errors and cost per enquiry. We check whether the changes actually saved you money.", "Actions for next month"]
+      ["AI security and cost review", "We check which data your AI can access, what each task costs and whether you save time once corrections are included.", "A report showing what to fix first"],
+      ["Fixes and audit preparation", "We help your team adjust permissions, set rules for AI use and retest the changes. We document the agreed checks for your ISO audit.", "Test results and audit evidence"],
+      ["Ongoing AI oversight", "Each month we review changes in access, recurring errors and avoidable costs. We check whether the fixes worked.", "A monthly report with next steps"]
     ],
     call: "Free 20-min call · No obligation",
     partner: "For IT providers"
@@ -45,18 +45,18 @@ const copy = {
     savingsLink: "איך עסק אחד חסך כ־73% בעלויות הקליטה והחפיפה",
     background: "פרויקטים והכשרות",
     providerCall: "לבדיקת הרשאות לפני השקה",
-    team: "הצוות שלנו", growth: "משרד בוטיק לאוטומציה מאובטחת ולהדרכות AI",
+    team: "הצוות שלנו", growth: "משרד בוטיק לאבטחת AI ובקרת עלויות",
     name: profileCopy.he.name, role: 'מייסד SundAI',
-    experience: "כבר יותר מעשור אני מקים עסקים ומנהל צוותים. ב־SundAI אני מלווה אתכם אישית, מהפגישה עם ההנהלה ועד להדרכת הצוות שעובד עם המערכת.",
-    lead: "נבדוק <strong>מי רשאי לראות כל מסמך</strong> ומי מאשר שליחה ללקוח. נתאים את הבדיקות לדרישות הרלוונטיות לכם לפי תקני <bdi>ISO</bdi>, ה־<bdi>GDPR</bdi> וה־<bdi>EU AI Act</bdi>.",
+    experience: "כבר יותר מעשור אני מקים עסקים ומנהל צוותים. היום אני בוחן כל מערכת <bdi>AI</bdi> גם כמנהל עסק וגם כאיש אבטחת מידע.",
+    lead: "אני בודק <strong>כמה זמן הצוות שלכם חוסך ולאיזה מידע יש למערכת גישה</strong>. את הבדיקות אני מתאים לדרישות הרלוונטיות לכם לפי תקני <bdi>ISO</bdi>, ה־<bdi>GDPR</bdi> וה־<bdi>EU AI Act</bdi>.",
     result: "אב־הטיפוס שלי ב־<bdi>Microsoft Sentinel</bdi> עבר <strong>48 בדיקות אוטומטיות</strong>.",
     demo: "לשבע בדיקות ההרשאה",
     automation: "לאוטומציה של הצעות מחיר",
-    servicesTitle: "מה תקבלו מאיתנו?", planner: "לתכנון תהליך עבודה (באנגלית)",
+    servicesTitle: "איך אנחנו עוזרים לעסק שלכם?", planner: "לתכנון תהליך עבודה (באנגלית)",
     services: [
-      ["בדיקת גישה ועלויות", "נבדוק לאילו קבצים יש גישה, אילו פעולות דורשות אישור וכמה זמן הצוות משקיע בבדיקת כל תשובה.", "דוח קצר עם סדר עדיפויות"],
-      ["תיקון ובדיקה חוזרת", "באישורכם נצמצם הרשאות מיותרות. נבדוק שוב שהצוות עדיין רואה את המידע הדרוש לו ונתעד את התוצאה.", "תיעוד ללקוח או למבדק ISO"],
-      ["בקרה חודשית", "נעקוב אחר שינויים בגישה, טעויות חוזרות ועלות הטיפול בכל פנייה. נבדוק אם השינויים שעשינו באמת חסכו כסף.", "המלצות לחודש הבא"]
+      ["בדיקת אבטחה וכדאיות", "נבדוק לאיזה מידע ה־AI שלכם יכול לגשת, כמה עולה כל משימה והאם הצוות חוסך זמן גם אחרי תיקונים.", "דוח עם המלצות לפי סדר עדיפויות"],
+      ["תיקון ליקויים והכנה למבדק", "נעזור לצוות לתקן הרשאות, נגדיר כללי שימוש ונבדוק שהתיקונים עובדים. נכין תיעוד למבדק ISO לפי ההיקף שסיכמנו.", "תוצאות בדיקה ותיעוד מסודר"],
+      ["ניהול AI ובקרה שוטפת", "נבדוק מדי חודש שינויים בהרשאות, טעויות חוזרות והוצאות מיותרות. נבחן גם את תוצאות התיקונים.", "תמונת מצב חודשית והמלצות להמשך"]
     ],
     call: "שיחת היכרות · 20 דקות חינם וללא התחייבות",
     partner: "לספקי IT"
@@ -69,18 +69,18 @@ const copy = {
     savingsLink: "Så sänkte ett företag kostnaderna för introduktion och upplärning med cirka 73 %",
     background: "Projekt och utbildning",
     providerCall: "Planera en behörighetskontroll",
-    team: "Vårt team", growth: "Grundarledd · Tvärvetenskaplig expertis",
+    team: "Vårt team", growth: "Direktkontakt med grundaren",
     name: 'Eric Ariel Rimón', role: 'Grundare av SundAI',
-    experience: "Över ett decennium av att bygga företag och leda team, i kombination med praktisk erfarenhet av cybersäkerhet, AI, GRC (ISO, GDPR, EU AI Act) samt psykologi och ekonomi.",
-    lead: "Jag bygger <strong>säkra system som är lätta att använda</strong> och som <strong>lönar sig på sikt</strong>.",
+    experience: "Jag har byggt företag och lett team i över tio år. Jag granskar varje AI-system både som företagare och som specialist på cybersäkerhet.",
+    lead: "Jag undersöker <strong>hur mycket tid ni sparar och vilka uppgifter er AI kan läsa</strong>. Jag anpassar granskningen efter relevanta ISO-standarder, GDPR och EU AI Act.",
     result: "Min Microsoft Sentinel-prototyp klarade <strong>48 automatiserade tester</strong>.",
     demo: "Se 7 behörighetstester",
     automation: "Automatisera offertarbetet",
-    servicesTitle: "Vad får ni?", planner: "Planera ett arbetsflöde",
+    servicesTitle: "Hur kan vi hjälpa ert företag?", planner: "Planera ett arbetsflöde",
     services: [
-      ["Åtkomst och kostnader", "Vi granskar vilka filer AI-verktyget får läsa, vad som kräver godkännande och hur lång tid det tar att kontrollera varje svar.", "Kort rapport med prioriteringar"],
-      ["Åtgärder och nya tester", "Vi ändrar behörigheterna tillsammans med ert team när ni har godkänt ändringarna. Sedan testar vi igen och dokumenterar resultatet.", "Underlag för kunden eller en ISO-revision"],
-      ["Månadsvis uppföljning", "Vi följer upp ändrade behörigheter, återkommande fel och kostnaden per ärende. Vi kontrollerar om ändringarna faktiskt har sparat pengar.", "Förslag för nästa månad"]
+      ["Säkerhet och lönsamhet", "Vi granskar vilka data er AI kan läsa, vad varje ärende kostar och om ni sparar tid även när ni räknar in rättelser.", "En rapport med prioriterade åtgärder"],
+      ["Åtgärder inför revision", "Vi hjälper er att justera behörigheter, sätta regler för AI och testa igen. Vi dokumenterar de kontroller vi enats om inför ISO-revisionen.", "Testresultat och revisionsunderlag"],
+      ["Löpande AI-styrning", "Varje månad granskar vi ändrade behörigheter, återkommande fel och onödiga kostnader. Vi följer upp om åtgärderna fungerat.", "En månadsrapport med nästa steg"]
     ],
     call: "Gratis samtal · 20 min utan förpliktelser",
     partner: "För it-leverantörer"
@@ -93,18 +93,18 @@ const copy = {
     savingsLink: "Sådan sænkede en virksomhed udgifterne til introduktion og oplæring med ca. 73 %",
     background: "Projekter og kurser",
     providerCall: "Planlæg en adgangskontrol",
-    team: "Vores team", growth: "Stifterledet · Tværfaglig ekspertise",
+    team: "Vores team", growth: "Direkte kontakt med stifteren",
     name: 'Eric Ariel Rimón', role: 'Stifter af SundAI',
-    experience: "Over et årti med at opbygge virksomheder og lede teams, kombineret med praktisk erfaring i cybersikkerhed, AI, GRC (ISO, GDPR, EU AI Act) samt psykologi og økonomi.",
-    lead: "Jeg bygger <strong>sikre system, der er lette at bruge</strong> og <strong>betaler sig på sigt</strong>.",
+    experience: "Jeg har startet virksomheder og ledet teams i over ti år. Jeg ser på hvert AI-system både som virksomhedsejer og som specialist i cybersikkerhed.",
+    lead: "Jeg undersøger, <strong>hvor meget tid I sparer, og hvilke data jeres AI kan læse</strong>. Jeg tilpasser gennemgangen til relevante ISO-standarder, GDPR og EU AI Act.",
     result: "Min Microsoft Sentinel-prototype bestod <strong>48 automatiserede tests</strong>.",
     demo: "Se 7 adgangstest",
     automation: "Automatisér tilbudsarbejdet",
-    servicesTitle: "Hvad får I?", planner: "Planlæg en arbejdsgang",
+    servicesTitle: "Hvordan kan vi hjælpe jeres virksomhed?", planner: "Planlæg en arbejdsgang",
     services: [
-      ["Adgang og udgifter", "Vi undersøger, hvilke filer AI må læse, hvad der kræver godkendelse, og hvor lang tid det tager at kontrollere hvert svar.", "Kort rapport med prioriteter"],
-      ["Rettelser og ny test", "Vi ændrer adgangsrettigheder sammen med jeres team, når I har godkendt ændringerne. Derefter tester vi igen og dokumenterer resultatet.", "Dokumentation til kunden eller en ISO-audit"],
-      ["Månedlig opfølgning", "Vi følger ændringer i adgang, tilbagevendende fejl og udgifter pr. henvendelse. Vi undersøger, om ændringerne faktisk har sparet jer penge.", "Forslag til næste måned"]
+      ["Sikkerhed og økonomi", "Vi tjekker, hvilke data jeres AI kan læse, hvad hver opgave koster, og om I sparer tid, når I tæller rettelser med.", "En rapport med prioriterede tiltag"],
+      ["Rettelser før audit", "Vi hjælper jer med at justere adgange, aftale regler for AI og teste igen. Vi dokumenterer de aftalte kontroller til jeres ISO-audit.", "Testresultater og dokumentation"],
+      ["Løbende AI-styring", "Hver måned gennemgår vi ændrede adgangsrettigheder, gentagne fejl og unødige udgifter. Vi undersøger, om rettelserne har virket.", "En månedsrapport med næste skridt"]
     ],
     call: "Gratis og uforpligtende samtale · 20 min.",
     partner: "For it-leverandører"
@@ -185,8 +185,14 @@ export function businessSection(locale, base, providerArt) {
           <span class="review-label">${report.demo}</span>
           <h2 id="sample-title">${report.question}</h2>
           <p class="review-intro">${report.summary}</p>
-          <div class="review-findings">${report.parts.map(([title, body]) =>
-            `<div><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>
+          <div class="review-findings">${report.parts.map(([title, before, after]) =>
+            `<div><h3>${title}</h3>
+              <dl>
+                <div><dt>${report.before}</dt><dd>${before}</dd></div>
+                <div><dt>${report.after}</dt><dd>${after}</dd></div>
+              </dl>
+            </div>`).join('')}</div>
+          <p class="review-basis">${report.basis}</p>
           <div class="biz-links">
             <a href="${callUrl(locale,'organisations','service')}">${c.call}</a>
             <a href="#example-enquiries">${report.workflow}</a>

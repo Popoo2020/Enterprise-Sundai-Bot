@@ -14,7 +14,8 @@ const locales = {
     guides:'Free guides', guidesSub:'Practical resources you can use before a project.', trust:'Evidence & trust', trustSub:'Inspect the work, the platform choices and the methods.',
     about:'About SundAI', aboutSub:'Meet the people behind the training and project work.', menu:'Menu', language:'Language', pilot:'School pilot', talk:'Talk to us', nav:'Main navigation',
     studentEg:'The student project', studentLine:'Which offer really costs less?', studentLink:'See the school programmes', orgEg:'From our work', orgLine:'Can AI close a security incident?',orgLink:'See the Sentinel example',
-    footerH: "What would you like AI to do for you?", footerP: "In 20 minutes, we’ll choose what to check first. No documents or client data needed.",
+    footerH: "Is your AI secure and worth the cost?", footerP: "In a free 20-minute call, we’ll choose one workflow and identify which risks and costs to check. No sensitive data needed.",
+    footerCall: "Book a free call", footerWorkflow: "Discuss one AI workflow with Eric.",
     schoolLong:'A pilot for my school',orgLong:'A call about my organisation',pilotSub:'90 minutes with one group.',callSub:'A free 20-minute fit call.', privacy:'Privacy',terms:'Terms',a11y:'Accessibility',toTop:'Back to top',four:'All courses', legalName:'Operated by RIIMON HOLDINGS LTD', begin:'Skip to navigation destination'
   },
   he: {
@@ -26,7 +27,8 @@ const locales = {
     guides:'מדריכים ללא תשלום',guidesSub:'חומרי עבודה שאפשר להיעזר בהם כבר לפני תחילת הפרויקט.',trust:'ניסיון ושיטות עבודה',trustSub:'הכירו את הפרויקטים, הכלים ושיטות הבדיקה שלנו.',
     about:'אודות SundAI (באנגלית)',aboutSub:'הכירו את מי שמוביל את ההדרכות והפרויקטים.',menu:'תפריט',language:'שפה',pilot:'פיילוט לבית ספר',talk:'שיחת היכרות',nav:'ניווט ראשי',
     studentEg:'פרויקט התלמידים',studentLine:'איזו הצעה באמת זולה יותר?',studentLink:'למסלולי בתי הספר',orgEg:'מהעבודה שלנו',orgLine:'האם AI יכול לסגור אירוע אבטחה?',orgLink:'לדוגמה של Microsoft Sentinel',
-    footerH: "מה תרצו שה־AI יעשה בשבילכם?", footerP: "בשיחה של 20 דקות נבחר מה לבדוק קודם. אין צורך לשתף מסמכים או פרטי לקוחות.",
+    footerH: "האם ה־AI שלכם בטוח ומשתלם?", footerP: "בשיחת היכרות של 20 דקות נבחר יחד תהליך אחד ונבין אילו סיכונים ועלויות חשוב לבדוק. אין צורך לשתף מידע רגיש.",
+    footerCall: "לתיאום שיחת היכרות חינם", footerWorkflow: "שיחה עם אריק על תהליך אחד בעסק שלכם.",
     schoolLong:'פיילוט לבית הספר שלנו',orgLong:'שיחת היכרות לארגון שלנו',pilotSub:'90 דקות עם קבוצה אחת.',callSub:'20 דקות, ללא תשלום.',privacy:'פרטיות',terms:'תנאי שימוש',a11y:'נגישות',toTop:'חזרה לראש העמוד',four:'לכל הקורסים',legalName:'מופעל על ידי RIIMON HOLDINGS LTD',begin:'דלגו ליעד בתפריט'
   },
   sv: {
@@ -38,7 +40,8 @@ const locales = {
     guides:'Kostnadsfria guider',guidesSub:'Praktiska underlag som ni kan använda redan före projektstart.',trust:'Erfarenhet och arbetssätt',trustSub:'Ta del av våra exempel, verktygsval och metoder.',
     about:'Om SundAI',aboutSub:'Möt personerna bakom utbildningarna och projekten.',menu:'Meny',language:'Språk',pilot:'Skolpilot',talk:'Kontakta oss',nav:'Huvudmeny',
     studentEg:'Elevprojektet',studentLine:'Vilket erbjudande är egentligen billigast?',studentLink:'Utforska skolprogrammen',orgEg:'Från våra uppdrag',orgLine:'Kan AI avsluta en säkerhetsincident?',orgLink:'Se exemplet med Microsoft Sentinel',
-    footerH: "Vad vill ni att AI ska göra för er?", footerP: "På 20 minuter väljer vi vad vi ska granska först. Ni behöver inte dela dokument eller kunduppgifter.",
+    footerH: "Använder ni AI säkert och lönsamt?", footerP: "På 20 minuter väljer vi ett arbetsflöde och går igenom vilka risker och kostnader vi bör granska. Ni behöver inte dela känsliga uppgifter.",
+    footerCall: "Boka ett gratis samtal", footerWorkflow: "Prata med Eric om ett arbetsflöde hos er.",
     schoolLong:'En pilot för min skola',orgLong:'Ett samtal för min organisation',pilotSub:'90 minuter med en grupp.',callSub:'Ett kostnadsfritt samtal på 20 minuter.',privacy:'Integritet',terms:'Villkor',a11y:'Tillgänglighet',toTop:'Till sidans början',four:'Alla kurser',legalName:'Drivs av RIIMON HOLDINGS LTD',begin:'Hoppa till menyval'
   },
   da: {
@@ -50,7 +53,8 @@ const locales = {
     guides:'Gratis vejledninger',guidesSub:'Praktisk materiale, I kan bruge allerede før et projekt.',trust:'Erfaring og metoder',trustSub:'Læs om vores projekter, værktøjer og arbejdsmetoder.',
     about:'Om SundAI',aboutSub:'Mød folkene bag undervisningen og projekterne.',menu:'Menu',language:'Sprog',pilot:'Skolepilot',talk:'Kontakt os',nav:'Hovedmenu',
     studentEg:'Elevprojektet',studentLine:'Hvilket tilbud er faktisk billigst?',studentLink:'Se skoleforløbene',orgEg:'Fra vores projekter',orgLine:'Må AI lukke en sikkerhedssag?',orgLink:'Se eksemplet med Microsoft Sentinel',
-    footerH: "Hvad vil I gerne bruge AI til?", footerP: "På 20 minutter vælger vi, hvad vi skal gennemgå først. I behøver ikke dele dokumenter eller kundedata.",
+    footerH: "Bruger I AI sikkert, og betaler det sig?", footerP: "På 20 minutter vælger vi én arbejdsgang og ser på, hvilke risici og udgifter vi bør undersøge. I behøver ikke dele følsomme oplysninger.",
+    footerCall: "Book en gratis samtale", footerWorkflow: "Tal med Eric om en arbejdsgang hos jer.",
     schoolLong:'Et pilotforløb til min skole',orgLong:'En samtale for min organisation',pilotSub:'90 minutter med én gruppe.',callSub:'En gratis samtale på 20 minutter.',privacy:'Privatliv',terms:'Vilkår',a11y:'Tilgængelighed',toTop:'Til toppen',four:'Alle kurser',legalName:'Drives af RIIMON HOLDINGS LTD',begin:'Gå til menupunkt'
   }
 };
@@ -111,9 +115,11 @@ export function renderFooter(locale='en',options={}){
     ? {...callCopy[locale], title: w.footerH, footer: w.footerP}
     : callCopy[locale];
   const choice=(topic,title,sub)=>'<a class="fr-contact-choice" href="'+callUrl(locale,topic,'footer')+'"><span><strong>'+title+'</strong><small>'+sub+'</small></span>'+callArrow+'</a>';
-  const choices=d.topic==='general'
-    ? choice('schools',c.school,c.schoolLine)+choice('organisations',c.org,c.orgLine)
-    : choice(d.topic,c.cta,c.footnote);
+  const choices = options.homeClosingCopy
+    ? choice('organisations',w.footerCall,w.footerWorkflow) + choice('schools',c.school,c.schoolLine)
+    : d.topic === 'general'
+      ? choice('schools',c.school,c.schoolLine) + choice('organisations',c.org,c.orgLine)
+      : choice(d.topic,c.cta,c.footnote);
   const description=d.topic==='general'?c.footer:c.outcomes[topicKeys.indexOf(d.topic)];
   const section=d.booking || options.showClose===false ? '' :'<section class="fr-close" id="intro-conversation"><div class="fr-close-inner"><div><h2>'+c.title+'</h2><p>'+description+'</p></div><div class="fr-choices">'+choices+'</div></div></section>';
   return '<footer class="fr-footer">'+section+'<div class="fr-base">'+renderFrameworkStrip(d.lang)+'<div class="fr-base-row"><a class="fr-brand" href="'+d.base+'" aria-label="SundAI"><img src="/assets/sundai-wordmark-dark.svg" alt="SundAI" width="500" height="117"></a><div class="fr-footer-nav"><a href="'+d.local('schools')+'">'+w.courses+'</a><a href="'+d.local('organisations')+'">'+w.org+'</a><a href="'+d.local('courses')+'">'+w.four+'</a><a href="'+d.local('examples')+'">'+w.work+'</a><a href="'+d.live('about')+'">'+w.about+'</a></div><a class="fr-back" href="#fr-top">'+w.toTop+' ↑</a></div><div class="fr-legal"><span>© 2026 SundAI · '+w.legalName+'</span><div><a href="'+d.live('privacy')+'">'+w.privacy+'</a><a href="'+d.live('terms')+'">'+w.terms+'</a><a href="'+d.live('access')+'">'+w.a11y+'</a></div></div></div></footer>';
