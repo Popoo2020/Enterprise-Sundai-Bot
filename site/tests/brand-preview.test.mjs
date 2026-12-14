@@ -560,7 +560,8 @@ test('public pages use localized trust links and publish discoverable guides and
       const route = routeFor(lang,'read',slug);
       assert.ok(articleSlugs.includes(slug) && hrefs(home).includes(route) && hrefs(hubHtml).includes(route), route + ' homepage and library links');
     }
-    for (const guide of guides) {
+    for (const record of guides) {
+      const guide = {...record, ...record.text[lang]};
       const route = routeFor(lang,'read',guide.slug);
       const url = canonical(route);
       const html = await publicPage(route);
@@ -593,6 +594,28 @@ test('public pages use localized trust links and publish discoverable guides and
         assert.match(html,/id="work-tool"/);
         assert.ok(html.includes('/assets/brand-home/editorial-tools.js'),route);
         assert.ok(hrefs(main(html)).includes(routeFor(lang,'intro-call')+'?topic=secure-ai-automation&via='+guide.slug),route);
+      }
+      const staffing = 'ai-headcount-savings-realised-value';
+      const approval = 'secure-ai-adoption-team-handoffs';
+      if (lang !== 'da' && [staffing, approval].includes(guide.slug)) {
+        assert.equal(article.datePublished, '2026-11-25', route);
+        assert.equal(article.dateModified, '2026-12-14', route);
+        assert.ok(hrefs(hubHtml).includes(route+'#decision-aid'), route+' missing library shortcut');
+        assert.ok(hrefs(main(html)).includes('#decision-aid'), route+' missing article shortcut');
+        assert.ok(hrefs(main(html)).includes(routeFor(lang,'read',guide.slug === staffing ? approval : staffing)), route+' companion');
+        assert.match(main(html), /id="decision-aid"/);
+        assert.ok(html.includes('/assets/brand-home/decision-aids.css'), route);
+        assert.equal(html.includes('/assets/brand-home/decision-aids.js'), guide.slug === staffing, route);
+        if (guide.slug === staffing) {
+          assert.equal(main(html).match(/type="range"/g)?.length, 2, route);
+          assert.match(main(html), /data-figure="months">20</, route);
+          assert.match(main(html), /data-figure="threshold">67</, route);
+        } else {
+          assert.equal(main(html).match(/<details>/g)?.length, 3, route);
+          for (const term of ['GDPR', 'NIS2', '2027', '2028']) assert.ok(main(html).includes(term), route+' '+term);
+        }
+      } else {
+        assert.ok(!html.includes('/assets/brand-home/decision-aids.'), route+' unexpected decision aid');
       }
       if (guide.modified) {
         assert.equal(article.dateModified, guide.modified, route);
@@ -728,7 +751,7 @@ test('automation, workshops and editorial series stay localised and actionable',
       const guide=guides.find(item=>item.slug===slug);
       assert.equal(guide.text[lang].sections.length,5);
       assert.ok(guide.text[lang].exercise);
-      for(const source of guide.sources) assert.ok(hrefs(main(article)).includes(source.url),route+' source '+source.url);
+      for(const source of (guide.text[lang].sources ?? guide.sources)) assert.ok(hrefs(main(article)).includes(source.url),route+' source '+source.url);
     }
   }
 });

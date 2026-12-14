@@ -1,3 +1,4 @@
+import { approvalSlug as handoffGuide, renderDecisionAid } from './decision-aids.mjs';
 import { reviewCopy } from './review-copy.mjs';
 import { trustPaths } from './framework-strip.mjs';
 import { searchCopy } from './search-copy.mjs';
@@ -44,7 +45,6 @@ function literacyQuestion(lang) {
 }
 
 const releaseGuide = 'secure-ai-adoption-release-gates';
-const handoffGuide = 'secure-ai-adoption-team-handoffs';
 const editorialCopy = {
   en: {
     feature: 'Who can stop an AI-generated quote?',
@@ -110,7 +110,7 @@ export function articlesFor(lang) {
     };
   });
   const added = guides.map(({slug, category, related, sources, sectionSources, text, modified, published = '2026-11-19'}) => ({
-    slug, category, related, sources, sectionSources, ...text[lang], published, modified
+    slug, category, related, sources, sectionSources, published, modified, ...text[lang]
   }));
   return [...added.sort((a,b) => b.published.localeCompare(a.published)), ...existing];
 }
@@ -144,7 +144,7 @@ function readingPage(lang, title, description, options, main, toolAssets = false
   const head = blogShell
     ? '<link rel="stylesheet" href="/assets/brand-home/blog.css"><!--blog:head--><title>SundAI Blog</title><!--blog:end-->'
     : `<meta name="robots" content="noindex,nofollow"><title>${escape(title)} | SundAI</title><meta name="description" content="${escape(description)}">`;
-  return `<!doctype html><html lang="${lang}" dir="${lang === 'he' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" href="/assets/favicon.svg">${css}${toolFiles}<script defer src="/assets/brand-home/frame.js"></script></head><body><a class="fr-skip" href="#main">${guideIndex[lang].skip}</a>${renderHeader(lang,options)}${main}${renderFooter(lang,options)}</body></html>`;
+  return `<!doctype html><html lang="${lang}" dir="${lang === 'he' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" href="/assets/favicon.svg">${css}${toolFiles}${options.aidAssets ?? ''}<script defer src="/assets/brand-home/frame.js"></script></head><body><a class="fr-skip" href="#main">${guideIndex[lang].skip}</a>${renderHeader(lang,options)}${main}${renderFooter(lang,options)}</body></html>`;
 }
 
 export function renderBlogShell() {
@@ -188,6 +188,7 @@ export function renderArticle(lang, slug) {
   const c = guideIndex[lang];
   const relatedGuides = articles.filter(item => item.category === a.category);
   const tool = renderEditorialTool(lang, slug);
+  const aid = renderDecisionAid(lang, slug);
   const companion = slug === marketEvidenceGuide.slug ? signupEvidenceGuide : marketEvidenceGuide;
   const next = tool ? articles.find(item => item.slug === companion.slug) : relatedGuides[(relatedGuides.indexOf(a) + 1) % relatedGuides.length];
   const actions = slug === marketEvidenceGuide.slug ? editorialActions[lang].market : editorialActions[lang].signup;
@@ -227,15 +228,18 @@ export function renderArticle(lang, slug) {
   let evidenceLink = '';
   if (slug === releaseGuide) evidenceLink = `<a href="${trustPaths[lang]}#before-launch">${editorialCopy[lang].trust}</a>`;
   if (slug === handoffGuide) evidenceLink = `<a href="${articleUrl(lang,'verify-deepfake-video-in-class')}">${editorialCopy[lang].classroom}</a>`;
+  const paired = aid && articles.find(item => item.slug === aid.companion);
+  const pairedLink = paired && paired !== next
+    ? `<a href="${articleUrl(lang, paired.slug)}">${escape(paired.title)}</a>` : '';
   const shopifyLink = slug === marketEvidenceGuide.slug
     ? `<a href="${base(lang)}services/shopify-first-order/">${shopifyServiceLabel[lang]}</a>` : '';
   const action = tool ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'secure-ai-automation',slug)}">${escape(actions[1])}</a></p>` : '';
   const main = `<main id="main" class="kn-reading"><article>
     <a class="kn-back" href="${hubUrl(lang)}">${c.browse}</a>
-    <header><h1>${escape(a.title)}</h1>${byline}<p class="kn-lead">${escape(a.intro ?? a.summary)}</p>${tool ? '<a class="kn-work-jump" href="#work-tool">'+escape(actions[0])+'</a>' : ''}</header>
-    ${body}${consultation}${tool}<aside><h2>${knowledge[lang].apply}</h2><p>${escape(a.exercise)}</p>${action}</aside>
+    <header><h1>${escape(a.title)}</h1>${byline}<p class="kn-lead">${escape(a.intro ?? a.summary)}</p>${aid?.jump ?? ''}${tool ? '<a class="kn-work-jump" href="#work-tool">'+escape(actions[0])+'</a>' : ''}</header>
+    ${body}${aid?.content ?? ''}${consultation}${tool}<aside><h2>${knowledge[lang].apply}</h2><p>${escape(a.exercise)}</p>${action}</aside>
     <section class="kn-sources"><h2>${c.sources}</h2><${sourceList}>${sources}</${sourceList}></section>
-    <nav aria-label="${knowledge[lang].further}"><h2>${knowledge[lang].further}</h2><a href="${base(lang) + a.related}${slug === 'monthly-ai-review' ? '#monthly-review' : ''}">${c.services[a.related]}</a>${shopifyLink}${evidenceLink}<a href="${articleUrl(lang, next.slug)}">${escape(next.title)}</a></nav>
+    <nav aria-label="${knowledge[lang].further}"><h2>${knowledge[lang].further}</h2><a href="${base(lang) + a.related}${slug === 'monthly-ai-review' ? '#monthly-review' : ''}">${c.services[a.related]}</a>${shopifyLink}${pairedLink}${evidenceLink}<a href="${articleUrl(lang, next.slug)}">${escape(next.title)}</a></nav>
   </article></main>`;
-  return readingPage(lang, a.title, a.summary, {innerPage:true, article:slug}, main, Boolean(tool));
+  return readingPage(lang, a.title, a.summary, {innerPage:true, article:slug, aidAssets:aid?.assets}, main, Boolean(tool));
 }
