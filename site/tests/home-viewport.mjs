@@ -294,6 +294,62 @@ async function probe() {
   for (const width of [320, 390, 768, 801, 1024, 1440]) {
     await Promise.all(['en','he','sv','da'].map(lang => visit(lang, width)));
   }
+  async function visitGuide(lang, width, slug) {
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = 844;
+    frame.src = (lang === 'en' ? '/' : '/' + lang + '/') + 'read/' + slug + '/#decision-aid';
+    const loaded = new Promise(resolve => { frame.onload = resolve; });
+    document.body.append(frame);
+    try {
+      await loaded;
+      const doc = frame.contentDocument;
+      await doc.fonts.ready;
+      const panel = doc.getElementById('decision-aid');
+      const check = (ok, message) => { if (!ok) throw Error(message); };
+      check(doc.documentElement.lang === lang && doc.dir === (lang === 'he' ? 'rtl' : 'ltr'), 'locale or text direction');
+      check(panel && panel.offsetWidth && panel.scrollWidth <= panel.clientWidth + 1, 'missing or overflowing decision aid');
+      if (slug === 'ai-headcount-savings-realised-value') {
+        const spend = doc.getElementById('kn-spend');
+        const hours = doc.getElementById('kn-hours');
+        const months = panel.querySelector('[data-figure="months"]');
+        const net = panel.querySelector('[data-figure="net"]');
+        const update = (control, value) => {
+          control.value = value;
+          control.dispatchEvent(new frame.contentWindow.Event('input', {bubbles:true}));
+        };
+        check(!spend.disabled && !hours.disabled && months.textContent === '20', 'initial payback');
+        update(spend, 2000);
+        check(panel.dataset.balance === 'loss' && net.textContent.includes('200') && months.textContent === panel.dataset.never, 'higher model bill');
+        update(spend, 1800);
+        check(panel.dataset.balance === 'even' && months.textContent === panel.dataset.never, 'zero margin');
+        update(hours, 100);
+        check(panel.dataset.balance === 'gain' && months.textContent === '7', 'hours saved');
+        update(spend, 3000);
+        check(!panel.querySelector('.kn-aid-limit').hidden, 'unreachable break-even warning');
+        panel.querySelector('button').click();
+        check(months.textContent === '20' && net.textContent.includes('300') && panel.querySelector('.kn-aid-limit').hidden, 'reset');
+      } else {
+        const choices = panel.querySelectorAll('summary');
+        check(choices.length === 3, 'refund options');
+        for (const choice of choices) {
+          choice.click();
+          check(choice.parentNode.open && choice.nextElementSibling.offsetHeight, 'refund explanation');
+        }
+      }
+      check(doc.documentElement.scrollWidth <= frame.contentWindow.innerWidth + 1, 'horizontal overflow');
+      passed++;
+    } catch (error) {
+      failures.push(slug + ' ' + lang + '@' + width + ' ' + error.message);
+    } finally {
+      frame.remove();
+    }
+  }
+  for (const width of [375, 1280]) {
+    for (const slug of ['ai-headcount-savings-realised-value', 'secure-ai-adoption-team-handoffs']) {
+      await Promise.all(['en','he','sv'].map(lang => visitGuide(lang, width, slug)));
+    }
+  }
   document.querySelector('output').textContent = failures.length ? failures.join(' | ') : 'passed ' + passed;
 }
 
@@ -311,7 +367,7 @@ export async function checkHomeViewports(target, t) {
       res.writeHead(200, {'Content-Type':mime.html});
       return res.end('<!doctype html><body><output>incomplete</output><script>(' + probe + ')()</script>');
     }
-    if (!/^\/(?:[a-z]{2}\/|(?:assets|brand)\/[\w./-]+)?$/.test(route)) return res.writeHead(404).end();
+    if (!/^\/(?:[a-z]{2}\/|(?:(?:he|sv)\/)?read\/(?:ai-headcount-savings-realised-value|secure-ai-adoption-team-handoffs)\/|(?:assets|brand)\/[\w./-]+)?$/.test(route)) return res.writeHead(404).end();
     const file = route.endsWith('/') ? route + 'index.html' : route;
     try {
       const bytes = await readFile(path.join(target, file));
@@ -325,8 +381,8 @@ export async function checkHomeViewports(target, t) {
       '--force-prefers-reduced-motion', '--user-data-dir=' + profile, '--virtual-time-budget=30000', '--dump-dom',
       'http://127.0.0.1:' + server.address().port + '/probe'], {timeout:90000, maxBuffer:2**20});
     const result = stdout.match(/<output>([^<]*)<\/output>/)?.[1];
-    assert.equal(result, 'passed 24', result || 'Missing browser test output');
-    t.diagnostic('Chrome passed 24 layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the interactive quote report, compact hero, course filters, pilot, team introduction, founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
+    assert.equal(result, 'passed 36', result || 'Missing browser test output');
+    t.diagnostic('Chrome passed 12 guide layouts and interactions at 375 and 1280px and 24 homepage layouts across EN, HE, SV and DA at 320, 390, 768, 801, 1024 and 1440px, including the interactive quote report, compact hero, course filters, pilot, team introduction, founder evidence, collapsed and expanded access tests, mobile labels, project examples and language menus.');
   } finally {
     server.close();
     server.closeAllConnections();

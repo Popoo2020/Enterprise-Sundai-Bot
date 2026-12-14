@@ -1,3 +1,4 @@
+import { decisionLinks } from './decision-aids.mjs';
 import { marketEvidenceGuide } from './market-evidence-guide.mjs';
 import { signupEvidenceGuide } from './signup-evidence-guide.mjs';
 
@@ -11,8 +12,12 @@ const copy = {
 export function renderFeaturedWorkGuides(lang, articles) {
   const [heading, marketLabel, signupLabel] = copy[lang];
   const root = lang === 'en' ? '/' : '/' + lang + '/';
-  const featured = [[marketEvidenceGuide.slug, marketLabel], [signupEvidenceGuide.slug, signupLabel]];
+  const featured = [
+    ...decisionLinks(lang).map(([slug, label]) => [slug, label, 'decision-aid']),
+    [marketEvidenceGuide.slug, marketLabel, 'work-tool'],
+    [signupEvidenceGuide.slug, signupLabel, 'work-tool']
+  ];
   const links = featured.filter(([slug]) => articles.some(article => article.slug === slug))
-    .map(([slug, label]) => `<a href="${root}read/${slug}/#work-tool">${label}</a>`).join('');
+    .map(([slug, label, id]) => `<a href="${root}read/${slug}/#${id}">${label}</a>`).join('');
   return `<nav class="kn-featured" aria-labelledby="kn-featured-title"><h2 id="kn-featured-title">${heading}</h2><div>${links}</div></nav>`;
 }
