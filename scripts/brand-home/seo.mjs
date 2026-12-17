@@ -5,7 +5,8 @@ import { guideIndex } from './knowledge-data.mjs';
 import { legacyGuideLabel } from './legacy-guides.mjs';
 const origin = 'https://sundaibot.com';
 const socialLocales = {en:'en_GB', he:'he_IL', sv:'sv_SE', da:'da_DK'};
-const coverImage = origin + '/assets/brand-home/compliance-first.jpg';
+import { contractGuide } from './contract-guide.mjs';
+const defaultCover = origin + '/assets/brand-home/compliance-first.jpg';
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const entities = {'&amp;':'&','&quot;':'"','&#39;':"'",'&lt;':'<','&gt;':'>'};
 const text = value => value.replace(/&(?:amp|quot|#39|lt|gt);/g, entity => entities[entity]);
@@ -102,9 +103,11 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
   }
   const feed = kind==='read' && !slug ? '<link rel="alternate" type="application/rss+xml" title="'+escape(entity.name)+'" href="'+canonical+'feed.xml">' : '';
   const useCover = !kind || kind === 'read';
+  const isContract = kind === 'read' && slug === contractGuide.slug;
+  const coverImage = isContract ? origin + '/assets/brand-home/client-contract.jpg' : defaultCover;
   if (useCover) entity.image = coverImage;
   const imageMeta = useCover
-    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="'+escape(info.guideCover)+'">'
+    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="'+escape(isContract ? contractGuide.text[lang].alt : info.guideCover)+'">'
     : '<meta property="og:image" content="'+origin+'/assets/social-card.png"><meta property="og:image:alt" content="'+escape(info.socialLogo)+'">';
   const localeMeta = '<meta property="og:locale" content="'+socialLocales[lang]+'">'+locales.filter(l=>l!==lang)
     .map(l=>'<meta property="og:locale:alternate" content="'+socialLocales[l]+'">').join('');

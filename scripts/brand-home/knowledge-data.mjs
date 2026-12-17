@@ -1,3 +1,4 @@
+import { contractGuide } from './contract-guide.mjs';
 import { guidesWork } from './guides-work.mjs';
 import { guidesSchool } from './guides-school.mjs';
 import { guidesControls } from './guides-controls.mjs';
@@ -17,7 +18,7 @@ import { auditEvidenceGuide } from './audit-evidence-guide.mjs';
 import { aiOversightGuide } from './ai-oversight-guide.mjs';
 
 export const reviewGuides = [aiAccessGuide, aiCostGuide, auditEvidenceGuide, aiOversightGuide];
-export const guides = [...reviewGuides, marketEvidenceGuide, signupEvidenceGuide, secureLlmGuide, ...guidesWork, ...guidesSchool, ...guidesControls, ...adoptionGuides, ...practicalReviewGuides, handoverGuide, vendorExitGuide];
+export const guides = [...reviewGuides, contractGuide, marketEvidenceGuide, signupEvidenceGuide, secureLlmGuide, ...guidesWork, ...guidesSchool, ...guidesControls, ...adoptionGuides, ...practicalReviewGuides, handoverGuide, vendorExitGuide];
 export const legacyArticleSlugs = ['approve-before-sending','check-before-sharing','assistant-with-sources'];
 
 export const articleSlugs = [...legacyArticleSlugs, ...guides.map(guide => guide.slug)];
