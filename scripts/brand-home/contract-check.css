@@ -1,0 +1,17 @@
+.kn-reading .contract-cover{margin:1.4rem 0 2rem}
+.contract-cover img{display:block;width:100%;height:auto;border-radius:6px}
+.contract-cover figcaption{color:#464958;font-size:.9rem;margin-top:.6rem}
+.kn-reading .contract-check{min-inline-size:0;margin:1.5rem 0 0;background:#fff;padding:clamp(14px,3vw,24px);border:1px solid #aeb8c6;border-radius:8px}
+.contract-check legend{font-size:1.05rem;background:#142b4d;color:white;padding:.5rem .8rem;font-weight:650;border-radius:4px;max-width:100%}
+.kn-reading .contract-check p{font-size:.95rem}
+.contract-check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:14px 8px;line-height:1.5;font-size:1.04rem;overflow-wrap:anywhere}
+.contract-check [data-keep]{border-bottom:1px solid #dce0e6}
+.contract-check [data-keep]:has(:checked){background:#eef3ff}
+.contract-check input{width:21px;height:21px;flex:none;accent-color:#173781;margin:.15em 0}
+.contract-check small{display:block;font-size:.98rem;line-height:1.52;padding:0 10px 14px;color:#813318}
+.contract-check [data-correct=true] small{color:#065440}
+.contract-check [hidden]{display:none}
+.contract-check button{font:inherit;font-size:1rem;font-weight:650;color:white;background:#173781;border:1px solid #173781;padding:10px 16px;border-radius:4px;cursor:pointer;margin:1rem .2rem 0 0;min-height:46px}
+.contract-check button[data-retry]{color:#173781;background:white}
+.contract-check :focus-visible{outline:3px solid #b14014;outline-offset:3px}
+.kn-reading .contract-check [role=status]:not(:empty){margin-top:1rem;color:#173781;font-size:1.1rem;font-weight:bold}

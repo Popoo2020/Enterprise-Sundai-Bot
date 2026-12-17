@@ -1,3 +1,4 @@
+import { contractGuide, renderContractCheck } from './contract-guide.mjs';
 import { approvalSlug as handoffGuide, renderDecisionAid } from './decision-aids.mjs';
 import { reviewCopy } from './review-copy.mjs';
 import { trustPaths } from './framework-strip.mjs';
@@ -187,6 +188,9 @@ export function renderArticle(lang, slug) {
   if (!a) throw new Error('Unknown article: ' + slug);
   const c = guideIndex[lang];
   const relatedGuides = articles.filter(item => item.category === a.category);
+  const isContract = slug === contractGuide.slug;
+  const illustration = isContract ? `<figure class="contract-cover"><img src="/assets/brand-home/client-contract.jpg" alt="${escape(a.alt)}" width="1200" height="630" fetchpriority="high"><figcaption>${escape(a.caption)}</figcaption></figure>` : '';
+  const checkAssets = '<link rel="stylesheet" href="/assets/brand-home/contract-check.css"><script defer src="/assets/brand-home/contract-check.js"></script>';
   const tool = renderEditorialTool(lang, slug);
   const aid = renderDecisionAid(lang, slug);
   const companion = slug === marketEvidenceGuide.slug ? signupEvidenceGuide : marketEvidenceGuide;
@@ -202,7 +206,7 @@ export function renderArticle(lang, slug) {
     const prose = paragraphs.map((part, i) =>
       '<p>'+escape(part)+(i === paragraphs.length - 1 ? referenceLinks : '')+'</p>'
     ).join('');
-    return `<section><h2>${escape(heading)}</h2>${prose}${list}</section>`;
+    return `<section><h2>${escape(heading)}</h2>${prose}${list}${isContract && sectionIndex === 1 ? renderContractCheck(a, escape) : ''}</section>`;
   }).join('');
   const adoptionTopic = ({
     'ai-client-access-review': 'cloud-security',
@@ -233,13 +237,13 @@ export function renderArticle(lang, slug) {
     ? `<a href="${articleUrl(lang, paired.slug)}">${escape(paired.title)}</a>` : '';
   const shopifyLink = slug === marketEvidenceGuide.slug
     ? `<a href="${base(lang)}services/shopify-first-order/">${shopifyServiceLabel[lang]}</a>` : '';
-  const action = tool ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'secure-ai-automation',slug)}">${escape(actions[1])}</a></p>` : '';
+  const action = isContract ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'organisations','article')}">${escape(a.call)}</a></p>` : tool ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'secure-ai-automation',slug)}">${escape(actions[1])}</a></p>` : '';
   const main = `<main id="main" class="kn-reading"><article>
     <a class="kn-back" href="${hubUrl(lang)}">${c.browse}</a>
     <header><h1>${escape(a.title)}</h1>${byline}<p class="kn-lead">${escape(a.intro ?? a.summary)}</p>${aid?.jump ?? ''}${tool ? '<a class="kn-work-jump" href="#work-tool">'+escape(actions[0])+'</a>' : ''}</header>
-    ${body}${aid?.content ?? ''}${consultation}${tool}<aside><h2>${knowledge[lang].apply}</h2><p>${escape(a.exercise)}</p>${action}</aside>
+    ${illustration}${body}${aid?.content ?? ''}${consultation}${tool}<aside><h2>${knowledge[lang].apply}</h2><p>${escape(a.exercise)}</p>${action}</aside>
     <section class="kn-sources"><h2>${c.sources}</h2><${sourceList}>${sources}</${sourceList}></section>
     <nav aria-label="${knowledge[lang].further}"><h2>${knowledge[lang].further}</h2><a href="${base(lang) + a.related}${slug === 'monthly-ai-review' ? '#monthly-review' : ''}">${c.services[a.related]}</a>${shopifyLink}${pairedLink}${evidenceLink}<a href="${articleUrl(lang, next.slug)}">${escape(next.title)}</a></nav>
   </article></main>`;
-  return readingPage(lang, a.title, a.summary, {innerPage:true, article:slug, aidAssets:aid?.assets}, main, Boolean(tool));
+  return readingPage(lang, a.title, a.summary, {innerPage:true, article:slug, aidAssets:isContract ? checkAssets : aid?.assets}, main, Boolean(tool));
 }
