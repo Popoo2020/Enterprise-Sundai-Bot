@@ -1,3 +1,4 @@
+import { subsidyGuide } from './subsidy-guide.mjs';
 import { contractGuide, renderContractCheck } from './contract-guide.mjs';
 import { approvalSlug as handoffGuide, renderDecisionAid } from './decision-aids.mjs';
 import { reviewCopy } from './review-copy.mjs';
@@ -113,6 +114,7 @@ export function articlesFor(lang) {
   const added = guides.map(({slug, category, related, sources, sectionSources, text, modified, published = '2026-11-19'}) => ({
     slug, category, related, sources, sectionSources, published, modified, ...text[lang]
   }));
+  if (lang === 'en') added.push(subsidyGuide);
   return [...added.sort((a,b) => b.published.localeCompare(a.published)), ...existing];
 }
 
@@ -189,7 +191,10 @@ export function renderArticle(lang, slug) {
   const c = guideIndex[lang];
   const relatedGuides = articles.filter(item => item.category === a.category);
   const isContract = slug === contractGuide.slug;
-  const illustration = isContract ? `<figure class="contract-cover"><img src="/assets/brand-home/client-contract.jpg" alt="${escape(a.alt)}" width="1200" height="630" fetchpriority="high"><figcaption>${escape(a.caption)}</figcaption></figure>` : '';
+  const isSubsidy = slug === subsidyGuide.slug;
+  const illustration = isSubsidy
+    ? `<figure class="subsidy-cover"><img src="${a.image}" alt="${escape(a.alt)}" width="1200" height="675" fetchpriority="high"><figcaption>${escape(a.caption)}</figcaption></figure><p>${escape(a.opening)}</p>`
+    : isContract ? `<figure class="contract-cover"><img src="/assets/brand-home/client-contract.jpg" alt="${escape(a.alt)}" width="1200" height="630" fetchpriority="high"><figcaption>${escape(a.caption)}</figcaption></figure>` : '';
   const checkAssets = '<link rel="stylesheet" href="/assets/brand-home/contract-check.css"><script defer src="/assets/brand-home/contract-check.js"></script>';
   const tool = renderEditorialTool(lang, slug);
   const aid = renderDecisionAid(lang, slug);
@@ -209,6 +214,7 @@ export function renderArticle(lang, slug) {
     return `<section><h2>${escape(heading)}</h2>${prose}${list}${isContract && sectionIndex === 1 ? renderContractCheck(a, escape) : ''}</section>`;
   }).join('');
   const adoptionTopic = ({
+    [subsidyGuide.slug]: 'secure-ai-automation',
     'ai-client-access-review': 'cloud-security',
     'ai-cost-per-approved-quote': 'secure-ai-automation',
     'iso-27001-42001-ai-evidence': 'readiness-review',
@@ -238,12 +244,12 @@ export function renderArticle(lang, slug) {
   const shopifyLink = slug === marketEvidenceGuide.slug
     ? `<a href="${base(lang)}services/shopify-first-order/">${shopifyServiceLabel[lang]}</a>` : '';
   const action = isContract ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'organisations','article')}">${escape(a.call)}</a></p>` : tool ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'secure-ai-automation',slug)}">${escape(actions[1])}</a></p>` : '';
-  const main = `<main id="main" class="kn-reading"><article>
+  const main = `<main id="main" class="kn-reading"><article${isSubsidy ? ' class="subsidy-guide"' : ''}>
     <a class="kn-back" href="${hubUrl(lang)}">${c.browse}</a>
     <header><h1>${escape(a.title)}</h1>${byline}<p class="kn-lead">${escape(a.intro ?? a.summary)}</p>${aid?.jump ?? ''}${tool ? '<a class="kn-work-jump" href="#work-tool">'+escape(actions[0])+'</a>' : ''}</header>
     ${illustration}${body}${aid?.content ?? ''}${consultation}${tool}<aside><h2>${knowledge[lang].apply}</h2><p>${escape(a.exercise)}</p>${action}</aside>
     <section class="kn-sources"><h2>${c.sources}</h2><${sourceList}>${sources}</${sourceList}></section>
     <nav aria-label="${knowledge[lang].further}"><h2>${knowledge[lang].further}</h2><a href="${base(lang) + a.related}${slug === 'monthly-ai-review' ? '#monthly-review' : ''}">${c.services[a.related]}</a>${shopifyLink}${pairedLink}${evidenceLink}<a href="${articleUrl(lang, next.slug)}">${escape(next.title)}</a></nav>
   </article></main>`;
-  return readingPage(lang, a.title, a.summary, {innerPage:true, article:slug, aidAssets:isContract ? checkAssets : aid?.assets}, main, Boolean(tool));
+  return readingPage(lang, a.title, a.summary, {innerPage:true, article:slug, hub:isSubsidy, aidAssets:isContract ? checkAssets : aid?.assets}, main, Boolean(tool));
 }
