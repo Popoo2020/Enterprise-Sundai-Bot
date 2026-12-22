@@ -77,7 +77,6 @@ export async function buildReferencePreview(isPublic = false) {
   const output = path.join(dist, isPublic ? 'brand-public' : 'reference-preview');
   const routes = [];
   const {renderArticle, renderHub, renderBlogShell, articlesFor} = await import('./brand-home/knowledge.mjs');
-  const {articleSlugs} = await import('./brand-home/knowledge-data.mjs');
   const {renderCallPage} = await import('./brand-home/call-page.mjs');
   const {renderHome} = await import('./brand-home/render.mjs');
   const {renderCourse, courseSlugs} = await import('./brand-home/courses.mjs');
@@ -116,7 +115,7 @@ export async function buildReferencePreview(isPublic = false) {
         await writePage(staging, path.join(prefix,'free-guides',slug), renderLegacyGuide(locale,slug), isPublic, routes);
       }
       await writeFile(path.join(staging,prefix,'read','feed.xml'),guideFeed(locale));
-      for (const slug of articleSlugs) await writePage(staging, path.join(prefix,'read',slug), renderArticle(locale,slug), isPublic, routes);
+      for (const {slug} of articlesFor(locale)) await writePage(staging, path.join(prefix,'read',slug), renderArticle(locale,slug), isPublic, routes);
       for (const slug of serviceSlugs) {
         let html = renderService(locale, slug, isPublic);
         if (isPublic && locale === 'en') {

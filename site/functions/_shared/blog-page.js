@@ -73,9 +73,11 @@ function pageHead(title, description, canonical, article) {
 }
 
 function indexMain(articles, message) {
+  // The English editorial guide already has a canonical URL in the reading library.
+  const guide = '<article><h2 lang="en"><a href="/read/ai-subsidy-budget-2027/">A 50% AI subsidy covered 29% of the budget in our 2027 example</a></h2>'+metadata({published:'2026-12-22',read_time:7})+'</article>';
   const cards = articles.map(a => '<article><h2'+languageAttrs(a.language)+'><a href="'+esc(urlFor(a.slug))+'">'+esc(a.title)+'</a></h2>'+metadata(a)+'</article>').join('');
   return '<main id="main" class="kn-home kn-hub"><div class="kn-section"><header><h1>Blog</h1></header>'+
-    (cards ? '<div class="kn-articles blog-list">'+cards+'</div>' : '<p>'+esc(message)+'</p>')+'</div></main>';
+    (cards ? '<div class="kn-articles blog-list">'+guide+cards+'</div>' : '<p>'+esc(message)+'</p>')+'</div></main>';
 }
 
 function articleMain(a) {

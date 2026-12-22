@@ -5,6 +5,7 @@ import { guideIndex } from './knowledge-data.mjs';
 import { legacyGuideLabel } from './legacy-guides.mjs';
 const origin = 'https://sundaibot.com';
 const socialLocales = {en:'en_GB', he:'he_IL', sv:'sv_SE', da:'da_DK'};
+import { subsidyGuide } from './subsidy-guide.mjs';
 import { contractGuide } from './contract-guide.mjs';
 const defaultCover = origin + '/assets/brand-home/compliance-first.jpg';
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -93,7 +94,9 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
       acceptedAnswer: {'@type': 'Answer', text: answer}
     }))
   }) : '';
-  const alternatives = [...locales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+localizedUrl(l==='x-default'?'en':l)+'">').join('');
+  const subsidy = kind === 'read' && slug === subsidyGuide.slug;
+  const articleLocales = subsidy ? ['en'] : locales;
+  const alternatives = [...articleLocales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+localizedUrl(l==='x-default'?'en':l)+'">').join('');
   let breadcrumb = '';
   if (guideCollection) {
     const hubTitle = kind==='free-guides' ? legacyGuideLabel(lang) : guideIndex[lang].title;
@@ -104,12 +107,12 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
   const feed = kind==='read' && !slug ? '<link rel="alternate" type="application/rss+xml" title="'+escape(entity.name)+'" href="'+canonical+'feed.xml">' : '';
   const useCover = !kind || kind === 'read';
   const isContract = kind === 'read' && slug === contractGuide.slug;
-  const coverImage = isContract ? origin + '/assets/brand-home/client-contract.jpg' : defaultCover;
+  const coverImage = subsidy ? origin + subsidyGuide.image : isContract ? origin + '/assets/brand-home/client-contract.jpg' : defaultCover;
   if (useCover) entity.image = coverImage;
   const imageMeta = useCover
-    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="'+escape(isContract ? contractGuide.text[lang].alt : info.guideCover)+'">'
+    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="'+(subsidy ? 'image/webp' : 'image/jpeg')+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="'+(subsidy ? '675' : '630')+'"><meta property="og:image:alt" content="'+escape(subsidy ? subsidyGuide.alt : isContract ? contractGuide.text[lang].alt : info.guideCover)+'">'
     : '<meta property="og:image" content="'+origin+'/assets/social-card.png"><meta property="og:image:alt" content="'+escape(info.socialLogo)+'">';
-  const localeMeta = '<meta property="og:locale" content="'+socialLocales[lang]+'">'+locales.filter(l=>l!==lang)
+  const localeMeta = '<meta property="og:locale" content="'+socialLocales[lang]+'">'+articleLocales.filter(l=>l!==lang)
     .map(l=>'<meta property="og:locale:alternate" content="'+socialLocales[l]+'">').join('');
   const meta = '<title>'+escape(title)+'</title><meta name="description" content="'+escape(desc)+'"><meta name="robots" content="'+(isPublic&&kind!=='intro-call'?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+canonical+'">'+alternatives+
     '<meta property="og:site_name" content="SundAI">'+localeMeta+'<meta property="og:type" content="'+(pageType==='Article'?'article':'website')+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(desc)+'"><meta property="og:url" content="'+canonical+'">'+imageMeta+'<meta name="twitter:card" content="'+(useCover?'summary_large_image':'summary')+'">'+
