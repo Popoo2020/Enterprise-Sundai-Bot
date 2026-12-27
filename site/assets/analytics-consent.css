@@ -64,3 +64,27 @@
   }
   :is(main,footer) > .sundai-privacy-panel .sundai-privacy-actions button { min-height:44px; }
 }
+
+/* On the new sales pages, keep both choices visible below the offer. */
+:is(.sk,.fc-page) main>.sundai-privacy-panel {
+  color:#182540;
+  font:400 1rem/1.45 var(--sans,system-ui);
+  border-color:#d5deed;
+  background:#f7faff;
+}
+:is(.sk,.fc-page) main>.sundai-privacy-panel p {font:inherit;color:inherit;margin:.25rem 0}
+:is(.sk,.fc-page) main>.sundai-privacy-panel button {
+  border-color:#98acd1;color:#153776;background:white;font-weight:550
+}
+:is(.sk,.fc-page) main>.sundai-privacy-panel button:hover {background:#e6eeff}
+@media(min-width:1080px) and (pointer:fine){
+  :is(.sk,.fc-page) main>.sundai-privacy-panel:not([hidden]) {
+    width:min(90.5%,86rem);display:grid;grid-template-columns:minmax(0,1fr) auto;
+    column-gap:2rem;align-items:center;padding:1.05rem 1.4rem
+  }
+  :is(.sk,.fc-page) main>.sundai-privacy-panel .sundai-privacy-actions {
+    grid-column:2;grid-row:1/4;margin:0
+  }
+  :is(.sk,.fc-page) main>.sundai-privacy-panel .sundai-privacy-details {grid-column:1}
+  :is(.sk,.fc-page) main>.sundai-privacy-panel p {max-width:none}
+}

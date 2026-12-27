@@ -33,7 +33,7 @@
 .fr-ghost:hover{background:#222326;border-color:#81818a}
 .fr-purple{border:1px solid #5573d6;background:#2563ec}
 .fr-purple:hover{background:#2563ec}
-.fr-drop{position:absolute;inset-inline:8%;inset-block-start:calc(100% - 11px);display:grid;grid-template-columns:1.55fr .85fr 1.04fr;min-height:245px;background:#202126;overflow:hidden;border:1px solid #35353d;border-radius:14px;box-shadow:0 18px 45px #0007}
+.fr-drop{position:absolute;inset-inline:8%;inset-block-start:calc(100% - 11px);display:grid;grid-template-columns:1.55fr .85fr 1.04fr;min-height:min(245px,calc(100dvh - var(--fr-height)));max-height:calc(100dvh - var(--fr-height));background:#202126;overflow:auto;overscroll-behavior:contain;border:1px solid #35353d;border-radius:14px;box-shadow:0 18px 45px #0007}
 .fr-mega[open]>.fr-drop{animation:fr-descend .18s ease-out both}
 @keyframes fr-descend{from{opacity:.12;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 .fr-drop-list{padding:18px 8px 18px 18px;align-self:center}

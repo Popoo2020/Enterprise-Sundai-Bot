@@ -103,12 +103,13 @@ export function renderHome(locale='en'){
     <p class="fr-principle">${escape(c.principle)}</p><h1 class="fr-title" id="fr-title"><span class="fr-line">${escape(c.first)}</span> <span class="fr-line"><i class="fr-mark" aria-hidden="true">${bulb}</i>${escape(c.second)}</span></h1>
     <div class="fr-deck">
      <div class="fr-hero-links">
-      <a class="fr-action" href="${callUrl(locale,'organisations','hero')}">${escape(c.book)}</a>
+      <a class="fr-action" href="${base(locale)+'services/secure-ai-automation/'}">${escape(c.book)}</a>
       <a class="fr-action fr-action-outline" href="#sample-report">${escape(c.sample)}</a>
       <small>${escape(c.duration)}</small>
      </div>
      <div class="fr-hero-intro">
       <p class="fr-lead"><strong>${escape(c.benefit)}</strong> ${escape(c.lead)}</p>
+      <a class="fr-trust-link fr-partners" href="${base(locale)}partners/">${escape(c.partners)}</a>
       <a class="fr-trust-link fr-workshop" href="#courses">${escape(c.workshop)}</a>
      </div>
     </div>
@@ -119,9 +120,9 @@ export function renderHome(locale='en'){
  </section>`;
  const banner='<aside class="fr-banner" id="schools" aria-labelledby="class-workshop-title"><h2 id="class-workshop-title">'+escape(c.banner)+'</h2><div class="fr-banner-side"><div class="fr-school-crew fr-enter" aria-hidden="true"><img src="/brand/crew/v2/mark.webp" width="256" height="256" loading="lazy" decoding="async" alt=""><img src="/brand/crew/v2/bot.webp" width="256" height="256" loading="lazy" decoding="async" alt=""></div><p>'+escape(c.bannerLine)+'</p><a class="fr-action" href="'+course(locale,'youth')+'#school-proposal">'+escape(schoolPilotQuoteLabel(locale))+'</a><a class="fc-banner-link" href="'+course(locale,'youth')+'">'+escape(c.bannerCta)+' '+callArrow+'</a></div></aside>';
  // Keep the markup and the changed hero, catalogue and profile assets in sync for returning visitors.
- const versions = {chapters:'?v=dec13-lab', 'sample-report':'?v=dec13-lab', shell:'?v=dec13-review', knowledge:'?v=dec13-guides', hero:'?v=dec08-compact'};
+ const versions = {chapters:'?v=dec13-lab', 'sample-report':'?v=dec13-lab', shell:'?v=dec27-offer', knowledge:'?v=dec13-guides', hero:'?v=dec08-compact'};
  const version = name => versions[name] || '';
  const css=['shell','frame','hero','chapters','providers','knowledge','sample-report'].map(n=>'<link rel="stylesheet" href="'+assetRoot+n+'.css'+version(n)+'">').join('\n');
  const js=['frame','hero','chapters','shell','sample-report'].map(n=>'<script defer src="'+assetRoot+n+'.js'+version(n)+'"></script>').join('\n');
- return '<!doctype html><html lang="'+locale+'" dir="'+dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0b0d"><meta name="robots" content="noindex,nofollow"><title>'+escape(c.title)+'</title><meta name="description" content="'+escape(c.benefit+' '+c.lead+' '+c.workshop)+'"><link rel="icon" href="/assets/favicon.svg">'+css+js+'</head><body><a class="fr-skip" href="#main">'+escape(c.skip)+'</a>'+renderHeader(locale)+'<main id="main">'+section+businessSection(locale,base(locale),localiseChapter(providerArt,locale))+'<div class="pc-wrap school-intro">'+banner+'</div>'+chaptersFor(locale)+resourcesSection(locale)+'</main>'+renderFooter(locale,{homeClosingCopy:true})+'</body></html>';
+ return '<!doctype html><html lang="'+locale+'" dir="'+dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0b0d"><meta name="robots" content="noindex,nofollow"><title>'+escape(c.title)+'</title><meta name="description" content="'+escape(c.benefit+' '+c.lead+' '+c.workshop)+'"><link rel="icon" href="/assets/favicon.svg">'+css+js+'</head><body><a class="fr-skip" href="#main">'+escape(c.skip)+'</a>'+renderHeader(locale,{service:'roi-check'})+'<main id="main">'+section+businessSection(locale,base(locale),localiseChapter(providerArt,locale))+'<div class="pc-wrap school-intro">'+banner+'</div>'+chaptersFor(locale)+resourcesSection(locale)+'</main>'+renderFooter(locale,{homeClosingCopy:true})+'</body></html>';
 }

@@ -74,6 +74,13 @@ function menuData(locale,{innerPage=false,course='',service='',booking=false,art
   const partner = trainingPartners[lang];
   const schoolRows=[[w.youth,w.pupils,base+'courses/youth/'],[w.teach,w.teachers,base+'courses/teachers/'],[beginners[lang].menu,beginners[lang].teaser,base+'courses/beginners/'],[partner.nav,partner.summary,local('training-partners')]];
   const orgRows=[[w.sec,w.security,serviceUrl('cloud-security')], [w.gov,w.governance,serviceUrl('compliance-ai-governance')], [w.auto,w.automation,serviceUrl('secure-ai-automation')], [w.rag,w.knowledge,serviceUrl('private-ai-agents-rag')], [w.agents,w.agentTask,serviceUrl('enterprise-ai-agents')]];
+  const programme = {
+    en:['Partners','Referral fees or delivery under your brand.'],
+    he:['תוכנית השותפים','עמלת הפניה או שירות תחת המותג שלכם.'],
+    da:['Partnerprogram','Henvis kunder eller sælg i eget navn.'],
+    sv:['Partnerprogram','Förmedla kunder eller sälj i eget namn.']
+  };
+  orgRows.push([...programme[lang],base+'partners/']);
   const articles=knowledge[lang];
   const resourceRows=[[articles.articles,guideIndex[lang].navSummary,base+'read/'],[articles.faq,articles.faqIntro,local('faq')],[w.guides,w.guidesSub,base+'free-guides/'],[w.trust,w.trustSub,trustPaths[lang]],[w.about,w.aboutSub,live('about')]];
   let suffix=hub?'read/':booking?'intro-call/':'';

@@ -25,7 +25,7 @@ const copy = {
     lead: "I check <strong>how much time your team saves and which data your AI can access</strong>. I tailor the review to relevant ISO standards, GDPR and the EU AI Act.",
     result: "My Microsoft Sentinel prototype passed <strong>48 automated tests</strong>.",
     demo: "See 7 access tests",
-    automation: "Automate quote preparation",
+    automation: "Automate a task in your own tools",
     servicesTitle: "How can we help your business?", planner: "Plan a workflow",
     services: [
       ["AI security and cost review", "We check which data your AI can access, what each task costs and whether you save time once corrections are included.", "A report showing what to fix first"],
@@ -49,7 +49,7 @@ const copy = {
     lead: "אני בודק <strong>כמה זמן הצוות שלכם חוסך ולאיזה מידע יש למערכת גישה</strong>. את הבדיקות אני מתאים לדרישות הרלוונטיות לכם לפי תקני <bdi>ISO</bdi>, ה־<bdi>GDPR</bdi> וה־<bdi>EU AI Act</bdi>.",
     result: "אב־הטיפוס שלי ב־<bdi>Microsoft Sentinel</bdi> עבר <strong>48 בדיקות אוטומטיות</strong>.",
     demo: "לשבע בדיקות ההרשאה",
-    automation: "לאוטומציה של הצעות מחיר",
+    automation: "לאוטומציה בכלים שכבר יש לכם",
     servicesTitle: "איך אנחנו עוזרים לעסק שלכם?", planner: "לתכנון תהליך עבודה (באנגלית)",
     services: [
       ["בדיקת אבטחה וכדאיות", "נבדוק לאיזה מידע ה־AI שלכם יכול לגשת, כמה עולה כל משימה והאם הצוות חוסך זמן גם אחרי תיקונים.", "דוח עם המלצות לפי סדר עדיפויות"],
@@ -73,7 +73,7 @@ const copy = {
     lead: "Jag undersöker <strong>hur mycket tid ni sparar och vilka uppgifter er AI kan läsa</strong>. Jag anpassar granskningen efter relevanta ISO-standarder, GDPR och EU AI Act.",
     result: "Min Microsoft Sentinel-prototyp klarade <strong>48 automatiserade tester</strong>.",
     demo: "Se 7 behörighetstester",
-    automation: "Automatisera offertarbetet",
+    automation: "Automatisera i era egna verktyg",
     servicesTitle: "Hur kan vi hjälpa ert företag?", planner: "Planera ett arbetsflöde",
     services: [
       ["Säkerhet och lönsamhet", "Vi granskar vilka data er AI kan läsa, vad varje ärende kostar och om ni sparar tid även när ni räknar in rättelser.", "En rapport med prioriterade åtgärder"],
@@ -97,7 +97,7 @@ const copy = {
     lead: "Jeg undersøger, <strong>hvor meget tid I sparer, og hvilke data jeres AI kan læse</strong>. Jeg tilpasser gennemgangen til relevante ISO-standarder, GDPR og EU AI Act.",
     result: "Min Microsoft Sentinel-prototype bestod <strong>48 automatiserede tests</strong>.",
     demo: "Se 7 adgangstest",
-    automation: "Automatisér tilbudsarbejdet",
+    automation: "Automatisér i jeres egne værktøjer",
     servicesTitle: "Hvordan kan vi hjælpe jeres virksomhed?", planner: "Planlæg en arbejdsgang",
     services: [
       ["Sikkerhed og økonomi", "Vi tjekker, hvilke data jeres AI kan læse, hvad hver opgave koster, og om I sparer tid, når I tæller rettelser med.", "En rapport med prioriterede tiltag"],

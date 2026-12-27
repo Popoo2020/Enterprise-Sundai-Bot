@@ -1,3 +1,4 @@
+import { renderSales } from './sales.mjs';
 import { renderDecisionMemo, renderMemoJump } from './decision-memo.mjs';
 import { crewMotionScript, renderContextCue, renderReviewExample } from './crew-demos.mjs';
 import { agentWorkflowLink } from './agent-workflows.mjs';
@@ -158,6 +159,7 @@ function renderDeliverables(lang, c, t, index) {
 const shareLabel = {he:'שיתוף השירות ב־LinkedIn',en:'Share this service on LinkedIn',sv:'Dela tjänsten på LinkedIn',da:'Del ydelsen på LinkedIn'};
 export function renderService(lang,slug, isPublic = false) {
  if (!Object.hasOwn(ui,lang) || !serviceSlugs.includes(slug)) throw new RangeError('Unknown service page '+lang+'/'+slug);
+ if (slug==='secure-ai-automation') return renderSales(lang);
  const t=ui[lang], c=copy[slug][lang], index=serviceSlugs.indexOf(slug);
  const home=base(lang), url=serviceUrl(lang,slug), book=callUrl(lang,c.offers?'decision-review':slug,'service');
  const pageOptions={innerPage:true,service:slug};

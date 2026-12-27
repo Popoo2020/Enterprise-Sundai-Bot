@@ -30,7 +30,7 @@ const lang = document.documentElement.lang.split('-')[0];
 const labels = copy[lang] || copy.en;
 const [compactTitle, detailsLabel] = compactCopy[lang] || compactCopy.en;
 const mobile = window.matchMedia('(max-width: 760px), (max-width: 1050px) and (pointer: coarse)');
-const hero = document.querySelector('main > .fr-landing');
+const hero = document.querySelector('main > .fr-landing, main > .sk-hero, main.fc-main > .fc-columns');
 const inlineChoice = () => mobile.matches || Boolean(hero);
 let openedFromFooter = false;
 const create = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});

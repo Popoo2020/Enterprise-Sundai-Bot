@@ -1,3 +1,4 @@
+import {renderSales} from './brand-home/sales.mjs';
 import {renderGovernanceQuote} from './brand-home/governance-quote.mjs';
 import {rebrandLegacyPages} from './brand-home/legacy-pages.mjs';
 import { agentWorkflowSlug, agentWorkflowLink, renderAgentWorkflows } from './brand-home/agent-workflows.mjs';
@@ -103,6 +104,7 @@ export async function buildReferencePreview(isPublic = false) {
       await writePage(staging, ericProfilePaths[locale].slice(1,-1), renderEricProfile(locale), isPublic, routes, ericProfilePaths);
       await writePage(staging, projectPaths[locale].slice(1,-1), renderProjectCase(locale), isPublic, routes, projectPaths);
       await writePage(staging, trustPaths[locale].slice(1,-1), renderTrust(locale), isPublic, routes, trustPaths);
+      await writePage(staging, path.join(prefix, 'partners'), renderSales(locale,true), isPublic, routes);
       await writePage(staging, path.join(prefix, 'intro-call'), renderCallPage(locale), isPublic, routes);
       await writePage(staging, path.join(prefix, 'governance-quote'), renderGovernanceQuote(locale), isPublic, routes);
       const collections = {

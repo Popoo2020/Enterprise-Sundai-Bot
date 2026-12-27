@@ -207,7 +207,7 @@ test('rendered pages use their requested language and have working local links',
           assert.ok(hrefs(html).includes(destination), route + ' missing translated service ' + destination);
         }
         const serviceTopic = slug === workflowSlug ? parentService : slug;
-        const intents = slug === 'compliance-ai-governance' ? ['readiness-review'] : [serviceTopic];
+        const intents = slug === 'compliance-ai-governance' ? ['readiness-review'] : [slug === 'secure-ai-automation'?'roi-check':serviceTopic];
         for (const intent of intents) {
           assert.ok(hrefs(html).includes(routeFor(locale, 'intro-call') + '?topic=' + intent + '&via=service'), route + ' contextual service call for ' + intent);
         }
@@ -378,7 +378,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
   const xml = await readFile(path.join(target,'sitemap-sundai.xml'),'utf8');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
   const routes = languages.flatMap(lang=>[
-    routeFor(lang),profileRoutes[lang],trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'governance-quote'),
+    routeFor(lang),profileRoutes[lang],trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'partners'),routeFor(lang,'governance-quote'),
     routeFor(lang,'free-guides'),...legacyGuideSlugs.map(slug=>routeFor(lang,'free-guides',slug)),
     ...articleSlugs.map(slug=>routeFor(lang,'read',slug)),
     ...(lang === 'en' ? [routeFor(lang,'read',subsidyGuide.slug)] : []),
@@ -727,8 +727,9 @@ test('automation, workshops and editorial series stay localised and actionable',
     const hero = home.match(/<section class="fr-landing"[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero?.includes(`<p class="fr-principle">${principle[lang]}</p><h1`), lang+' places the principle above the offer');
     const actions = hero.match(/<div class="fr-hero-links">([\s\S]*?)<\/div>/)?.[1];
-    assert.deepEqual(hrefs(actions), [routeFor(lang,'intro-call')+'?topic=organisations&via=hero','#sample-report'], lang + ' call and sample report');
-    assert.match(actions, /<small>20 [^<]+<\/small>/, lang + ' call duration');
+    assert.deepEqual(hrefs(actions), [routeFor(lang,'services','secure-ai-automation'),'#sample-report'], lang + ' automation and sample report');
+    assert.match(actions, /<small>[^<]*995[^<]*<\/small>/, lang + ' entry price');
+    assert.ok(hrefs(hero).includes(routeFor(lang,'partners')), lang+' partner route');
     assert.ok(hrefs(home).includes(routeFor(lang,'services','secure-ai-automation')), lang+' keeps the automation service accessible');
     const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
     assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
@@ -881,3 +882,43 @@ test('business examples pair a short project title with evidence and a local cal
 });
 
 test('homepage layouts and language continuity in Chrome', async t => checkHomeViewports(await builtPublicSite(), t));
+
+test('automation and partner offers keep separate 10-minute requests, examples and downloads', async () => {
+  const output = await builtPublicSite();
+  const read = route => readFile(path.join(output,route,'index.html'),'utf8');
+  const sitemap = await readFile(path.join(output,'sitemap-sundai.xml'),'utf8');
+  for (const lang of languages) {
+    const partner = routeFor(lang, 'partners');
+    const service = routeFor(lang, 'services', 'secure-ai-automation');
+    const call = routeFor(lang, 'intro-call');
+    const client = main(await read(service));
+    const agency = main(await read(partner));
+    const request = main(await read(call));
+    assert.ok(sitemap.includes('https://sundaibot.com' + partner));
+    assert.ok(hrefs(client).includes(partner));
+    assert.ok(hrefs(agency).includes(service));
+    assert.ok(hrefs(client).includes(call + '?topic=roi-check&via=service'));
+    assert.ok(hrefs(client).includes(call + '?topic=roi-check&via=service&demo=whatsapp'));
+    assert.ok(hrefs(agency).includes(call + '?topic=partner-chat&via=partners'));
+    for (const topic of ['roi-check','partner-chat','secure-ai-automation']) {
+      assert.ok(request.includes('option value="' + topic + '"'));
+    }
+    assert.ok(request.includes('id="fc-show-demo"'));
+    assert.ok(client.includes('23:40') && client.includes('id="value"'));
+    for (const demo of ['en','el','ru','da','he']) {
+      const name = 'demo-' + demo;
+      assert.ok(client.includes('aria-controls="' + name + '"'));
+      const chat = client.split('id="' + name + '"')[1].split('</ol>')[0];
+      assert.equal(chat.match(/<li>/g)?.length, 6);
+    }
+    for (const price of ['€995','€195','€2,190','€345','€4,500','€650']) assert.ok(client.includes(price),price);
+    for (const fee of ['€149.25','€328.50','€199.00','€438.00','€248.75','€547.50','€627','€1,045']) assert.ok(agency.includes(fee),fee);
+    for (const [page, name] of [[client,'Client'],[agency,'Partner']]) {
+      const url = '/downloads/SundAI_' + name + '_Brief.pdf';
+      assert.ok(hrefs(page).includes(url));
+      const bytes = await readFile(path.join(output,url));
+      assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+      assert.ok(bytes.equals(await readFile(path.join(repo,'site',url))));
+    }
+  }
+});

@@ -31,7 +31,7 @@ async function probe() {
       const actions = [...doc.querySelectorAll('.fr-hero-links .fr-action')];
       const base = lang === 'en' ? '/' : '/' + lang + '/';
       check(actions.length === 2 && actions.every(button => button.getBoundingClientRect().height >= 44), 'two usable actions');
-      check(actions[0].pathname === base + 'intro-call/' && actions[0].search === '?topic=organisations&via=hero', 'localised introductory call');
+      check(actions[0].pathname === base + 'services/secure-ai-automation/' && get('.fr-partners').pathname === base+'partners/', 'localised commercial paths');
       check(actions[1].hash === '#sample-report' && get('#sample-report') && get('#monthly-oversight'), 'sample and monthly review targets');
       const privacy = get('.sundai-privacy-panel');
       check(privacy && !privacy.hidden && win.getComputedStyle(privacy).position === 'static', 'first visit consent stays in the page flow');

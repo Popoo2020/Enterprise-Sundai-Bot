@@ -1,3 +1,5 @@
+.fr-hero-intro .fr-partners { min-height:44px; margin-inline-end:1.15rem; display:inline-flex; align-items:center; font-weight:550; color:#b6c8ff; text-decoration:underline; text-underline-offset:.2em }
+.fr-hero-intro .fr-partners:hover {color:#fff}
 :root{--ink:#0a0b0d;--violet:#2563ec;--mint:#3fc99c;--azure:#318ae2;--paper:#fff;color:var(--ink);background:var(--paper);font-family:var(--sans)}
 *{box-sizing:border-box}
 body{margin:0;-webkit-font-smoothing:antialiased}

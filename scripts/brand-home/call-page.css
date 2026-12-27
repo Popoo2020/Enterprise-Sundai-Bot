@@ -27,3 +27,21 @@
   .fc-choice + .fc-choice { margin-block-start: 14px; }
   .fc-ticket :is(input, select, summary) { scroll-margin-block: 72px 16px; }
 }
+
+/* Keep the short-call form readable at tablet widths and with long email addresses. */
+.fc-quick .fc-intro h1:where(:not(:lang(he))) {letter-spacing:-.048em;line-height:1.06}
+.fc-quick .fc-outcome {text-wrap:pretty}
+.fc-quick .fc-ticket .fc-kickoff label {min-height:44px}
+.fc-quick .fc-ticket .fc-fields {align-items:end}
+.fc-quick .fc-fields label {min-width:0}
+.fc-quick .fc-when input {max-width:100%}
+@media(min-width:761px) {
+  .fc-quick {padding-block-start:clamp(28px,3vw,54px);padding-block-end:clamp(46px,6vw,92px)}
+  .fc-quick .fc-ticket {padding:clamp(22px,2.2vw,36px)}
+  .fc-quick .fc-ticket-top {margin-bottom:20px}
+}
+@media(min-width:761px) and (max-width:1120px) {
+  .fc-quick .fc-columns {grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw}
+  .fc-quick .fc-fields {grid-template-columns:1fr}
+  .fc-quick .fc-intro h1 {font-size:clamp(42px,5.4vw,60px)}
+}

@@ -13,6 +13,7 @@
   const when = document.getElementById('fc-time');
   const kickoff = document.getElementById('fc-kickoff');
   const earliest = document.getElementById('fc-earliest');
+  const demo = document.getElementById('fc-show-demo');
   const priorityOffers = new Set(['decision-review','readiness-review','secure-ai-automation','shopify-first-order']);
   const form = document.getElementById('fc-native');
   const manual = document.getElementById('fc-manual');
@@ -25,6 +26,7 @@
 
   if (Array.from(teaching.options).some(o => o.value === query.get('teaching'))) teaching.value = query.get('teaching');
   earliest.checked = query.get('start') === 'earliest';
+  demo.checked = query.get('demo') === 'whatsapp';
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   const zoneLabel = document.getElementById('fc-zone');
   zoneLabel.textContent = zone ? cfg.zone + ' · ' + zone : '';
@@ -35,13 +37,38 @@
   optionalTime.hidden = false;
   const emit = event => window.dispatchEvent(new CustomEvent('sundai:metric', {detail:{event, topic:topic.value, via, language:document.documentElement.lang}}));
 
+  function syncOffer() {
+    const short = cfg.quick.keys.includes(topic.value);
+    const copy = short ? cfg.quick : cfg;
+    root.classList.toggle('fc-quick', short);
+    const label = topic.selectedOptions[0].text;
+    document.title = (short ? label + ' · ' + copy.duration : copy.page) + ' | SundAI';
+    document.getElementById('fc-title').textContent = copy.page;
+    document.getElementById('fc-duration').textContent = copy.duration;
+    document.getElementById('fc-when-label').textContent = copy.when;
+    document.getElementById('fc-demo').hidden = !short;
+    document.querySelector('.fr-skip').textContent = copy.page;
+    for (const link of document.querySelectorAll('.fr-header .fc-nav')) {
+      link.querySelector('span').textContent = short ? label : link.classList.contains('fc-mobile') ? cfg.short : cfg.header;
+      link.querySelector('small').textContent = copy.duration;
+      link.setAttribute('aria-label', short ? label + ' · ' + copy.subject : cfg.full);
+    }
+    // The legacy online form only offers 20 minutes. Keep the matching email fallback.
+    web.hidden = short;
+    if (short) optionalTime.open = true;
+    form.dataset.bookingMinutes = short ? '10' : '20';
+  }
+
   function update() {
     const option = topic.selectedOptions[0];
     const time = optionalTime.open ? when.value : '';
     const localTime = time.replace('T',' ');
-    document.getElementById('fc-web-time').hidden = !localTime;
+    const short = cfg.quick.keys.includes(topic.value);
+    const copy = short ? cfg.quick : cfg;
+    const demoRequest = short && demo.checked ? cfg.quick.demo : '';
+    document.getElementById('fc-web-time').hidden = short || !localTime;
     const schedule = localTime ? cfg.preferred + ': ' + localTime + (zone ? ' (' + zone + ')' : '') : cfg.suggest;
-    const enquiry = cfg.body + ' ' + option.text + '.';
+    const enquiry = copy.body + ' ' + option.text + '.';
     delivery.hidden = !trainingTopics.has(topic.value);
     const preference = !delivery.hidden && teaching.value ? cfg.teachingLabel + ': ' + teaching.selectedOptions[0].text : '';
     kickoff.hidden = !priorityOffers.has(topic.value);
@@ -50,9 +77,9 @@
     if (shopifyBrief) shopifyBrief.hidden = !isShopify;
     const isPartner = topic.value === 'training-partner';
     if (partner) partner.hidden = !isPartner;
-    const lines = [enquiry, isShopify ? product?.value.trim() : '', isPartner ? partnerBrief?.value.trim() : '', preference, startRequest, schedule].filter(Boolean);
+    const lines = [enquiry, demoRequest, isShopify ? product?.value.trim() : '', isPartner ? partnerBrief?.value.trim() : '', preference, startRequest, schedule].filter(Boolean);
     const body = cfg.hello + '\r\n\r\n' + lines.join('\r\n');
-    const href = 'mailto:' + cfg.address + '?subject=' + encodeURIComponent(cfg.subject + ' · ' + option.text) + '&body=' + encodeURIComponent(body);
+    const href = 'mailto:' + cfg.address + '?subject=' + encodeURIComponent(copy.subject + ' · ' + option.text) + '&body=' + encodeURIComponent(body);
     for (const link of root.querySelectorAll('.fc-email')) link.href = href;
     const target = new URL(cfg.web);
     const bookingInterest = {'decision-review':'ai-decision-review','readiness-review':'compliance-ai-governance','shopify-first-order':'secure-ai-automation'}[topic.value] || topic.value;
@@ -63,7 +90,7 @@
     if (shopifyWebHint) shopifyWebHint.hidden = !isShopify;
     const partnerWebHint = document.getElementById('fc-web-partner');
     if (partnerWebHint) partnerWebHint.hidden = !isPartner;
-    web.href = target.href;
+    if (!short) web.href = target.href;
     form.elements.interest.value = option.text;
     form.elements.preferredTime.value = localTime;
     form.elements.timezone.value = time ? zone : '';
@@ -73,6 +100,8 @@
     for (const link of document.querySelectorAll('.fr-header a[hreflang]')) {
       const languageTarget = new URL(link.href);
       languageTarget.searchParams.set('topic', topic.value);
+      if (demoRequest) languageTarget.searchParams.set('demo', 'whatsapp');
+      else languageTarget.searchParams.delete('demo');
       if (preference) languageTarget.searchParams.set('teaching', teaching.value);
       else languageTarget.searchParams.delete('teaching');
       if (startRequest) languageTarget.searchParams.set('start','earliest');
@@ -92,7 +121,8 @@
   teaching.addEventListener('change', update);
   product?.addEventListener('input', update);
   partnerBrief?.addEventListener('input', update);
-  topic.addEventListener('change', update);
+  demo.addEventListener('change', update);
+  topic.addEventListener('change', () => { syncOffer(); update(); });
   when.addEventListener('input', () => { when.setCustomValidity(''); update(); });
   optionalTime.addEventListener('toggle', update);
   form.addEventListener('submit', event => {
@@ -114,5 +144,6 @@
     form.hidden = false;
     manual.hidden = true;
   }
+  syncOffer();
   update();
 })();

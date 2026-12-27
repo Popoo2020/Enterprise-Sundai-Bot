@@ -223,8 +223,10 @@
         setStatus('invalid', true);
         return;
       }
+      const requestTitle = kind === 'booking' && form.dataset.bookingMinutes === '10'
+        ? t.kinds.booking.replace('20', '10') : t.kinds[kind];
       const message = school ? schoolMessage(school, value)
-        : [t.kinds[kind], ...fields.map((name, i) => value(name) ? `${t.labels[i]}: ${value(name)}` : '').filter(Boolean), '', value('message')].join('\n');
+        : [requestTitle, ...fields.map((name, i) => value(name) ? `${t.labels[i]}: ${value(name)}` : '').filter(Boolean), '', value('message')].join('\n');
       if (message.length > 3000) { setStatus('long', true); return; }
       // Never change startedAt for retries: the server's provider idempotency key
       // includes it. Tokens are refreshed independently from the logical request.

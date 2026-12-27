@@ -102,10 +102,54 @@ export function callUrl(lang, topic = 'general', via = 'header') {
 
 export const clockIcon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.7"/><path d="M12 6.8v5.5l3.5 2"/></svg>';
 
+// These calls are short, topic-specific requests. Other services retain the 20-minute introduction.
+export const quickCalls = {
+  en: {
+    duration:'10 min', page:'Request a call', when:'Suggest a time (optional)',
+    subject:'Free 10-minute call', body:'I’d like to request a free 10-minute call about',
+    demo:'Show me the WhatsApp example during the call.',
+    topics:{
+      'roi-check':{label:'ROI check', heading:'Where does the time go?', outcome:'Pick one task, like replying to booking requests. We’ll use your weekly volume to estimate time saved, including the final check.'},
+      'partner-chat':{label:'Partner chat', heading:'Who bills the client?', outcome:'Bring one example, such as a hotel that needs help with late arrivals. We’ll compare what you could earn from a referral or by selling under your own brand.'}
+    }
+  },
+  he: {
+    duration:'10 דק׳', page:'בקשה לשיחה', when:'הצעת מועד (רשות)',
+    subject:'שיחה של 10 דקות ללא עלות', body:'אשמח לשיחה של 10 דקות ללא עלות בנושא',
+    demo:'אשמח לראות בשיחה את הדוגמה מוואטסאפ.',
+    topics:{
+      'roi-check':{label:'בדיקת כדאיות', heading:'לאן הולך הזמן?', outcome:'נבחר משימה אחת, למשל מענה לבקשות הזמנה. לפי מספר הפניות בשבוע נחשב כמה זמן אפשר לחסוך גם אחרי שבודקים כל תשובה.'},
+      'partner-chat':{label:'שיחת שותפים', heading:'מי יחייב את הלקוח?', outcome:'קחו לדוגמה מלון שצריך לענות לאורחים שמגיעים מאוחר. נשווה כמה תוכלו להרוויח מהפניה וכמה ממכירה תחת המותג שלכם.'}
+    }
+  },
+  sv: {
+    duration:'10 min', page:'Be om ett samtal', when:'Föreslå en tid (valfritt)',
+    subject:'Kostnadsfritt samtal på 10 minuter', body:'Jag vill gärna boka ett kostnadsfritt samtal på 10 minuter om följande',
+    demo:'Visa gärna WhatsApp-exemplet under samtalet.',
+    topics:{
+      'roi-check':{label:'Lönsamhetskoll', heading:'Vad tar tid?', outcome:'Välj en uppgift, som att svara på bokningsfrågor. Vi räknar på hur mycket tid ni kan spara per vecka, med granskningen inräknad.'},
+      'partner-chat':{label:'Partnersamtal', heading:'Vem fakturerar kunden?', outcome:'Ta ett hotell som behöver svara gäster som kommer sent. Vi jämför vad ni kan tjäna på att förmedla kontakten eller sälja tjänsten under eget namn.'}
+    }
+  },
+  da: {
+    duration:'10 min', page:'Bed om en samtale', when:'Foreslå et tidspunkt (valgfrit)',
+    subject:'Gratis samtale på 10 minutter', body:'Jeg vil gerne bede om en gratis samtale på 10 minutter om følgende',
+    demo:'Vis mig gerne WhatsApp-eksemplet under samtalen.',
+    topics:{
+      'roi-check':{label:'ROI-tjek', heading:'Hvad tager tid?', outcome:'Vælg én opgave, fx at svare på spørgsmål om bookinger. Vi regner på, hvor meget tid I kan spare om ugen, når I også skal tjekke hvert svar.'},
+      'partner-chat':{label:'Partnersamtale', heading:'Hvem fakturerer kunden?', outcome:'Tag et hotel, der skal svare gæster, som ankommer sent. Vi sammenligner, hvad I kan tjene ved at henvise kunden eller sælge ydelsen i eget navn.'}
+    }
+  }
+};
+
 export function headerCall(lang, topic, mobile = false, onCallPage = false) {
-  const c = callCopy[lang];
-  const href = onCallPage ? '#request' : callUrl(lang, topic, 'header');
-  return '<a href="' + href + '" class="fr-button fr-purple fc-nav' + (mobile ? ' fc-mobile' : '') + '" aria-label="' + c.full + '">' + clockIcon + '<span>' + (mobile ? c.short : c.header) + '</span><small dir="auto">' + c.duration + '</small></a>';
+  const c = callCopy[lang], quick = quickCalls[lang];
+  const target = topic === 'secure-ai-automation' ? 'roi-check' : topic === 'partners' ? 'partner-chat' : topic;
+  const offer = quick.topics[target];
+  const href = onCallPage ? '#request' : callUrl(lang, target, 'header');
+  const label = offer ? offer.label : mobile ? c.short : c.header;
+  const full = offer ? offer.label + ' · ' + quick.subject : c.full;
+  return '<a href="' + href + '" class="fr-button fr-purple fc-nav' + (mobile ? ' fc-mobile' : '') + '" aria-label="' + full + '">' + clockIcon + '<span>' + label + '</span><small dir="auto">' + (offer ? quick.duration : c.duration) + '</small></a>';
 }
 
 export const callArrow = '<svg class="fc-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 15 15 4M6 4h9v9"/></svg>';
