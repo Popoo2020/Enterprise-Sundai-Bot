@@ -1,0 +1,73 @@
+#arrival-demo .arrival-context,
+#arrival-demo h3 {
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  color:#1d50bd;
+  letter-spacing:normal;
+  font-size:1rem;
+  line-height:1.35;
+}
+#arrival-demo .arrival-context {margin-bottom:1rem}
+#arrival-demo .arrival-card {
+  --pad:clamp(1.25rem,2.5vw,2.5rem);
+  background:white;
+  border:1px solid var(--rule);
+  border-radius:1rem;
+  min-width:0;
+}
+#arrival-demo .arrival-states {
+  display:grid;
+  gap:1.4rem;
+  padding:var(--pad);
+}
+#arrival-demo [data-arrival-panel] {
+  min-width:0;
+  border-radius:4px;
+}
+/* Reserve the height of the longest translation as the user steps through it. */
+#arrival-demo[data-arrival-state] [data-arrival-panel] {grid-area:1 / 1}
+#arrival-demo[data-arrival-state] [data-arrival-panel][hidden] {
+  display:block!important;
+  visibility:hidden;
+}
+#arrival-demo [data-arrival-panel=risk] h3 {color:#984809}
+#arrival-demo [data-arrival-panel=approved] h3 {color:#077050}
+#arrival-demo [data-arrival-panel=held] h3 {color:var(--muted)}
+#arrival-demo [data-arrival-panel] p {
+  color:var(--ink);
+  font-size:clamp(1.2rem,1.85vw,1.7rem);
+  line-height:1.34;
+  letter-spacing:-.015em;
+  font-weight:490;
+}
+#arrival-demo:lang(he) [data-arrival-panel] p {letter-spacing:normal}
+#arrival-demo[data-arrival-state] .arrival-states {padding-bottom:1.5rem}
+#arrival-demo .arrival-actions {
+  display:flex;
+  align-items:center;
+  gap:.6rem 1rem;
+  flex-wrap:wrap;
+  padding:0 var(--pad) var(--pad);
+}
+#arrival-demo .arrival-hold {
+  border:0;
+  padding:.5rem;
+  min-height:48px;
+  color:#124ec9;
+  background:transparent;
+  font-weight:580;
+}
+#arrival-demo .arrival-hold:hover {text-decoration:underline;text-underline-offset:.2em}
+#arrival-demo .arrival-note {
+  display:block;
+  padding:1rem var(--pad);
+  border-top:2px dashed var(--rule);
+  font-size:.9rem;
+  font-weight:430;
+  color:var(--muted);
+}
+@media(max-width:480px) {
+  #arrival-demo .arrival-actions {gap:.25rem}
+  #arrival-demo .arrival-actions button {flex:1 1 auto;padding-inline:.6rem}
+}

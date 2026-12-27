@@ -1,3 +1,10 @@
+import { whatsappLink, bookingUrl } from './sales-channels.mjs';
+const contactCopy = {
+  en: ['Choose a time', 'Message us on WhatsApp', 'Book a 10-minute Google Meet in your time zone. If no slot works, suggest another time using the form.','Request another time'],
+  he: ['לבחירת שעה פנויה', 'לשיחה בוואטסאפ', 'בחרו שיחת Google Meet של 10 דקות לפי השעון המקומי שלכם. אם השעות לא מתאימות, אפשר להציע מועד אחר בטופס.', 'הצעת מועד אחר'],
+  da: ['Vælg en ledig tid', 'Skriv på WhatsApp', 'Book 10 minutter på Google Meet i din tidszone. Passer tiderne ikke, kan du foreslå en anden tid i formularen.', 'Foreslå et andet tidspunkt'],
+  sv: ['Välj en ledig tid', 'Skriv på WhatsApp', 'Boka 10 minuter i Google Meet i din tidszon. Om tiderna inte passar kan du föreslå en annan tid i formuläret.', 'Föreslå en annan tid']
+};
 import { trainingLanguages } from './training-languages.mjs';
 import { renderHeader, renderFooter } from './frame.mjs';
 import { callCopy, quickCalls, topicKeys, contactEmail, clockIcon, callArrow } from './call.mjs';
@@ -8,6 +15,7 @@ const spoken = {he:'עברית', en:'English', sv:'Svenska', da:'Dansk'};
 
 export function renderCallPage(lang) {
   const c = callCopy[lang];
+  const [book, message, timing, another] = contactCopy[lang];
   const prefix = lang === 'en' ? '/' : '/' + lang + '/';
   const web = 'https://sundaibot.com' + (lang === 'he' ? '/' : prefix) + 'book/';
   const emailBody = c.hello + '\r\n\r\n' + c.body + ' ' + c.topics[0] + '.\r\n' + c.suggest;
@@ -19,10 +27,10 @@ export function renderCallPage(lang) {
     safe(c.outcomes[i]) + '">' + safe(c.topics[i]) + '</option>').join('') + shortOptions;
   const teaching = trainingLanguages[lang];
   const deliveryOptions = ['he','sv','en','da','no'].map((code,i) => '<option value="' + code + '">' + safe(teaching.names[i]) + '</option>').join('');
-  const css = ['shell','frame','call-page'].map(file => '<link rel="stylesheet" href="' + asset + file + '.css">').join('');
+  const css = ['shell','frame','call-page'].map(file => '<link rel="stylesheet" href="' + asset + file + '.css?v=dec27-contact">').join('');
   const pageOptions = {innerPage:true, booking:true};
-  const js = ['frame','call-page'].map(file => '<script defer src="' + asset + file + '.js"></script>').join('');
-  const cfg = {quick:{duration:quick.duration,page:quick.page,when:quick.when,subject:quick.subject,body:quick.body,demo:quick.demo,keys:Object.keys(quick.topics)},
+  const js = ['frame','call-page'].map(file => '<script defer src="' + asset + file + '.js?v=dec27-contact"></script>').join('');
+  const cfg = {quick:{duration:quick.duration,page:another,when:quick.when,subject:quick.subject,body:quick.body,demo:quick.demo,keys:Object.keys(quick.topics)},
     page:c.page, when:c.when, header:c.header, short:c.short, duration:c.duration, full:c.full,
     subject:c.subject, hello:c.hello, body:c.body, suggest:c.suggest, preferred:c.preferred, zone:c.zone,
     earliest:c.earliest, teachingLabel:teaching.label, selectDate:c.selectDate, address:contactEmail, web};
@@ -34,6 +42,11 @@ export function renderCallPage(lang) {
       <h1 id="fc-headline">${safe(c.headline)}</h1>
       <p class="fc-outcome" id="call-outcome" aria-live="polite">${safe(c.outcomes[0])}</p>
       <div class="fc-host"><span class="fc-clock">${clockIcon}</span><div><strong>${safe(c.who)}</strong><span><span id="fc-duration">${safe(c.duration)}</span> · ${safe(c.fee)}</span></div></div>
+      <div id="fc-direct" hidden>
+        <a class="fc-primary" target="_blank" rel="noopener noreferrer" href="${bookingUrl}">${book}${callArrow}</a>
+        <a id="fc-wa" href="${whatsappLink(lang)}" data-client="${whatsappLink(lang)}" data-partner="${whatsappLink(lang,true)}" target="_blank" rel="noopener noreferrer">${message}</a>
+        <p>${timing}</p>
+      </div>
     </section>
     <section class="fc-ticket" id="request" aria-labelledby="fc-title">
       <div class="fc-ticket-top"><span class="fc-stamp" aria-hidden="true">${clockIcon}</span><h2 id="fc-title">${safe(c.page)}</h2></div>

@@ -1,10 +1,28 @@
 import {readdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {callUrl} from './call.mjs';
+import en from './sales-en.mjs';
+import da from './sales-da.mjs';
+import sv from './sales-sv.mjs';
 import {serviceSlugs} from './services.mjs';
 import {agentWorkflowLink} from './agent-workflows.mjs';
 import {restyleDocument} from './legacy-archive.mjs';
 import {htmlEscape} from '../seo-render.mjs';
 import {caseHubs, projectPaths} from '../home-story.mjs';
+
+// These destinations exist in the branded site, outside the standalone planner build.
+function renderAutomationLinks(lang) {
+  const sales = {en, da, sv}[lang];
+  const base = lang === 'en' ? '/' : '/' + lang + '/';
+  const guidance = {
+    en: 'Starter covers one workflow on one channel. Growth adds a second channel and follow-up. For custom integrations, see Enterprise.',
+    da: 'Starter dækker én arbejdsgang på én kanal. Growth tilføjer en ekstra kanal og opfølgning. Se Enterprise, hvis I har brug for tilpassede integrationer.',
+    sv: 'Starter omfattar ett arbetsflöde i en kanal. Growth lägger till en andra kanal och uppföljning. Se Enterprise om ni behöver skräddarsydda integrationer.'
+  };
+  return `<p class="small">${htmlEscape(guidance[lang])}</p>
+    <div class="actions"><a class="text-link" href="${base}services/secure-ai-automation/#plans">${htmlEscape(sales.fees)}</a>
+    <a class="text-link" href="${callUrl(lang,'roi-check','service')}">${htmlEscape(sales.roi)}</a></div>`;
+}
 
 const trustPages = new Set(['trust/index.html', 'da/tillid/index.html', 'sv/tillit/index.html', 'he/trust/index.html']);
 
@@ -78,6 +96,7 @@ export async function rebrandLegacyPages(staging, isPublic) {
     const interactiveScripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)]
       .map(match => match[1]).filter(src => !src.startsWith('/assets/scroll-reveal.js'));
     const planner = /data-service-planner\b/.test(html);
+    if (planner && slug === 'secure-ai-automation') html = html.replace('<!--automation-links-->', renderAutomationLinks(lang));
     const document = restyleDocument({
       html, lang, languagePaths, isPublic, bodyScripts: interactiveScripts,
       mainClass: 'lp-page', styles: body[1] === 'decision-review' ? ['legacy-pages', 'decision-memo'] : ['legacy-pages'],

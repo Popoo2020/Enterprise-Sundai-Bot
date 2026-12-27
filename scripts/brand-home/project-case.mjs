@@ -11,9 +11,10 @@ const services = {en: '/services/', da: '/da/ydelser/', sv: '/sv/tjanster/'};
 export function renderProjectCase(lang) {
   const c = storyCopy[lang];
   const base = lang === 'en' ? '/' : '/' + lang + '/';
-  const routes = lang === 'he'
-    ? {bookingUrl: callUrl(lang, 'secure-ai-automation', 'case-study'), assistantUrl: base + 'services/private-ai-agents-rag/'}
-    : {book: base + 'book/', services: services[lang]};
+  const routes = {
+    bookingUrl: callUrl(lang, 'roi-check', 'case-study'),
+    assistantUrl: lang === 'he' ? base + 'services/private-ai-agents-rag/' : services[lang] + '#ai-assistants'
+  };
   const options = {innerPage: true, languagePaths: projectPaths};
   const breadcrumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     {'@type': 'ListItem', position: 1, name: homeLabels[lang], item: origin + base},

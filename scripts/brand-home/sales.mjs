@@ -6,6 +6,9 @@ import he from './sales-he.mjs';
 import da from './sales-da.mjs';
 import sv from './sales-sv.mjs';
 import { conversations } from './sales-chat.mjs';
+import { renderArrivalDemo } from './arrival-demo.mjs';
+import { renderFounderProof } from './founder-proof.mjs';
+import { whatsappLink } from './sales-channels.mjs';
 
 const copy = {en, he, da, sv};
 const base = lang => lang === 'en' ? '/' : '/' + lang + '/';
@@ -15,6 +18,14 @@ const download = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m
 const check = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m3 10 5 5 9-10"/></svg>';
 const primary = (url, name) => `<a class="sk-primary" href="${url}">${name}${arrow}</a>`;
 const handout = (name, label) => `<a class="sk-file" download href="/downloads/SundAI_${name}_Brief.pdf">${download}${label}</a>`;
+const contactLabels = {
+  en: 'Message SundAI on WhatsApp',
+  he: 'לשליחת הודעה ל־SundAI בוואטסאפ',
+  sv: 'Skriv till SundAI på WhatsApp',
+  da: 'Skriv til SundAI på WhatsApp'
+};
+const contact = (lang, partner = false) => `<a class="sk-contact" href="${whatsappLink(lang, partner)}" rel="noreferrer">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a9 9 0 1 1 4 5l-5 1 1-6Zm4-5h8m-8 4h5"/></svg>${contactLabels[lang]}</a>`;
 // The travel card is an illustration, never a request sent by a visitor.
 function ticket(t){
   return `<div class="sk-stage">
@@ -77,7 +88,8 @@ function chat(t,locale,url){
   return `<section id="whatsapp" class="sk-band"><div class="sk-section sk-wrap sk-halves">
     <div><h2>${t.chat}</h2><p>${t.demoNote}</p>
      <div class="sk-languages" role="group" aria-label="WhatsApp" hidden>${Object.entries(conversations).map(([id,d])=>`<button type="button" lang="${id}" aria-pressed="${id===key}" aria-controls="demo-${id}">${d[0]}</button>`).join('')}</div>
-     <a class="sk-text" href="${url}&amp;demo=whatsapp">${t.demoRequest}${arrow}</a>
+     <div class="sk-chat-actions"><a class="sk-text" href="${url}&amp;demo=whatsapp">${t.demoRequest}${arrow}</a>
+       ${contact(locale)}</div>
     </div>
     <div class="sk-messages"><div aria-live="polite" class="sk-transcript">${Object.entries(conversations).map(([id,d])=>`<ol lang="${id}" dir="${id==='he'?'rtl':'ltr'}" id="demo-${id}"${id===key?'':' hidden'}>${d.slice(2,8).map((msg,i)=>`<li><strong>${i%2?d[1]:'SundAI'}</strong>${msg}</li>`).join('')}</ol>`).join('')}</div>
     <button class="sk-switch" id="sk-more" type="button" hidden><span>${t.more}</span><span hidden>${t.reset}</span>${arrow}</button></div>
@@ -108,20 +120,24 @@ export function renderSales(lang,partner=false){
   const action=primary(url,partner?t.talk:t.roi);
   const title=partner?t.partnerHeadline:t.headline;
   const assets='/assets/brand-home/';
+  const styles = ['shell','frame','services','sales','founder-proof'];
+  if (!partner) styles.push('arrival-demo');
   return `<!doctype html><html lang="${lang}" dir="${lang==='he'?'rtl':'ltr'}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0a0b0d"><title>${name} | SundAI</title><meta name="description" content="${lead}">
-  <link rel="icon" href="/assets/favicon.svg">${['shell','frame','services','sales'].map(n=>`<link rel="stylesheet" href="${assets}${n}.css">`).join('')}
-  <script defer src="${assets}frame.js"></script><script defer src="${assets}sales.js"></script></head>
+  <link rel="icon" href="/assets/favicon.svg">${styles.map(n=>`<link rel="stylesheet" href="${assets}${n}.css">`).join('')}
+  <script defer src="${assets}frame.js"></script><script defer src="${assets}sales.js"></script>
+  ${partner ? '' : `<script defer src="${assets}arrival-demo.js"></script>`}</head>
   <body class="sk"><a class="fr-skip" href="#main">${t.skip}</a>${renderHeader(lang,options)}
   <main id="main"><section class="sk-hero"><div class="sk-wrap">
     <div class="sk-intro"><p class="sk-label">${name}</p><h1>${title[0]} <span>${title[1]}</span></h1>
     <p class="sk-lead">${lead}</p><p class="sk-start">${partner?t.partnersFor:t.start}</p>
     <div class="sk-actions">${action}<a class="sk-line" href="${partner?'#tracks':'#plans'}">${partner?t.compare:t.fees}</a></div></div>
     ${partner?receipt(t):ticket(t)}</div></section>
-    ${partner?partnerSections(t,lang):scenarios(t)+chat(t,lang,url)+packages(t)+calculator(t)+security(t,lang)}
+    ${partner?partnerSections(t,lang):renderArrivalDemo(lang)+scenarios(t)+chat(t,lang,url)+packages(t)+calculator(t)+security(t,lang)}
+    ${renderFounderProof(lang,partner)}
     <section class="sk-close"><div class="sk-wrap sk-section sk-halves"><div><h2>${partner?t.partnerClose:t.close}</h2>
-    <p>${partner?t.partnerEnd:t.closeText}</p></div><div>${action}${partner?'':`<a class="sk-line" href="${partners[lang]}">${t.resources[3]}</a>`}</div></div></section>
+    <p>${partner?t.partnerEnd:t.closeText}</p></div><div>${action}${contact(lang,partner)}${partner?'':`<a class="sk-line" href="${partners[lang]}">${t.resources[3]}</a>`}</div></div></section>
     ${partner?'':`<nav class="sk-links sk-wrap" aria-label="${t.resources[0]}"><a href="${base(lang)}read/ai-cost-per-approved-quote/">${t.resources[1]}</a><a href="${base(lang)}services/shopify-first-order/">${t.resources[2]}</a></nav>`}
   </main>${renderFooter(lang,options)}</body></html>`;
 }

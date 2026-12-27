@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import {access, readdir, readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+import {quickCalls} from '../../scripts/brand-home/call.mjs';
+import {whatsappLink} from '../../scripts/brand-home/sales-channels.mjs';
 import {searchCopy} from '../../scripts/brand-home/search-copy.mjs';
 import {subsidyGuide} from '../../scripts/brand-home/subsidy-guide.mjs';
 import {articleSlugs, guides} from '../../scripts/brand-home/knowledge-data.mjs';
@@ -679,10 +682,10 @@ test('the library exposes each retained guide at its established URL in the curr
 
 test('automation, workshops and editorial series stay localised and actionable', async () => {
   const headlines = {
-    en: "AI security and cost control",
-    he: "אבטחת AI לעסקים ובקרת עלויות",
-    sv: "Säker AI med koll på kostnaderna",
-    da: "Sikker AI med styr på udgifterne"
+    en: "Automate the busywork. Protect what matters.",
+    he: "תנו ל־AI לטפל בשגרה. שמרו על מה שחשוב.",
+    sv: "Automatisera rutinerna. Skydda det viktiga.",
+    da: "Automatisér rutinerne. Beskyt det vigtigste."
   };
   const opening = {
     en: "For businesses that handle client data",
@@ -696,18 +699,6 @@ test('automation, workshops and editorial series stay localised and actionable',
     sv: 'Kraven först. AI sedan.',
     da: 'Kravene først. AI bagefter.'
   };
-  const closing = {
-    en: "Is your AI secure and worth the cost?",
-    he: "האם ה־AI שלכם בטוח ומשתלם?",
-    sv: "Använder ni AI säkert och lönsamt?",
-    da: "Bruger I AI sikkert, og betaler det sig?"
-  };
-  const hint = {
-    en: "In a free 20-minute call, we’ll choose one workflow and identify which risks and costs to check. No sensitive data needed.",
-    he: "בשיחת היכרות של 20 דקות נבחר יחד תהליך אחד ונבין אילו סיכונים ועלויות חשוב לבדוק. אין צורך לשתף מידע רגיש.",
-    sv: "På 20 minuter väljer vi ett arbetsflöde och går igenom vilka risker och kostnader vi bör granska. Ni behöver inte dela känsliga uppgifter.",
-    da: "På 20 minutter vælger vi én arbejdsgang og ser på, hvilke risici og udgifter vi bør undersøge. I behøver ikke dele følsomme oplysninger."
-  };
   const trust = {en:'/trust/',he:'/he/trust/',sv:'/sv/tillit/',da:'/da/tillid/'};
   const topics = {
     'ai-token-waste-architecture-audit':'secure-ai-automation',
@@ -718,8 +709,12 @@ test('automation, workshops and editorial series stay localised and actionable',
   assert.equal(new Set(articleSlugs).size,articleSlugs.length);
   for (const lang of languages) {
     const home = await readFile(publicFile(routeFor(lang)), 'utf8');
-    assert.ok(home.includes('<h2>' + closing[lang] + '</h2>'), lang + ' closing invitation');
-    assert.ok(home.includes(hint[lang]), lang + ' call scope and privacy');
+    const quick = quickCalls[lang], offer = quick.topics['roi-check'];
+    const closingSection = home.match(/<section class="fr-close"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(closingSection?.includes('<h2>' + offer.heading + '</h2>'), lang + ' closing invitation');
+    assert.ok(closingSection.includes('<p>' + offer.outcome + '</p>'), lang + ' ROI check scope');
+    assert.ok(closingSection.includes('<strong>' + offer.label + '</strong><small>' + quick.subject + '</small>'), lang + ' short call label and duration');
+    assert.match(quick.subject, /\b10\b/);
     const pageCopy = home.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(pageCopy, /—|&mdash;|&#(?:8212|x2014);|--/i, lang + ' homepage punctuation');
     const title = home.match(/<h1 class="fr-title" id="fr-title">([\s\S]*?)<\/h1>/)?.[1];
@@ -732,6 +727,7 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.ok(hrefs(hero).includes(routeFor(lang,'partners')), lang+' partner route');
     assert.ok(hrefs(home).includes(routeFor(lang,'services','secure-ai-automation')), lang+' keeps the automation service accessible');
     const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
+    assert.equal(hrefs(header).filter(href => href === routeFor(lang,'intro-call') + '?topic=roi-check&via=header').length, 3, lang + ' home ROI request on desktop, mobile and drawer');
     assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
     assert.ok(hrefs(hero).includes('#courses'), lang+' links to the full workshop catalogue');
     assert.equal(hero.match(/<p class="fr-lead(?: |")/g)?.length, 1, lang+' single business message');
@@ -752,8 +748,7 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.equal(sample.match(/role="tab"/g)?.length, 3, lang + ' report controls');
     assert.equal(sample.match(/role="tabpanel"/g)?.length, 3, lang + ' report panels');
     assert.match(sample, /<input\b[^>]*type="range"/, lang + ' quote volume control');
-    const closingSection = home.match(/<section class="fr-close"[\s\S]*?<\/section>/)?.[0];
-    assert.deepEqual(hrefs(closingSection), ['organisations','schools'].map(topic =>
+    assert.deepEqual(hrefs(closingSection), ['roi-check','schools'].map(topic =>
       routeFor(lang,'intro-call')+'?topic='+topic+'&via=footer'), lang + ' business first, education still available');
     assert.ok(hrefs(sample).includes('#example-enquiries'), lang + ' report links to the workflow example');
     assert.ok(hrefs(sample).includes(trust[lang]+'#before-launch'), lang+' report links to project evidence');
@@ -851,14 +846,15 @@ test('each homepage pairs the founder with a localised IT offer, proof and two w
     assert.match(page, /<details class="biz-library">\s*<summary id="examples-title">/);
     assert.doesNotMatch(training, /<details[^>]*\sopen\b/);
     assert.ok(hrefs(partners).includes(routeFor(lang, 'intro-call') + '?topic=it-provider&via=partner'), lang);
-    assert.ok(hrefs(page).includes(routeFor(lang, 'intro-call') + '?topic=organisations&via=service'), lang);
+    const actions = page.match(/<div class="biz-actions">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(hrefs(actions).includes(routeFor(lang, 'intro-call') + '?topic=roi-check&via=service'), lang + ' business ROI request');
   }
 });
 
 test('business examples pair a short project title with evidence and a local call in every language', async () => {
   const topics = {
-    onboarding: 'private-ai-agents-rag', enquiries: 'secure-ai-automation',
-    orders: 'shopify-first-order', briefings: 'secure-ai-automation',
+    onboarding: 'private-ai-agents-rag', enquiries: 'roi-check',
+    orders: 'shopify-first-order', briefings: 'roi-check',
     incidents: 'cloud-security', access: 'cloud-security',
     approvals: 'private-ai-agents-rag', 'evidence-review': 'compliance-ai-governance'
   };
@@ -891,8 +887,36 @@ test('automation and partner offers keep separate 10-minute requests, examples a
     const partner = routeFor(lang, 'partners');
     const service = routeFor(lang, 'services', 'secure-ai-automation');
     const call = routeFor(lang, 'intro-call');
-    const client = main(await read(service));
-    const agency = main(await read(partner));
+    const clientHtml = await read(service), agencyHtml = await read(partner);
+    const client = main(clientHtml), agency = main(agencyHtml);
+    const demoStart = client.indexOf('id="arrival-demo"');
+    assert.ok(demoStart > client.indexOf('data-ticket') && demoStart < client.indexOf('id="examples"'));
+    assert.match(clientHtml, /<script defer src="\/assets\/brand-home\/arrival-demo\.js"><\/script>/);
+    assert.ok(clientHtml.indexOf('/arrival-demo.css') > clientHtml.indexOf('/sales.css'));
+    assert.doesNotMatch(agencyHtml, /arrival-demo/);
+    const links = [whatsappLink(lang), whatsappLink(lang, true)];
+    assert.notEqual(...links);
+    const chat = client.match(/<section id="whatsapp"[\s\S]*?<\/section>/)?.[0];
+    assert.deepEqual(hrefs(chat), [call + '?topic=roi-check&via=service&demo=whatsapp',links[0]]);
+    for (const [isPartner,html,body,route] of [[false,clientHtml,client,service],[true,agencyHtml,agency,partner]]) {
+      const topic = isPartner ? 'partner-chat' : 'roi-check';
+      const header = html.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
+      assert.equal(hrefs(header).filter(v=>v===call+'?topic='+topic+'&via=header').length,3,route+' desktop, mobile and drawer call links');
+      assert.ok(html.includes('<link rel="canonical" href="https://sundaibot.com'+route+'">'));
+      assert.ok(html.indexOf('/founder-proof.css') > html.indexOf('/sales.css'));
+      const founder = body.match(/<section[^>]+id="founder"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(founder?.includes(founderName(lang)) && hrefs(founder).includes(profileRoutes[lang]),route+' founder and profile');
+      assert.match(founder, /34\s*%/);
+      assert.doesNotMatch(founder, /73\s*%|Pizza|restaurant|restaurang|מסעדה/i,route+' commercial founder profile');
+      assert.deepEqual(hrefs(founder).filter(url=>!url.startsWith('/assets/')), [profileRoutes[lang]]);
+      assert.ok(body.indexOf(founder) < body.indexOf('class="sk-close"'));
+      const closing = body.match(/<section class="sk-close"[\s\S]*?<\/section>/)?.[0];
+      const whatsapp = links[Number(isPartner)];
+      assert.ok(hrefs(closing).includes(whatsapp),route+' direct contact');
+      assert.match(whatsapp,/^https:\/\/wa\.me\/4581907480\?text=[^\s&]+$/);
+      assert.match(closing, /class="sk-contact"[^>]+rel="noreferrer"/);
+      assert.equal(hrefs(body).filter(url=>url.startsWith('https://wa.me/')).length,isPartner?1:2);
+    }
     const request = main(await read(call));
     assert.ok(sitemap.includes('https://sundaibot.com' + partner));
     assert.ok(hrefs(client).includes(partner));
@@ -919,6 +943,44 @@ test('automation and partner offers keep separate 10-minute requests, examples a
       const bytes = await readFile(path.join(output,url));
       assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
       assert.ok(bytes.equals(await readFile(path.join(repo,'site',url))));
+    }
+  }
+});
+
+test('arrival demo activates both decisions locally and returns focus to the next panel', async () => {
+  const root = await builtPublicSite();
+  const script = await readFile(path.join(root,'assets/brand-home/arrival-demo.js'),'utf8');
+  for (const lang of languages) {
+    const page = await readFile(path.join(root,routeFor(lang,'services','secure-ai-automation'),'index.html'),'utf8');
+    const section = page.match(/<section[^>]+id="arrival-demo"[\s\S]*?<\/section>/)[0];
+    let focused;
+    const panels = [...section.matchAll(/<div data-arrival-panel="(\w+)"([^>]*)>/g)].map(([,name,attrs]) => ({
+      dataset:{arrivalPanel:name}, hidden:attrs.includes('hidden'), focus(){ focused = name; }
+    }));
+    const buttons = [...section.matchAll(/<button type="button" data-arrival-action="(\w+)"([^>]*)>/g)].map(([,name,attrs]) => ({
+      dataset:{arrivalAction:name}, hidden:attrs.includes('hidden'),
+      addEventListener(event,handler){ assert.equal(event,'click'); this.click = handler; }
+    }));
+    const actions = {hidden:section.includes('class="arrival-actions" hidden')};
+    const visible = (elements, key) => elements.filter(el=>!el.hidden).map(el=>el.dataset[key]);
+    assert.deepEqual(visible(panels,'arrivalPanel'),['risk','review'],lang+' readable without scripting');
+    assert.ok(actions.hidden && buttons.every(button=>button.hidden));
+    const demo = {
+      dataset:{},
+      querySelector:selector=>selector==='.arrival-actions'?actions:null,
+      querySelectorAll:selector=>({'[data-arrival-panel]':panels,'[data-arrival-action]':buttons})[selector]
+    };
+    runInNewContext(script,{document:{getElementById:id=>id==='arrival-demo'?demo:null}});
+    assert.equal(actions.hidden,false);
+    for (const [action, state, available] of [
+      [null,'risk',['review']], ['review','review',['approve','hold']], ['approve','approved',['reset']],
+      ['reset','risk',['review']], ['review','review',['approve','hold']], ['hold','held',['reset']], ['reset','risk',['review']]
+    ]) {
+      if (action) buttons.find(el=>el.dataset.arrivalAction===action && !el.hidden).click();
+      assert.equal(demo.dataset.arrivalState,state);
+      assert.deepEqual(visible(panels,'arrivalPanel'),[state]);
+      assert.deepEqual(visible(buttons,'arrivalAction'),available);
+      if (action) assert.equal(focused,state);
     }
   }
 });

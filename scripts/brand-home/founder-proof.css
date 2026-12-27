@@ -1,0 +1,58 @@
+.sk-founder-grid {
+  --founder-gap:clamp(2rem,3.2vw,3.4rem);
+  display:grid;
+  grid-template-columns:clamp(9rem,12.5vw,11.75rem) minmax(0,.75fr) minmax(0,1.25fr);
+  grid-template-areas:"portrait name bio" "stories stories stories";
+  gap:var(--founder-gap);
+  align-items:center;
+}
+.sk-founder img {grid-area:portrait;width:100%;height:auto;border-radius:1rem}
+.sk-founder header {grid-area:name}
+.sk main .sk-founder header p {color:#174ebf;font-size:1rem;font-weight:570;margin-bottom:.42rem}
+.sk main .sk-founder h2 {font-size:clamp(2rem,3.2vw,3.4rem)}
+.sk-founder-bio {grid-area:bio}
+.sk-founder-stories {
+  grid-area:stories;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--founder-gap);
+  border-top:1px solid #c3d0e5;
+  padding-top:var(--founder-gap);
+}
+.sk-founder-stories small {display:block;color:#174ebf}
+.sk main .sk-founder h3 {font-size:clamp(1.35rem,1.85vw,1.86rem);letter-spacing:-.025em;line-height:1.15;margin-top:.75rem}
+.sk-founder-sales h3 {display:flex;align-items:center;gap:.4em .7em}
+.sk-founder-sales bdi {font-size:clamp(3.2rem,5.2vw,5rem);letter-spacing:-.055em;color:#164ec5;line-height:1;white-space:nowrap}
+.sk main .sk-founder strong {font-weight:620;color:#164ec5;white-space:nowrap}
+.sk .sk-founder .sk-text {margin-top:.65rem}
+@media (max-width:1000px) {
+  .sk-founder-grid {
+    grid-template-columns:9rem minmax(0,1fr);
+    grid-template-areas:"portrait name" "portrait bio" "stories stories";
+    row-gap:1rem;
+  }
+  .sk-founder header {align-self:end}
+  .sk-founder-bio {align-self:start}
+  .sk-founder-stories {margin-top:1rem}
+  .sk-founder-sales h3 {flex-direction:column;align-items:start}
+}
+@media (max-width:800px) {
+  .sk-founder-grid {
+    --founder-gap:1.5rem;
+    grid-template-columns:clamp(5rem,25vw,7rem) minmax(0,1fr);
+    grid-template-areas:"portrait name" "bio bio" "stories stories";
+    gap:1.3rem clamp(1rem,4vw,1.6rem);
+  }
+  .sk-founder header {align-self:center}
+  .sk main .sk-founder h2 {font-size:clamp(1.65rem,6.45vw,2.5rem)}
+  .sk main .sk-founder header p {font-size:.94rem}
+  .sk-founder-stories {grid-template-columns:minmax(0,1fr);margin-top:0}
+  .sk-founder-sales h3 {flex-flow:row wrap;align-items:center}
+  .sk-founder-sales h3 span {flex:1 1 14rem}
+  .sk .sk-founder .sk-text {margin-top:.35rem}
+}
+
+@media(min-width:1001px){
+ .sk-founder-sales{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:var(--founder-gap);align-items:center}
+ .sk-founder-sales p{grid-area:1/2/3/3;margin:0!important}
+}

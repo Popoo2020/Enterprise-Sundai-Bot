@@ -19,7 +19,7 @@
   const manual = document.getElementById('fc-manual');
   const web = document.getElementById('fc-online');
   const query = new URLSearchParams(location.search);
-  const allowedSources = ['header','school-banner','footer','course','course-outcome','service','hero','partner','partners','training-partners','article','market-research-with-ai','diagnose-signup-dropoff'];
+  const allowedSources = ['header','case-study','example-briefings','example-enquiries','school-banner','footer','course','course-outcome','service','hero','partner','partners','training-partners','article','market-research-with-ai','diagnose-signup-dropoff'];
   const via = allowedSources.includes(query.get('via')) ? query.get('via') : '';
   const validTopic = value => Array.from(topic.options).some(option => option.value === value);
   if (validTopic(query.get('topic'))) topic.value = query.get('topic');
@@ -41,6 +41,12 @@
     const short = cfg.quick.keys.includes(topic.value);
     const copy = short ? cfg.quick : cfg;
     root.classList.toggle('fc-quick', short);
+    const direct = document.getElementById('fc-direct');
+    const chat = document.getElementById('fc-wa');
+    if (direct && chat) {
+      direct.hidden = !short;
+      chat.href = topic.value === 'partner-chat' ? chat.dataset.partner : chat.dataset.client;
+    }
     const label = topic.selectedOptions[0].text;
     document.title = (short ? label + ' · ' + copy.duration : copy.page) + ' | SundAI';
     document.getElementById('fc-title').textContent = copy.page;

@@ -1,14 +1,14 @@
 import { agentWorkflowLink } from './agent-workflows.mjs';
-import { callUrl } from './call.mjs';
+import { callUrl, quickCalls } from './call.mjs';
 import { projectPaths } from '../home-story.mjs';
 
 const github = 'https://github.com/Popoo2020/';
 const portfolio = github + 'Popoo2020/tree/main/';
 const examples = [
   ['onboarding', 'private-ai-agents-rag', null],
-  ['enquiries', 'secure-ai-automation', github + 'Enterprise-Sundai-Bot/blob/main/site/functions/api/contact.js'],
+  ['enquiries', 'roi-check', github + 'Enterprise-Sundai-Bot/blob/main/site/functions/api/contact.js'],
   ['orders', 'shopify-first-order', portfolio + 'case-studies/shopify-launch-workflow'],
-  ['briefings', 'secure-ai-automation', portfolio + 'case-studies/denmark-in-5-azure'],
+  ['briefings', 'roi-check', portfolio + 'case-studies/denmark-in-5-azure'],
   ['incidents', 'cloud-security', github + 'Sentinel-AI-AutoTriage'],
   ['access', 'cloud-security', github + 'Multi-Cloud-Identity-Governance/blob/main/examples/output/failed-removal/report.md'],
   ['approvals', 'private-ai-agents-rag', github + 'Secure-Agent-Control-Plane'],
@@ -266,6 +266,8 @@ export function workflowExamples(locale, planner) {
   const c = copy[locale];
   const rows = examples.map(([key, topic, url]) => {
     const [title, built, use, metric] = c.items[key].map(escape);
+    const quick = quickCalls[locale];
+    const action = topic === 'roi-check' ? quick.topics[topic].label + ' · ' + quick.duration : c.discuss;
     const proofLang = url ? 'en' : locale;
     const label = c.source + (proofLang === locale ? '' : ' (' + c.language + ')');
     return `<details class="pc-course biz-case" id="example-${key}">
@@ -274,7 +276,7 @@ export function workflowExamples(locale, planner) {
         <p>${built}</p><p>${use}</p>
         <p class="biz-measure"><b>${c.measure}</b> ${metric}</p>
         <div class="biz-links">
-          <a href="${callUrl(locale,topic,'example-'+key)}">${c.discuss}</a>
+          <a href="${callUrl(locale,topic,'example-'+key)}">${action}</a>
           <a href="${url || projectPaths[proofLang]}" hreflang="${proofLang}">${label}</a>
           ${links[key] || ''}
         </div>

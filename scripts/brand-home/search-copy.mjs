@@ -5,8 +5,8 @@ export const searchCopy = {
   he:{
     socialLogo:'סמל SundAI עם האותיות SAI ועיגול טורקיז',
     guideCover:'תמונת שער של SundAI עם הכיתוב באנגלית “Compliance first. AI second.”',
-    home:'אבטחת AI לעסקים ובקרת עלויות',
-    homeLead:'גלו לאילו נתוני לקוחות ה־AI שלכם ניגש וכמה עולה כל פנייה. נעזור לתקן הרשאות ולהתכונן למבדק ISO. לבתי ספר אנחנו מציעים סדנאות AI עם TechBuddy.',
+    home:'אוטומציה מאובטחת לעסקים עם AI',
+    homeLead:'נחבר את ה־AI לוואטסאפ, למייל ולמערכות הקיימות בעסק. הצוות שלכם יאשר כל תשובה וכל שינוי ביומן. גלו איך זה עובד וכמה זה עולה. הקמה החל מ־995 אירו.',
     homeServices:{
       'services/cloud-security/':'בדיקת הרשאות גישה לנתוני לקוחות',
       'services/secure-ai-automation/':'אוטומציה מאובטחת ובדיקת עלויות AI',
@@ -21,8 +21,8 @@ export const searchCopy = {
   en:{
     socialLogo:'SundAI logo with the letters SAI and a turquoise ring',
     guideCover:'SundAI cover reading “Compliance first. AI second.”',
-    home:'AI Security and Cost Control for Businesses',
-    homeLead:'Check which client data your AI can access, measure costs per task and prepare for ISO audits. We also run AI workshops for schools with TechBuddy.',
+    home:'Secure AI Automation for Businesses',
+    homeLead:'Connect AI to WhatsApp, email and the tools you already use. Your team approves replies and booking changes. Explore workflows and setup costs from €995.',
     homeServices:{
       'services/cloud-security/':'Client data access reviews',
       'services/secure-ai-automation/':'Secure AI automation and cost reviews',
@@ -37,8 +37,8 @@ export const searchCopy = {
   sv:{
     socialLogo:'SundAIs logotyp med bokstäverna SAI och en turkos ring',
     guideCover:'Omslag från SundAI med texten ”Compliance first. AI second.”',
-    home:'AI-säkerhet och kostnadskontroll för företag',
-    homeLead:'Se vilka kunduppgifter era AI-verktyg kan läsa och vad varje ärende kostar. Vi hjälper er inför ISO-revisioner och håller workshoppar för skolor med TechBuddy.',
+    home:'Säker AI-automatisering för företag',
+    homeLead:'Anslut AI till WhatsApp, mejl och era befintliga verktyg. Ni godkänner varje svar och bokningsändring. Se exempel och priser för installation från 995 €.',
     homeServices:{
       'services/cloud-security/':'Granskning av åtkomst till kunduppgifter',
       'services/secure-ai-automation/':'Säker AI-automatisering och kostnadsanalys',
@@ -53,8 +53,8 @@ export const searchCopy = {
   da:{
     socialLogo:'SundAIs logo med bogstaverne SAI og en turkis ring',
     guideCover:'Forside fra SundAI med teksten ”Compliance first. AI second.”',
-    home:'AI-sikkerhed og omkostningsstyring for virksomheder',
-    homeLead:'Se, hvilke kundedata jeres AI har adgang til, og hvad hver sag koster. Vi hjælper jer med at forberede en ISO-audit og holder skoleworkshops med TechBuddy.',
+    home:'Sikker AI-automatisering for virksomheder',
+    homeLead:'Kobl AI til WhatsApp, mail og de værktøjer, I allerede bruger. I godkender svar og ændringer i kalenderen. Se eksempler og priser på opsætning fra 995 €.',
     homeServices:{
       'services/cloud-security/':'Gennemgang af adgang til kundedata',
       'services/secure-ai-automation/':'Sikker AI-automatisering og omkostningsanalyse',

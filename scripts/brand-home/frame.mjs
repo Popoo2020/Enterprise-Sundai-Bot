@@ -3,7 +3,7 @@ import { trainingPartners } from './training-partners.mjs';
 import { courseTopics } from './search-copy.mjs';
 import { renderFrameworkStrip, trustPaths } from './framework-strip.mjs';
 import { knowledge, articleSlugs, guideIndex } from './knowledge-data.mjs';
-import { callCopy, callUrl, headerCall, topicKeys, callArrow } from './call.mjs';
+import { callCopy, callUrl, headerCall, quickCalls, topicKeys, callArrow } from './call.mjs';
 const locales = {
   en: {
     schools:'Courses', org:'Business services', work:'Our work', resources:'Articles & FAQs', courses:'School programmes', teams:'Services for organisations',
@@ -14,8 +14,6 @@ const locales = {
     guides:'Free guides', guidesSub:'Practical resources you can use before a project.', trust:'Evidence & trust', trustSub:'Inspect the work, the platform choices and the methods.',
     about:'About SundAI', aboutSub:'Meet the people behind the training and project work.', menu:'Menu', language:'Language', pilot:'School pilot', talk:'Talk to us', nav:'Main navigation',
     studentEg:'The student project', studentLine:'Which offer really costs less?', studentLink:'See the school programmes', orgEg:'From our work', orgLine:'Can AI close a security incident?',orgLink:'See the Sentinel example',
-    footerH: "Is your AI secure and worth the cost?", footerP: "In a free 20-minute call, we’ll choose one workflow and identify which risks and costs to check. No sensitive data needed.",
-    footerCall: "Book a free call", footerWorkflow: "Discuss one AI workflow with Eric.",
     schoolLong:'A pilot for my school',orgLong:'A call about my organisation',pilotSub:'90 minutes with one group.',callSub:'A free 20-minute fit call.', privacy:'Privacy',terms:'Terms',a11y:'Accessibility',toTop:'Back to top',four:'All courses', legalName:'Operated by RIIMON HOLDINGS LTD', begin:'Skip to navigation destination'
   },
   he: {
@@ -27,8 +25,6 @@ const locales = {
     guides:'מדריכים ללא תשלום',guidesSub:'חומרי עבודה שאפשר להיעזר בהם כבר לפני תחילת הפרויקט.',trust:'ניסיון ושיטות עבודה',trustSub:'הכירו את הפרויקטים, הכלים ושיטות הבדיקה שלנו.',
     about:'אודות SundAI (באנגלית)',aboutSub:'הכירו את מי שמוביל את ההדרכות והפרויקטים.',menu:'תפריט',language:'שפה',pilot:'פיילוט לבית ספר',talk:'שיחת היכרות',nav:'ניווט ראשי',
     studentEg:'פרויקט התלמידים',studentLine:'איזו הצעה באמת זולה יותר?',studentLink:'למסלולי בתי הספר',orgEg:'מהעבודה שלנו',orgLine:'האם AI יכול לסגור אירוע אבטחה?',orgLink:'לדוגמה של Microsoft Sentinel',
-    footerH: "האם ה־AI שלכם בטוח ומשתלם?", footerP: "בשיחת היכרות של 20 דקות נבחר יחד תהליך אחד ונבין אילו סיכונים ועלויות חשוב לבדוק. אין צורך לשתף מידע רגיש.",
-    footerCall: "לתיאום שיחת היכרות חינם", footerWorkflow: "שיחה עם אריק על תהליך אחד בעסק שלכם.",
     schoolLong:'פיילוט לבית הספר שלנו',orgLong:'שיחת היכרות לארגון שלנו',pilotSub:'90 דקות עם קבוצה אחת.',callSub:'20 דקות, ללא תשלום.',privacy:'פרטיות',terms:'תנאי שימוש',a11y:'נגישות',toTop:'חזרה לראש העמוד',four:'לכל הקורסים',legalName:'מופעל על ידי RIIMON HOLDINGS LTD',begin:'דלגו ליעד בתפריט'
   },
   sv: {
@@ -40,8 +36,6 @@ const locales = {
     guides:'Kostnadsfria guider',guidesSub:'Praktiska underlag som ni kan använda redan före projektstart.',trust:'Erfarenhet och arbetssätt',trustSub:'Ta del av våra exempel, verktygsval och metoder.',
     about:'Om SundAI',aboutSub:'Möt personerna bakom utbildningarna och projekten.',menu:'Meny',language:'Språk',pilot:'Skolpilot',talk:'Kontakta oss',nav:'Huvudmeny',
     studentEg:'Elevprojektet',studentLine:'Vilket erbjudande är egentligen billigast?',studentLink:'Utforska skolprogrammen',orgEg:'Från våra uppdrag',orgLine:'Kan AI avsluta en säkerhetsincident?',orgLink:'Se exemplet med Microsoft Sentinel',
-    footerH: "Använder ni AI säkert och lönsamt?", footerP: "På 20 minuter väljer vi ett arbetsflöde och går igenom vilka risker och kostnader vi bör granska. Ni behöver inte dela känsliga uppgifter.",
-    footerCall: "Boka ett gratis samtal", footerWorkflow: "Prata med Eric om ett arbetsflöde hos er.",
     schoolLong:'En pilot för min skola',orgLong:'Ett samtal för min organisation',pilotSub:'90 minuter med en grupp.',callSub:'Ett kostnadsfritt samtal på 20 minuter.',privacy:'Integritet',terms:'Villkor',a11y:'Tillgänglighet',toTop:'Till sidans början',four:'Alla kurser',legalName:'Drivs av RIIMON HOLDINGS LTD',begin:'Hoppa till menyval'
   },
   da: {
@@ -53,8 +47,6 @@ const locales = {
     guides:'Gratis vejledninger',guidesSub:'Praktisk materiale, I kan bruge allerede før et projekt.',trust:'Erfaring og metoder',trustSub:'Læs om vores projekter, værktøjer og arbejdsmetoder.',
     about:'Om SundAI',aboutSub:'Mød folkene bag undervisningen og projekterne.',menu:'Menu',language:'Sprog',pilot:'Skolepilot',talk:'Kontakt os',nav:'Hovedmenu',
     studentEg:'Elevprojektet',studentLine:'Hvilket tilbud er faktisk billigst?',studentLink:'Se skoleforløbene',orgEg:'Fra vores projekter',orgLine:'Må AI lukke en sikkerhedssag?',orgLink:'Se eksemplet med Microsoft Sentinel',
-    footerH: "Bruger I AI sikkert, og betaler det sig?", footerP: "På 20 minutter vælger vi én arbejdsgang og ser på, hvilke risici og udgifter vi bør undersøge. I behøver ikke dele følsomme oplysninger.",
-    footerCall: "Book en gratis samtale", footerWorkflow: "Tal med Eric om en arbejdsgang hos jer.",
     schoolLong:'Et pilotforløb til min skole',orgLong:'En samtale for min organisation',pilotSub:'90 minutter med én gruppe.',callSub:'En gratis samtale på 20 minutter.',privacy:'Privatliv',terms:'Vilkår',a11y:'Tilgængelighed',toTop:'Til toppen',four:'Alle kurser',legalName:'Drives af RIIMON HOLDINGS LTD',begin:'Gå til menupunkt'
   }
 };
@@ -73,7 +65,7 @@ function menuData(locale,{innerPage=false,course='',service='',booking=false,art
   const serviceUrl=slug=>base+'services/'+slug+'/';
   const partner = trainingPartners[lang];
   const schoolRows=[[w.youth,w.pupils,base+'courses/youth/'],[w.teach,w.teachers,base+'courses/teachers/'],[beginners[lang].menu,beginners[lang].teaser,base+'courses/beginners/'],[partner.nav,partner.summary,local('training-partners')]];
-  const orgRows=[[w.sec,w.security,serviceUrl('cloud-security')], [w.gov,w.governance,serviceUrl('compliance-ai-governance')], [w.auto,w.automation,serviceUrl('secure-ai-automation')], [w.rag,w.knowledge,serviceUrl('private-ai-agents-rag')], [w.agents,w.agentTask,serviceUrl('enterprise-ai-agents')]];
+  const orgRows=[[w.auto,w.automation,serviceUrl('secure-ai-automation')], [w.sec,w.security,serviceUrl('cloud-security')], [w.gov,w.governance,serviceUrl('compliance-ai-governance')], [w.rag,w.knowledge,serviceUrl('private-ai-agents-rag')], [w.agents,w.agentTask,serviceUrl('enterprise-ai-agents')]];
   const programme = {
     en:['Partners','Referral fees or delivery under your brand.'],
     he:['תוכנית השותפים','עמלת הפניה או שירות תחת המותג שלכם.'],
@@ -114,20 +106,21 @@ export function renderHeader(locale='en', options={}){
   const blogSlot = '<template data-blog-label="'+blogLabel+'"></template>';
   const langs='<details class="fr-lang fr-group"><summary aria-label="'+w.language+'">'+d.lang.toUpperCase()+chevron+'</summary><div class="fr-langs">'+d.languageLinks+'</div></details>';
   const mobileLanguage='<details class="fr-group" data-fr-accordion><summary>'+w.language+chevron+'</summary><div class="fr-langs">'+d.languageLinks+'</div></details>';
-  return '<header class="fr-header" id="fr-top"><div class="fr-bar"><a class="fr-brand" href="'+d.base+'" aria-label="SundAI"><img src="/assets/sundai-wordmark-dark.svg" width="500" height="117" alt="SundAI"></a><nav class="fr-desk-nav" aria-label="'+w.nav+'">'+desktopMega(w.schools,d.schoolRows,'school',w,local)+desktopMega(w.org,d.orgRows,'org',w,local)+'<a href="'+local('examples')+'">'+w.work+'</a>'+desktopMega(w.resources,d.resourceRows,'resources',w,local,blogSlot)+'</nav><div class="fr-utilities">'+langs+headerCall(d.lang,d.topic,false,d.booking)+'</div>'+headerCall(d.lang,d.topic,true,d.booking)+'<details class="fr-mobile" data-fr-mobile><summary>'+w.menu+'<i class="fr-dots-trigger" aria-hidden="true"></i></summary><div class="fr-drawer"><nav aria-label="'+w.nav+'">'+mobileGroup(w.schools,d.schoolRows,'<a href="'+local('schools')+'">'+w.courses+' ↗</a>')+mobileGroup(w.org,d.orgRows,'<a href="'+local('organisations')+'">'+w.teams+' ↗</a>')+'<a class="fr-mobile-simple" href="'+local('examples')+'">'+w.work+'</a>'+mobileGroup(w.resources,d.resourceRows,blogSlot)+mobileLanguage+'</nav><div class="fr-drawer-end">'+headerCall(d.lang,d.topic,false,d.booking)+'</div></div></details></div></header>';
+  return '<header class="fr-header" id="fr-top"><div class="fr-bar"><a class="fr-brand" href="'+d.base+'" aria-label="SundAI"><img src="/assets/sundai-wordmark-dark.svg" width="500" height="117" alt="SundAI"></a><nav class="fr-desk-nav" aria-label="'+w.nav+'">'+desktopMega(w.org,d.orgRows,'org',w,local)+desktopMega(w.schools,d.schoolRows,'school',w,local)+'<a href="'+local('examples')+'">'+w.work+'</a>'+desktopMega(w.resources,d.resourceRows,'resources',w,local,blogSlot)+'</nav><div class="fr-utilities">'+langs+headerCall(d.lang,d.topic,false,d.booking)+'</div>'+headerCall(d.lang,d.topic,true,d.booking)+'<details class="fr-mobile" data-fr-mobile><summary>'+w.menu+'<i class="fr-dots-trigger" aria-hidden="true"></i></summary><div class="fr-drawer"><nav aria-label="'+w.nav+'">'+mobileGroup(w.org,d.orgRows,'<a href="'+local('organisations')+'">'+w.teams+' ↗</a>')+mobileGroup(w.schools,d.schoolRows,'<a href="'+local('schools')+'">'+w.courses+' ↗</a>')+'<a class="fr-mobile-simple" href="'+local('examples')+'">'+w.work+'</a>'+mobileGroup(w.resources,d.resourceRows,blogSlot)+mobileLanguage+'</nav><div class="fr-drawer-end">'+headerCall(d.lang,d.topic,false,d.booking)+'</div></div></details></div></header>';
 }
 export function renderFooter(locale='en',options={}){
   const d=menuData(locale,options),w=d.w;
-  const c = options.homeClosingCopy
-    ? {...callCopy[locale], title: w.footerH, footer: w.footerP}
-    : callCopy[locale];
+  const c = callCopy[locale], quick = quickCalls[locale];
+  const topic = options.homeClosingCopy || d.topic === 'secure-ai-automation' ? 'roi-check'
+    : d.topic === 'partners' ? 'partner-chat' : d.topic;
+  const offer = quick.topics[topic];
   const choice=(topic,title,sub)=>'<a class="fr-contact-choice" href="'+callUrl(locale,topic,'footer')+'"><span><strong>'+title+'</strong><small>'+sub+'</small></span>'+callArrow+'</a>';
-  const choices = options.homeClosingCopy
-    ? choice('organisations',w.footerCall,w.footerWorkflow) + choice('schools',c.school,c.schoolLine)
-    : d.topic === 'general'
+  const choices = offer
+    ? choice(topic,offer.label,quick.subject) + (options.homeClosingCopy ? choice('schools',c.school,w.callSub) : '')
+    : topic === 'general'
       ? choice('schools',c.school,c.schoolLine) + choice('organisations',c.org,c.orgLine)
-      : choice(d.topic,c.cta,c.footnote);
-  const description=d.topic==='general'?c.footer:c.outcomes[topicKeys.indexOf(d.topic)];
-  const section=d.booking || options.showClose===false ? '' :'<section class="fr-close" id="intro-conversation"><div class="fr-close-inner"><div><h2>'+c.title+'</h2><p>'+description+'</p></div><div class="fr-choices">'+choices+'</div></div></section>';
-  return '<footer class="fr-footer">'+section+'<div class="fr-base">'+renderFrameworkStrip(d.lang)+'<div class="fr-base-row"><a class="fr-brand" href="'+d.base+'" aria-label="SundAI"><img src="/assets/sundai-wordmark-dark.svg" alt="SundAI" width="500" height="117"></a><div class="fr-footer-nav"><a href="'+d.local('schools')+'">'+w.courses+'</a><a href="'+d.local('organisations')+'">'+w.org+'</a><a href="'+d.local('courses')+'">'+w.four+'</a><a href="'+d.local('examples')+'">'+w.work+'</a><a href="'+d.live('about')+'">'+w.about+'</a></div><a class="fr-back" href="#fr-top">'+w.toTop+' ↑</a></div><div class="fr-legal"><span>© 2026 SundAI · '+w.legalName+'</span><div><a href="'+d.live('privacy')+'">'+w.privacy+'</a><a href="'+d.live('terms')+'">'+w.terms+'</a><a href="'+d.live('access')+'">'+w.a11y+'</a></div></div></div></footer>';
+      : choice(topic,c.cta,c.footnote);
+  const description=offer?.outcome ?? (topic==='general'?c.footer:c.outcomes[topicKeys.indexOf(topic)]);
+  const section=d.booking || options.showClose===false ? '' :'<section class="fr-close" id="intro-conversation"><div class="fr-close-inner"><div><h2>'+(offer?.heading ?? c.title)+'</h2><p>'+description+'</p></div><div class="fr-choices">'+choices+'</div></div></section>';
+  return '<footer class="fr-footer">'+section+'<div class="fr-base">'+renderFrameworkStrip(d.lang)+'<div class="fr-base-row"><a class="fr-brand" href="'+d.base+'" aria-label="SundAI"><img src="/assets/sundai-wordmark-dark.svg" alt="SundAI" width="500" height="117"></a><div class="fr-footer-nav"><a href="'+d.local('organisations')+'">'+w.org+'</a><a href="'+d.local('schools')+'">'+w.courses+'</a><a href="'+d.local('courses')+'">'+w.four+'</a><a href="'+d.local('examples')+'">'+w.work+'</a><a href="'+d.live('about')+'">'+w.about+'</a></div><a class="fr-back" href="#fr-top">'+w.toTop+' ↑</a></div><div class="fr-legal"><span>© 2026 SundAI · '+w.legalName+'</span><div><a href="'+d.live('privacy')+'">'+w.privacy+'</a><a href="'+d.live('terms')+'">'+w.terms+'</a><a href="'+d.live('access')+'">'+w.a11y+'</a></div></div></div></footer>';
 }

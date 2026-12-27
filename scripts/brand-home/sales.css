@@ -32,6 +32,12 @@
 .sk-file:hover,.sk-text:hover,.sk-links a:hover,.sk nav.os-wrap a:hover,.sk-switch:hover {text-decoration:underline;text-underline-offset:.2em}
 .sk :is(.sk-file,.sk-text) {margin-top:1.1rem}
 .sk [dir=rtl] .sk-switch svg,.sk:dir(rtl) :is(.sk-primary,.sk-text,.sk-switch) svg{transform:scaleX(-1)}
+.sk-chat-actions {display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;align-items:center;margin-top:1.1rem}
+.sk-chat-actions .sk-text {margin:0}
+.sk-contact {display:inline-flex;align-items:center;gap:.6em;min-height:48px;font-weight:580;line-height:1.3;color:#07614b}
+.sk-contact:hover {text-decoration:underline;text-underline-offset:.2em}
+.sk-close .sk-contact {color:#94ebc9}
+.sk-close .sk-line {font-size:1rem;line-height:1.45}
 /* Perforated arrival slip and referral receipt */
 .sk-stage {display:grid;justify-items:center;position:relative;padding:clamp(2rem,3.8vw,4rem) 1.2rem;isolation:isolate;border-radius:22px;border:1px solid #2b303a;background:radial-gradient(circle,#51596875 1.15px,transparent 1.5px) center/16px 16px,linear-gradient(145deg,#191e26,#101215)}
 .sk-paper{width:min(86%,23.6rem);border-radius:1.1rem;background:#fff;color:#0a0b0d;position:relative;box-shadow:0 12px 40px #0005}

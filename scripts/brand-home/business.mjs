@@ -7,7 +7,7 @@ import { providerCollaboration } from './provider-collaboration.mjs';
 import { sampleReport } from './sample-report.mjs';
 import { ericProfilePaths } from './eric-profile.mjs';
 import { profileCopy } from './eric-profile-copy.mjs';
-import { callUrl } from './call.mjs';
+import { callUrl, quickCalls } from './call.mjs';
 
 const serviceSlugs = ['cloud-security', 'compliance-ai-governance', 'compliance-ai-governance'];
 const copy = {
@@ -32,7 +32,6 @@ const copy = {
       ["Fixes and audit preparation", "We help your team adjust permissions, set rules for AI use and retest the changes. We document the agreed checks for your ISO audit.", "Test results and audit evidence"],
       ["Ongoing AI oversight", "Each month we review changes in access, recurring errors and avoidable costs. We check whether the fixes worked.", "A monthly report with next steps"]
     ],
-    call: "Free 20-min call · No obligation",
     partner: "For IT providers"
   },
   he: {
@@ -56,7 +55,6 @@ const copy = {
       ["תיקון ליקויים והכנה למבדק", "נעזור לצוות לתקן הרשאות, נגדיר כללי שימוש ונבדוק שהתיקונים עובדים. נכין תיעוד למבדק ISO לפי ההיקף שסיכמנו.", "תוצאות בדיקה ותיעוד מסודר"],
       ["ניהול AI ובקרה שוטפת", "נבדוק מדי חודש שינויים בהרשאות, טעויות חוזרות והוצאות מיותרות. נבחן גם את תוצאות התיקונים.", "תמונת מצב חודשית והמלצות להמשך"]
     ],
-    call: "שיחת היכרות · 20 דקות חינם וללא התחייבות",
     partner: "לספקי IT"
   },
   sv: {
@@ -80,7 +78,6 @@ const copy = {
       ["Åtgärder inför revision", "Vi hjälper er att justera behörigheter, sätta regler för AI och testa igen. Vi dokumenterar de kontroller vi enats om inför ISO-revisionen.", "Testresultat och revisionsunderlag"],
       ["Löpande AI-styrning", "Varje månad granskar vi ändrade behörigheter, återkommande fel och onödiga kostnader. Vi följer upp om åtgärderna fungerat.", "En månadsrapport med nästa steg"]
     ],
-    call: "Gratis samtal · 20 min utan förpliktelser",
     partner: "För it-leverantörer"
   },
   da: {
@@ -104,7 +101,6 @@ const copy = {
       ["Rettelser før audit", "Vi hjælper jer med at justere adgange, aftale regler for AI og teste igen. Vi dokumenterer de aftalte kontroller til jeres ISO-audit.", "Testresultater og dokumentation"],
       ["Løbende AI-styring", "Hver måned gennemgår vi ændrede adgangsrettigheder, gentagne fejl og unødige udgifter. Vi undersøger, om rettelserne har virket.", "En månedsrapport med næste skridt"]
     ],
-    call: "Gratis og uforpligtende samtale · 20 min.",
     partner: "For it-leverandører"
   }
 };
@@ -115,7 +111,8 @@ const icons = {
   'secure-ai-automation': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3zM15 15h6v6h-6zM10 6h5a3 3 0 0 1 3 3v4m-3-3 3 3 3-3M14 18H9a3 3 0 0 1-3-3v-4"/></svg>',
 };
 
-function offerHeading(c, call, locale) {
+function offerHeading(c, locale) {
+  const quick = quickCalls[locale];
   return `<header class="biz-heading">
   <div class="biz-question">
     <p class="biz-category">${c.category}</p>
@@ -149,7 +146,7 @@ function offerHeading(c, call, locale) {
     </div>
   </div>
   <div class="biz-actions">
-    <a class="fr-action" href="${call}">${c.call}</a>
+    <a class="fr-action" href="${callUrl(locale, 'roi-check', 'service')}">${quick.topics['roi-check'].label} · ${quick.duration}</a>
     <a class="biz-partner" href="#it-providers">${c.partner}</a>
   </div>
 </header>`;
@@ -179,7 +176,7 @@ export function businessSection(locale, base, providerArt) {
         </div>
         <div class="biz-grid" role="group" aria-labelledby="services-title">${cards.join('')}</div>
         ${sampleReport(locale)}
-        ${offerHeading(c, callUrl(locale, 'organisations', 'service'), locale)}
+        ${offerHeading(c, locale)}
         ${workflowExamples(locale, planner)}
         ${resultsSection(locale)}
       </div>
