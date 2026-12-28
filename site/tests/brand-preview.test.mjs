@@ -1,3 +1,4 @@
+import { workflowGuides } from '../../scripts/brand-home/workflow-guides.mjs';
 import test from 'node:test';
 import {checkHomeViewports} from './home-viewport.mjs';
 import assert from 'node:assert/strict';
@@ -384,7 +385,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
     routeFor(lang),profileRoutes[lang],trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'partners'),routeFor(lang,'governance-quote'),
     routeFor(lang,'free-guides'),...legacyGuideSlugs.map(slug=>routeFor(lang,'free-guides',slug)),
     ...articleSlugs.map(slug=>routeFor(lang,'read',slug)),
-    ...(lang === 'en' ? [routeFor(lang,'read',subsidyGuide.slug)] : []),
+    ...(lang === 'en' ? [subsidyGuide, ...workflowGuides].map(record => routeFor(lang,'read',record.slug)) : []),
     ...courseSlugs.map(slug=>routeFor(lang,'courses',slug)),
     ...[...servicePages,shopifyPilot].map(slug=>routeFor(lang,'services',slug))
   ]);
@@ -395,7 +396,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
     assert.ok(html.includes('rel="canonical" href="'+url+'"'));
     const alternateLinks=[...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-    const englishOnly = new URL(url).pathname === routeFor('en','read',subsidyGuide.slug);
+    const englishOnly = [subsidyGuide, ...workflowGuides].some(record => new URL(url).pathname === routeFor('en','read',record.slug));
     assert.deepEqual(alternateLinks.map(m=>m[1]).sort(),englishOnly ? ['en','x-default'] : ['da','en','he','sv','x-default']);
     for(const [,language,other] of alternateLinks){
       assert.ok(urls.includes(other));
@@ -557,8 +558,25 @@ test('public pages use localized trust links and publish discoverable guides and
     assert.ok(hubHtml.includes('type="application/rss+xml"') && hubHtml.includes('href="'+canonical(hub)+'feed.xml"'));
     assert.ok(feed.includes('<language>'+lang+'</language>'));
     const feedUrls = [...feed.matchAll(/<guid isPermaLink="true">([^<]+)<\/guid>/g)].map(match=>match[1]);
-    const publishedGuides = lang === 'en' ? [...guides,subsidyGuide] : guides;
+    const publishedGuides = lang === 'en' ? [...guides,subsidyGuide,...workflowGuides] : guides;
     assert.deepEqual(feedUrls.sort(),publishedGuides.map(guide=>canonical(routeFor(lang,'read',guide.slug))).sort());
+    for (const record of workflowGuides) {
+      const guidePath = routeFor(lang,'read',record.slug);
+      assert.equal(hrefs(hubHtml).includes(guidePath), lang === 'en');
+      assert.equal(entries.articles.filter(a => a.url === canonical(guidePath)).length, lang === 'en' ? 1 : 0);
+      if (lang !== 'en') continue;
+      const page = await publicPage(guidePath);
+      const schema = nodes(page).find(node => node['@type'] === 'Article');
+      assert.equal(schema.headline, record.title);
+      assert.equal(schema.datePublished, '2026-12-28');
+      assert.equal(schema.image, canonical(record.image));
+      assert.ok(main(page).includes('src="'+record.image+'"'));
+      await access(path.join(output,record.image));
+      assert.match(page, /<meta name="robots" content="index,follow">/);
+      assert.ok(main(page).includes('topic='+record.topic+'&amp;via=article'));
+      for (const {url} of record.sources) assert.ok(hrefs(page).includes(url),url);
+      for (const [,url] of record.more) assert.ok(hrefs(page).includes(url),url);
+    }
     const subsidyPath = routeFor(lang,'read',subsidyGuide.slug);
     assert.equal(hrefs(hubHtml).includes(subsidyPath),lang === 'en');
     assert.equal(entries.articles.filter(a => a.url === canonical(subsidyPath)).length,lang === 'en' ? 1 : 0);
