@@ -1,3 +1,4 @@
+import { workflowGuides } from './workflow-guides.mjs';
 import { homeFaqs } from './knowledge.mjs';
 import { profileCopy } from './eric-profile-copy.mjs';
 import { locales, searchCopy } from './search-copy.mjs';
@@ -94,8 +95,8 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
       acceptedAnswer: {'@type': 'Answer', text: answer}
     }))
   }) : '';
-  const subsidy = kind === 'read' && slug === subsidyGuide.slug;
-  const articleLocales = subsidy ? ['en'] : locales;
+  const illustrated = kind === 'read' && [subsidyGuide, ...workflowGuides].find(guide => guide.slug === slug);
+  const articleLocales = illustrated ? ['en'] : locales;
   const alternatives = [...articleLocales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+localizedUrl(l==='x-default'?'en':l)+'">').join('');
   let breadcrumb = '';
   if (guideCollection) {
@@ -107,10 +108,10 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
   const feed = kind==='read' && !slug ? '<link rel="alternate" type="application/rss+xml" title="'+escape(entity.name)+'" href="'+canonical+'feed.xml">' : '';
   const useCover = !kind || kind === 'read';
   const isContract = kind === 'read' && slug === contractGuide.slug;
-  const coverImage = subsidy ? origin + subsidyGuide.image : isContract ? origin + '/assets/brand-home/client-contract.jpg' : defaultCover;
+  const coverImage = illustrated ? origin + illustrated.image : isContract ? origin + '/assets/brand-home/client-contract.jpg' : defaultCover;
   if (useCover) entity.image = coverImage;
   const imageMeta = useCover
-    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="'+(subsidy ? 'image/webp' : 'image/jpeg')+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="'+(subsidy ? '675' : '630')+'"><meta property="og:image:alt" content="'+escape(subsidy ? subsidyGuide.alt : isContract ? contractGuide.text[lang].alt : info.guideCover)+'">'
+    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="'+(illustrated ? 'image/webp' : 'image/jpeg')+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="'+(illustrated ? '675' : '630')+'"><meta property="og:image:alt" content="'+escape(illustrated ? illustrated.alt : isContract ? contractGuide.text[lang].alt : info.guideCover)+'">'
     : '<meta property="og:image" content="'+origin+'/assets/social-card.png"><meta property="og:image:alt" content="'+escape(info.socialLogo)+'">';
   const localeMeta = '<meta property="og:locale" content="'+socialLocales[lang]+'">'+articleLocales.filter(l=>l!==lang)
     .map(l=>'<meta property="og:locale:alternate" content="'+socialLocales[l]+'">').join('');
