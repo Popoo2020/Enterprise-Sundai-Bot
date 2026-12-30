@@ -1,3 +1,4 @@
+import {grcSlug,grcCopy} from './grc-copy.mjs';
 import { beginners } from './beginners.mjs';
 import { trainingPartners } from './training-partners.mjs';
 import { courseTopics } from './search-copy.mjs';
@@ -72,6 +73,7 @@ function menuData(locale,{innerPage=false,course='',service='',booking=false,art
     da:['Partnerprogram','Henvis kunder eller sælg i eget navn.'],
     sv:['Partnerprogram','Förmedla kunder eller sälj i eget namn.']
   };
+  orgRows.splice(3,0,[grcCopy[lang].nav,grcCopy[lang].sub,serviceUrl(grcSlug)]);
   orgRows.push([...programme[lang],base+'partners/']);
   const articles=knowledge[lang];
   const resourceRows=[[articles.articles,guideIndex[lang].navSummary,base+'read/'],[articles.faq,articles.faqIntro,local('faq')],[w.guides,w.guidesSub,base+'free-guides/'],[w.trust,w.trustSub,trustPaths[lang]],[w.about,w.aboutSub,live('about')]];

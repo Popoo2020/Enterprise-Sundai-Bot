@@ -1,3 +1,4 @@
+import {grcPlans, grcCopy} from './grc-copy.mjs';
 import { renderHeader, renderFooter } from './frame.mjs';
 import { contactEmail } from './call.mjs';
 
@@ -37,12 +38,12 @@ export function renderGovernanceQuote(lang) {
   const mail = 'mailto:'+contactEmail+'?subject='+encodeURIComponent(c.form);
   return `<!doctype html><html lang="${lang}" dir="${lang==='he'?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${c.title} | SundAI</title><meta name="description" content="${c.lead}"><link rel="icon" href="/assets/favicon.svg">
   ${['shell','frame','call-page','governance-quote'].map(file=>'<link rel="stylesheet" href="/assets/brand-home/'+file+'.css">').join('')}
-  <script defer src="/assets/brand-home/frame.js"></script><script defer src="/assets/upgrade-forms.js"></script></head>
+  <script defer src="/assets/brand-home/grc-quote.js"></script><script defer src="/assets/brand-home/frame.js"></script><script defer src="/assets/upgrade-forms.js"></script></head>
   <body class="fc-page"><a class="fr-skip" href="#request">${c.form}</a>${renderHeader(lang,frame)}<main id="main" class="fc-main"><div class="fc-columns">
   <section class="fc-intro"><a class="fc-back" href="${prefix}services/compliance-ai-governance/">SundAI · AI Governance</a><h1>${c.title}</h1><p class="fc-outcome">${c.lead}</p></section>
   <section class="fc-ticket" id="request" aria-labelledby="quote-title"><div class="fc-ticket-top"><h2 id="quote-title">${c.form}</h2></div>
   <form class="gq-form" data-upgrade-form data-kind="enquiry" data-lang="${lang}" data-accepted-copy="${c.sent}" action="/api/contact" method="post">
-  <div class="fc-fields"><label>${c.name}<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>${c.email}<input name="email" type="email" dir="ltr" autocomplete="email" maxlength="200" required></label></div>
+  <div class="fc-fields"><label id="grc-choice" hidden data-service="${grcCopy[lang].nav}" data-lead="${grcCopy[lang].qa[2][1]}" data-request="${c.form}">${grcCopy[lang].plans}<select name="interest" disabled><option value=""></option>${grcPlans.map(([code,price],i)=>`<option data-code="${code}" value="GRC / ${code} / EUR ${price}">${grcCopy[lang].names[i]} · €${price} ${i?grcCopy[lang].month:grcCopy[lang].once}</option>`).join('')}</select></label><label>${c.name}<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>${c.email}<input name="email" type="email" dir="ltr" autocomplete="email" maxlength="200" required></label></div>
   <label>${c.org}<input name="organisation" autocomplete="organization" maxlength="150"></label>
   <label>${c.brief}<textarea name="product" rows="3" maxlength="1200" dir="auto"></textarea></label><input type="hidden" name="message" value="${c.subject}">
   <div data-turnstile></div><button type="submit" class="fc-primary">${c.send}</button><p class="fc-status" role="status" data-form-status></p></form>

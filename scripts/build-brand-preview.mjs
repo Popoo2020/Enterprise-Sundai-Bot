@@ -1,3 +1,5 @@
+import {grcSlug,grcCopy} from './brand-home/grc-copy.mjs';
+import {renderGrc} from './brand-home/grc-page.mjs';
 import {renderSales} from './brand-home/sales.mjs';
 import {renderGovernanceQuote} from './brand-home/governance-quote.mjs';
 import {rebrandLegacyPages} from './brand-home/legacy-pages.mjs';
@@ -53,10 +55,15 @@ async function writeDiscoveryDirectory(target, articlesFor) {
   const service = {id:agentWorkflowSlug, locales:{}};
   const parent = directory.services.find(item => item.id === 'private-ai-agents-rag');
   parent.relatedPages = [...(parent.relatedPages ?? []), service];
+  const questionnaire = {id:grcSlug, locales:{}};
+  const governance = directory.services.find(item => item.id === 'compliance-ai-governance');
+  governance.relatedPages = [...(governance.relatedPages ?? []), questionnaire];
   const pilot = {id:shopifyPilotSlug, locales:{}};
   const automation = directory.services.find(item => item.id === 'secure-ai-automation');
   automation.relatedPages = [...(automation.relatedPages ?? []), pilot];
   for (const locale of locales) {
+    const url = new URL((locale==='en'?'':locale+'/')+'services/'+grcSlug+'/', 'https://sundaibot.com/').href;
+    questionnaire.locales[locale] = {name:grcCopy[locale].title, summary:grcCopy[locale].description, url};
     const shopify = shopifyPilotLink(locale);
     pilot.locales[locale] = {name:shopify.title, summary:shopify.description, url:new URL(shopify.url,'https://sundaibot.com').href};
     const workflow = agentWorkflowLink(locale);
@@ -66,6 +73,7 @@ async function writeDiscoveryDirectory(target, articlesFor) {
     directory.practicalGuides[locale] = {hub, articles};
     sections.push('### '+locale.toUpperCase(), '- [All guides]('+hub+')', ...articles.map(article => '- ['+article.title+']('+article.url+')'));
   }
+  sections.push('','## Security questionnaires and GRC review', ...Object.values(questionnaire.locales).map(entry => '- ['+entry.name+']('+entry.url+')'));
   sections.push('','## Enterprise AI agents', ...Object.entries(service.locales).map(([locale, entry]) => '- ['+entry.name+']('+entry.url+') ('+locale+')'));
   sections.push('','## First order check for Shopify', ...Object.entries(pilot.locales).map(([locale, entry]) => '- ['+entry.name+']('+entry.url+') ('+locale+')'));
   await Promise.all([
@@ -132,6 +140,7 @@ export async function buildReferencePreview(isPublic = false) {
         }
         await writePage(staging, path.join(prefix, 'services', slug), html, isPublic, routes);
       }
+      await writePage(staging, path.join(prefix,'services',grcSlug), renderGrc(locale), isPublic, routes);
       await writePage(staging, path.join(prefix,'services',agentWorkflowSlug), renderAgentWorkflows(locale), isPublic, routes);
       await writePage(staging, path.join(prefix,'services',shopifyPilotSlug), renderShopifyPilot(locale), isPublic, routes);
       for (const slug of courseSlugs) {

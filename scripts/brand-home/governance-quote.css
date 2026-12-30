@@ -7,3 +7,8 @@
 .gq-form .fc-primary{justify-content:center}
 .gq-form [data-turnstile]:empty,.gq-form [hidden]{display:none}
 .gq-form .fc-status{margin:0}
+
+#grc-choice{grid-column:1/-1;min-width:0}
+#grc-choice select{font-size:1rem}
+.fc-intro,.fc-ticket,.gq-form .fc-fields{min-inline-size:0}
+.fc-intro h1{overflow-wrap:anywhere}
