@@ -1,5 +1,155 @@
 export const workflowGuides = [
   {
+    "slug": "admin-mfa-security-questionnaire",
+    "category": "governance",
+    "related": "services/cloud-security/",
+    "published": "2026-12-30",
+    "title": "Maya left in September. Can she still sign in?",
+    "searchTitle": "Does every admin account require MFA? What to check first",
+    "summary": "Learn how to check a former contractor’s access and answer a customer’s security question when one account is still a mystery.",
+    "image": "/assets/brand-home/admin-mfa.webp",
+    "alt": "Nineteen of twenty administrator accounts require MFA. Maya’s account still needs checking.",
+    "caption": "The empty box could mean the list is out of date. It could also mean Maya still has access.",
+    "intro": "A customer sends you a security questionnaire. The first question asks, “Does every administrator need more than a password to sign in?” You have 20 names on a list and 19 ticks. Would you answer “Yes”?",
+    "opening": "Imagine you run a small company. Maya helped set up your online shop. As an administrator, she could change who had access to it. Her contract ended in September. The empty box on your list is next to her name.",
+    "sections": [
+      [
+        "What does that extra step do?",
+        [
+          "Think of the last time you typed a password and then approved the sign-in on your phone. That’s one way to use multi-factor authentication, or MFA. Someone who knows your password still needs a second way to prove they’re you.",
+          "In a 2023 study, Microsoft researchers looked at 7,861 accounts protected by MFA where attackers had tried to use leaked passwords. MFA stopped 98.6% of the attacks in that group."
+        ]
+      ],
+      [
+        "What should you check first?",
+        [
+          "Ask whoever manages the shop, “Can Maya’s account still sign in and change settings?” If Maya still has access she no longer needs, ask your IT team to remove it and confirm the change. Then check which accounts still have administrator access.",
+          "For each of those accounts, ask to see the sign-in rule and any exceptions. Setting up an app on a phone tells you someone can use it. The rule tells you when they have to."
+        ]
+      ],
+      [
+        "What can you tell the customer today?",
+        [
+          "“We’ve confirmed that 19 of the 20 accounts on our list require a second check. We’re checking whether the last account still has access. We’ll update you on 5 January.”",
+          "Pick a date you can meet. If the form only offers “Yes” or “No”, ask the customer how to flag a question you’re still checking. If an active administrator can sign in with just a password, the answer to “every administrator” is “No”."
+        ]
+      ]
+    ],
+    "exercise": "Open “Try your own example” in the demo. In the first question, change “required” to “enabled”. Run the check again. What would you ask to see before answering?",
+    "sources": [
+      {
+        "name": "Microsoft Research · How effective is multifactor authentication? (page 5)",
+        "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/MFA-Microsoft-Research-Paper-update.pdf#page=5"
+      },
+      {
+        "name": "Microsoft Entra · Authentication method registration",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-methods-activity"
+      },
+      {
+        "name": "Microsoft Entra · Check sign-in details and MFA requirements",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-reporting"
+      },
+      {
+        "name": "Cloud Security Alliance · The CAIQ security questionnaire",
+        "url": "https://cloudsecurityalliance.org/blog/2021/09/01/what-is-caiq"
+      }
+    ],
+    "sectionSources": {
+      "0": [
+        0
+      ],
+      "1": [
+        1,
+        2
+      ],
+      "2": [
+        3
+      ]
+    },
+    "cta": "Try the four-question review",
+    "actionPath": "/services/security-questionnaires/#questionnaire",
+    "more": [
+      [
+        "We write every reply ourselves. Are we still using AI?",
+        "/read/ai-customer-message-summaries/"
+      ]
+    ]
+  },
+  {
+    "slug": "ai-customer-message-summaries",
+    "category": "governance",
+    "related": "services/compliance-ai-governance/",
+    "published": "2026-12-30",
+    "title": "We write every reply ourselves. Are we still using AI?",
+    "searchTitle": "Does AI read customer messages if people write every reply?",
+    "summary": "See how AI summaries can change an answer on a customer questionnaire, and why the latest message matters before you act.",
+    "image": "/assets/brand-home/ai-ticket-summary.webp",
+    "alt": "09:00 AI summary says the parcel is missing. At 09:01 the customer finds it. At 09:02 a colleague considers sending a replacement.",
+    "caption": "The summary was accurate when it was written. The customer’s next message changed the answer.",
+    "intro": "At 9:00, a support agent uses AI to sum up a long conversation. The parcel is missing. At 9:01, the customer writes, “Found it next door. Thanks!”",
+    "opening": "Imagine you start your shift at 9:02. The summary still says the parcel is missing. Do you send a replacement? A quick look at the latest message could save you a second delivery.",
+    "sections": [
+      [
+        "Why would the summary be out of date?",
+        [
+          "In Zendesk, a customer support tool, an AI summary stays as it was when someone created it. You can refresh it by hand once every five minutes. Even a perfectly accurate summary at 9:00 can give you the wrong idea a minute later.",
+          "Now think about what the AI needed to read to produce those few lines. That matters when a customer asks how you use their messages."
+        ]
+      ],
+      [
+        "Two questions that sound almost the same",
+        [
+          "“Does AI write your replies?” In our example, no. A person writes every word. “Does AI process my messages?” Yes. It reads the conversation to make the summary.",
+          "In October, your sales team answered “No” to both questions on a customer’s security questionnaire. In December, you switched on AI summaries. If a new customer sends the same form today, what should you write?",
+          "“We use AI to summarise customer messages when one shift hands over to the next. A member of our team checks the latest message, writes the reply and sends it.”"
+        ]
+      ],
+      [
+        "What about notes only your team can see?",
+        "Try this with a made-up order. Add a private note for the next shift. Ask a colleague to show you whether the tool can include that note in a summary. In Zendesk, an administrator can include internal notes in summaries if your team has the Copilot add-on. Check the setting even if the note never appears in the summary."
+      ]
+    ],
+    "exercise": "Before you reuse an old questionnaire, ask your support team what they’ve switched on since you last answered it. Save the new answer with the date and the name of the person who checked it.",
+    "sources": [
+      {
+        "name": "Zendesk · Refreshing a ticket summary",
+        "url": "https://support.zendesk.com/hc/en-us/articles/8037649972634-Summarizing-ticket-comments-using-generative-AI"
+      },
+      {
+        "name": "Vanta · Managing your answer library",
+        "url": "https://help.vanta.com/en/articles/11345465-managing-your-knowledge-base"
+      },
+      {
+        "name": "Loopio · Reviewing saved answers",
+        "url": "https://support.loopio.com/hc/en-us/articles/360051561813-How-Do-I-Create-a-Library-Review"
+      },
+      {
+        "name": "Zendesk · Including internal notes in a summary",
+        "url": "https://support.zendesk.com/hc/en-us/articles/8037565521946-Turning-on-and-configuring-AI-generated-ticket-summaries"
+      }
+    ],
+    "sectionSources": {
+      "0": [
+        0
+      ],
+      "1": [
+        1,
+        2
+      ],
+      "2": [
+        3
+      ]
+    },
+    "cta": "Compare one-off and monthly reviews",
+    "actionPath": "/services/security-questionnaires/#plans",
+    "more": [
+      [
+        "Maya left in September. Can she still sign in?",
+        "/read/admin-mfa-security-questionnaire/"
+      ]
+    ]
+  },
+  {
     "slug": "ai-appointment-rescheduling",
     "category": "work",
     "related": "services/secure-ai-automation/",

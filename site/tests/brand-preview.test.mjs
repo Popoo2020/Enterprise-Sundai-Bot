@@ -568,12 +568,19 @@ test('public pages use localized trust links and publish discoverable guides and
       const page = await publicPage(guidePath);
       const schema = nodes(page).find(node => node['@type'] === 'Article');
       assert.equal(schema.headline, record.title);
-      assert.equal(schema.datePublished, '2026-12-28');
+      assert.equal(schema.datePublished, record.published);
+      if (record.searchTitle) assert.ok(page.includes('<title>'+record.searchTitle+' | SundAI</title>'));
       assert.equal(schema.image, canonical(record.image));
       assert.ok(main(page).includes('src="'+record.image+'"'));
       await access(path.join(output,record.image));
       assert.match(page, /<meta name="robots" content="index,follow">/);
-      assert.ok(main(page).includes('topic='+record.topic+'&amp;via=article'));
+      if (record.actionPath) {
+        assert.ok(hrefs(main(page)).includes(record.actionPath));
+        const [service, anchor] = record.actionPath.split('#');
+        assert.ok(main(await publicPage(service)).includes('id="'+anchor+'"'));
+      } else {
+        assert.ok(main(page).includes('topic='+record.topic+'&amp;via=article'));
+      }
       for (const {url} of record.sources) assert.ok(hrefs(page).includes(url),url);
       for (const [,url] of record.more) assert.ok(hrefs(page).includes(url),url);
     }

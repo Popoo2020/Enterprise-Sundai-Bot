@@ -115,7 +115,8 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
     : '<meta property="og:image" content="'+origin+'/assets/social-card.png"><meta property="og:image:alt" content="'+escape(info.socialLogo)+'">';
   const localeMeta = '<meta property="og:locale" content="'+socialLocales[lang]+'">'+articleLocales.filter(l=>l!==lang)
     .map(l=>'<meta property="og:locale:alternate" content="'+socialLocales[l]+'">').join('');
-  const meta = '<title>'+escape(title)+'</title><meta name="description" content="'+escape(desc)+'"><meta name="robots" content="'+(isPublic&&kind!=='intro-call'?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+canonical+'">'+alternatives+
+  const searchTitle = illustrated?.searchTitle ? illustrated.searchTitle + ' | SundAI' : title;
+  const meta = '<title>'+escape(searchTitle)+'</title><meta name="description" content="'+escape(desc)+'"><meta name="robots" content="'+(isPublic&&kind!=='intro-call'?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+canonical+'">'+alternatives+
     '<meta property="og:site_name" content="SundAI">'+localeMeta+'<meta property="og:type" content="'+(pageType==='Article'?'article':'website')+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(desc)+'"><meta property="og:url" content="'+canonical+'">'+imageMeta+'<meta name="twitter:card" content="'+(useCover?'summary_large_image':'summary')+'">'+
     structuredData(entity)+faq+breadcrumb+feed+'<link rel="stylesheet" href="/assets/brand-home/brand.css">';
   return html.replace(/<title>[\s\S]*?<\/title>|<meta name="(?:description|robots)"[^>]*>|<link rel="(?:alternate|canonical)"[^>]*>/g,'').replace('</head>',meta+'</head>');

@@ -247,7 +247,7 @@ export function renderArticle(lang, slug) {
   const workLinks = (a.more ?? []).filter(([, href]) => href !== articleUrl(lang, next.slug))
     .map(([label, href]) => `<a href="${escape(href)}">${escape(label)}</a>`).join('');
   const action = a.cta
-    ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang, a.topic, 'article')}">${escape(a.cta)}</a></p>`
+    ? `<p class="kn-article-call"><a class="kn-work-call" href="${a.actionPath ? escape(a.actionPath) : callUrl(lang, a.topic, 'article')}">${escape(a.cta)}</a></p>`
     : isContract ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'organisations','article')}">${escape(a.call)}</a></p>` : tool ? `<p class="kn-article-call"><a class="kn-work-call" href="${callUrl(lang,'secure-ai-automation',slug)}">${escape(actions[1])}</a></p>` : '';
   const main = `<main id="main" class="kn-reading"><article${isIllustratedGuide ? ' class="subsidy-guide"' : ''}>
     <a class="kn-back" href="${hubUrl(lang)}">${c.browse}</a>
