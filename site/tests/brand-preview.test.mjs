@@ -1025,3 +1025,26 @@ test('GRC review offers localized, quote-only plans and keeps the example local'
     for (const alt of languages) assert.ok(hrefs(page).includes(routeFor(alt,'services','security-questionnaires')));
   }
 });
+
+test('shared motion is opt-in and the compact review keeps prices and links in HTML', async () => {
+  const css = await readFile(publicFile('/assets/brand-home/motion.css'),'utf8');
+  const js = await readFile(publicFile('/assets/brand-home/motion.js'),'utf8');
+  for (const asset of [css,js]) assert.match(asset,/prefers-reduced-motion:\s*no-preference/);
+  for (const lang of languages) {
+    const service = routeFor(lang,'services','security-questionnaires');
+    for (const route of [routeFor(lang),service,routeFor(lang,'governance-quote')]) {
+      const links = hrefs(await readFile(publicFile(route),'utf8'));
+      for (const suffix of ['css','js']) {
+        assert.equal(links.filter(s=>s==='/assets/brand-home/motion.'+suffix).length,1,route);
+      }
+    }
+    const html = main(await readFile(publicFile(service),'utf8'));
+    const plans = [...html.matchAll(/<details name="gr-plans">\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)];
+    assert.equal(plans.length,3,lang);
+    for (const [,summary,content] of plans) {
+      assert.match(summary,/class="gr-limit"/);
+      assert.match(summary,/<bdi>€\d+<\/bdi>/);
+      assert.equal(hrefs(content).filter(url=>url.includes('governance-quote/?plan=')).length,1);
+    }
+  }
+});

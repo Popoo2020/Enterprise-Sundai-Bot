@@ -8,9 +8,9 @@ export const grcCopy = {
     "description": "Review customer security questionnaires with source references, flag conflicting policies and prepare a response for approval. Try a four-question example.",
     "tag": "Governance, risk & compliance",
     "headline": "What can you prove to a buyer?",
-    "intro": "SundAI’s GRC agent matches security questions to passages in your documents and flags missing evidence. Your team decides what to share with the buyer.",
-    "primary": "Try the questionnaire",
-    "secondary": "Compare plans",
+    "intro": "SundAI’s GRC agent matches security questions to passages in your documents and flags missing evidence. You decide what to share.",
+    "primary": "Try the demo",
+    "secondary": "Plans from",
     "paper": "Customer questionnaire",
     "policy": "Access policy · § 4.2",
     "quote": "“All administrator accounts must use multi-factor authentication.”",
@@ -18,7 +18,7 @@ export const grcCopy = {
     "need": "Still needed",
     "proof": "Current sign-in settings for every admin account",
     "demo": "Review a buyer’s questions",
-    "demoLead": "Select a question to trace its sources. Approve an excerpt for an internal review sheet, or leave the answer open. The example uses fictional records in English.",
+    "demoLead": "Choose a question to see what the evidence supports. The examples are in English.",
     "labels": [
       "Access control",
       "Data retention",
@@ -81,8 +81,8 @@ export const grcCopy = {
         "A register showing which tool is used, what data it touches and who approves it."
       ]
     ],
-    "plans": "Choose the size of your review",
-    "plansLead": "Introductory pricing for a review service. We agree the scope and fee in writing before work starts. No charge today.",
+    "plans": "Review plans",
+    "plansLead": "Open a plan to request an introductory quote. We agree the scope and fee in writing before work starts. No charge today.",
     "names": [
       "Single review",
       "Monthly review",
@@ -128,7 +128,8 @@ export const grcCopy = {
     ],
     "contact": "Discuss this review",
     "cross": "See what happens when two policies give different answers to a buyer’s security question.",
-    "skip": "Skip to questionnaire"
+    "skip": "Skip to questionnaire",
+    "inspect": "What would prove it?"
   },
   "he": {
     "nav": "שאלוני אבטחת מידע",
@@ -137,9 +138,9 @@ export const grcCopy = {
     "description": "הכינו תשובות לשאלוני אבטחת מידע של לקוחות עם הפניה למקור. התנסו בבדיקה של ארבע שאלות וגלו מה חסר, איפה המסמכים סותרים זה את זה ומה אפשר להעביר לאישור.",
     "tag": "ממשל, ניהול סיכונים וציות",
     "headline": "מה אפשר להוכיח ללקוח?",
-    "intro": "סוכן ה־GRC של SundAI מאתר במסמכים שלכם קטעים שעונים על שאלות אבטחת מידע ומסמן מה עדיין חסר. אתם מחליטים מה לשתף עם הלקוח.",
-    "primary": "לנסות את השאלון",
-    "secondary": "להשוואת מסלולים",
+    "intro": "סוכן ה־GRC של SundAI מאתר במסמכים שלכם תשובות לשאלוני אבטחה ומסמן מה עדיין חסר. אתם מחליטים מה לשתף.",
+    "primary": "להדגמה",
+    "secondary": "מסלולים מ־",
     "paper": "שאלון לקוח",
     "policy": "נוהל בקרת גישה · סעיף 4.2",
     "quote": "״כל חשבון מנהל מערכת מחייב אימות רב־שלבי.״",
@@ -147,7 +148,7 @@ export const grcCopy = {
     "need": "מה עוד חסר?",
     "proof": "הגדרות הכניסה העדכניות של כל חשבונות הניהול",
     "demo": "בדקו בעצמכם ארבע שאלות",
-    "demoLead": "בחרו שאלה ובדקו על מה התשובה נשענת. תוכלו לכלול ציטוט בגיליון הבדיקה הפנימי או להשאיר שאלה פתוחה. השאלון והמסמכים בדוגמה בדיוניים וכתובים באנגלית.",
+    "demoLead": "בחרו שאלה ובדקו מה אפשר להסיק מהמסמכים. הדוגמאות באנגלית.",
     "labels": [
       "בקרת גישה",
       "שמירת מידע",
@@ -169,7 +170,7 @@ export const grcCopy = {
     },
     "draft": "ציטוט מוצע",
     "refs": "מקורות",
-    "approve": "הכללה בגיליון הבדיקה",
+    "approve": "הוספה לגיליון הבדיקה",
     "undo": "ביטול האישור",
     "download": "הורדת הציטוטים שנבדקו",
     "reset": "איפוס הדוגמה",
@@ -210,8 +211,8 @@ export const grcCopy = {
         "מיפוי הכלים שבשימוש, המידע שנגיש לכל כלי ומי שמוסמך לאשר את השימוש בו."
       ]
     ],
-    "plans": "איזו בדיקה מתאימה לכם?",
-    "plansLead": "אלו מחירי פתיחה לשירות בדיקה. נסכם את היקף העבודה והמחיר בכתב לפני שנתחיל. שליחת בקשה אינה כרוכה בתשלום.",
+    "plans": "מסלולים ומחירים",
+    "plansLead": "פתחו מסלול כדי לבקש הצעה במחיר היכרות. נסכם את היקף העבודה והמחיר בכתב לפני שנתחיל. הבקשה ללא תשלום.",
     "names": [
       "בדיקה חד־פעמית",
       "בדיקה חודשית",
@@ -257,7 +258,8 @@ export const grcCopy = {
     ],
     "contact": "בואו נדבר על הבדיקה",
     "cross": "מה קורה כששני נהלים נותנים תשובות שונות לאותה שאלה של לקוח?",
-    "skip": "דילוג לשאלון"
+    "skip": "דילוג לשאלון",
+    "inspect": "איך מוודאים שהנוהל מיושם?"
   },
   "da": {
     "nav": "Sikkerhedsspørgeskemaer",
@@ -266,9 +268,9 @@ export const grcCopy = {
     "description": "Gennemgå kunders sikkerhedsspørgeskemaer med kildehenvisninger, find modstridende politikker, og gør et svar klar til godkendelse. Prøv et eksempel med fire spørgsmål.",
     "tag": "Styring, risikostyring og compliance",
     "headline": "Hvad kan I dokumentere over for en køber?",
-    "intro": "SundAIs GRC-agent finder afsnit i jeres dokumenter, der besvarer kundens sikkerhedsspørgsmål, og viser, hvor der mangler dokumentation. I beslutter, hvad kunden skal se.",
-    "primary": "Prøv spørgeskemaet",
-    "secondary": "Sammenlign pakker",
+    "intro": "SundAIs GRC-agent finder svar på sikkerhedsspørgsmål i jeres dokumenter og viser, hvor der mangler dokumentation. I vælger, hvad I deler.",
+    "primary": "Prøv demoen",
+    "secondary": "Priser fra",
     "paper": "Kundens spørgeskema",
     "policy": "Adgangspolitik · § 4.2",
     "quote": "»Alle administratorkonti skal bruge multifaktorgodkendelse.«",
@@ -276,7 +278,7 @@ export const grcCopy = {
     "need": "Mangler stadig",
     "proof": "De aktuelle loginindstillinger for hver enkelt administratorkonto",
     "demo": "Gennemgå en købers spørgsmål",
-    "demoLead": "Vælg et spørgsmål for at se kilderne. Godkend et uddrag til det interne arbejdsark, eller lad spørgsmålet stå åbent. Eksemplet bygger på fiktive dokumenter på engelsk.",
+    "demoLead": "Vælg et spørgsmål og se, hvad kilderne viser. Eksemplerne er på engelsk.",
     "labels": [
       "Adgangskontrol",
       "Opbevaring af data",
@@ -339,8 +341,8 @@ export const grcCopy = {
         "Et register, der viser, hvilket værktøj I bruger, hvilke data det behandler, og hvem der godkender det."
       ]
     ],
-    "plans": "Hvor meget skal vi gennemgå?",
-    "plansLead": "Her ser I vores introduktionspriser for en gennemgang. Vi aftaler omfang og pris skriftligt, før vi går i gang. I betaler ikke noget i dag.",
+    "plans": "Pakker og priser",
+    "plansLead": "Åbn en pakke for at få et tilbud til introduktionspris. Vi aftaler omfang og pris skriftligt, før vi går i gang. I betaler ikke noget i dag.",
     "names": [
       "Én gennemgang",
       "Månedlig gennemgang",
@@ -386,7 +388,8 @@ export const grcCopy = {
     ],
     "contact": "Tal med os om gennemgangen",
     "cross": "Se, hvad der sker, når to politikker giver forskellige svar på en købers spørgsmål om sikkerhed.",
-    "skip": "Gå til spørgeskemaet"
+    "skip": "Gå til spørgeskemaet",
+    "inspect": "Hvad vil dokumentere det?"
   },
   "sv": {
     "nav": "Säkerhetsformulär",
@@ -395,9 +398,9 @@ export const grcCopy = {
     "description": "Granska kundernas säkerhetsformulär med källhänvisningar, hitta motsägelser mellan policyer och förbered svar för godkännande. Prova ett exempel med fyra frågor.",
     "tag": "Styrning, riskhantering och regelefterlevnad",
     "headline": "Vad kan ni styrka för köparen?",
-    "intro": "SundAI:s GRC-agent hittar avsnitt i era dokument som besvarar kundens säkerhetsfrågor och visar var underlag saknas. Ni väljer vad kunden får se.",
-    "primary": "Prova formuläret",
-    "secondary": "Jämför paket",
+    "intro": "SundAI:s GRC-agent hittar svar på säkerhetsfrågor i era dokument och visar var underlag saknas. Ni väljer vad ni delar.",
+    "primary": "Testa demon",
+    "secondary": "Paket från",
     "paper": "Kundens frågeformulär",
     "policy": "Åtkomstpolicy · § 4.2",
     "quote": "”Flerfaktorsautentisering krävs för alla administratörskonton.”",
@@ -405,7 +408,7 @@ export const grcCopy = {
     "need": "Saknas ännu",
     "proof": "Aktuella inloggningsinställningar för varje administratörskonto",
     "demo": "Granska en köpares frågor",
-    "demoLead": "Välj en fråga för att se källorna. Godkänn ett utdrag för det interna granskningsunderlaget eller lämna frågan öppen. Exemplet bygger på fiktiva dokument på engelska.",
+    "demoLead": "Välj en fråga och se vad underlaget visar. Exemplen är på engelska.",
     "labels": [
       "Åtkomstkontroll",
       "Lagringstid för data",
@@ -468,8 +471,8 @@ export const grcCopy = {
         "Ett register som visar vilket verktyg som används, vilka data det hanterar och vem som godkänner det."
       ]
     ],
-    "plans": "Välj hur omfattande granskningen ska vara",
-    "plansLead": "Vi erbjuder granskning till introduktionspris. Vi kommer skriftligen överens om omfattning och pris innan arbetet börjar. Ni betalar inget i dag.",
+    "plans": "Paket och priser",
+    "plansLead": "Öppna ett paket för att begära en offert till introduktionspris. Vi kommer överens om omfattning och pris skriftligen innan arbetet börjar. Ni betalar inget i dag.",
     "names": [
       "En granskning",
       "Månadsvis granskning",
@@ -515,6 +518,7 @@ export const grcCopy = {
     ],
     "contact": "Diskutera granskningen med oss",
     "cross": "Se vad som händer när två policyer ger olika svar på en säkerhetsfråga från en köpare.",
-    "skip": "Gå till frågeformuläret"
+    "skip": "Gå till frågeformuläret",
+    "inspect": "Hur kan ni styrka det?"
   }
 };

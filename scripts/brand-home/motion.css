@@ -1,0 +1,80 @@
+/* Shared SundAI motion. Keep the final layout and a readable first frame,
+   including while scripts load. The questionnaire has its own choreography. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes sundai-settle {
+    from { opacity: .68; translate: 0 8px }
+    to { opacity: 1; translate: 0 0 }
+  }
+  @keyframes sundai-light {
+    from { color: #a3d9ff; rotate: -13deg; scale: .88 }
+    52% { color: #ffdf86; rotate: 5deg; scale: 1.07 }
+    to { rotate: 0deg; scale: 1 }
+  }
+  @keyframes sundai-paper {
+    from { translate: 0 15px; rotate: 7deg }
+    to { translate: 0 0; rotate: 0deg }
+  }
+
+  main:not(.gr) h1,
+  main:not(.gr) h1 + :is(p, .fr-deck),
+  main:not(.gr) h2.sundai-in-view,
+  .fr-footer h2.sundai-in-view {
+    animation: sundai-settle 440ms cubic-bezier(.18,.7,.25,1) backwards;
+  }
+  main:not(.gr) h1 + :is(p, .fr-deck) { animation-delay: 65ms }
+  main:not(.gr) .fr-title .fr-mark svg {
+    animation: sundai-light 630ms ease-out 105ms backwards;
+  }
+
+  /* New answers and menu items move only inside the space that has opened. */
+  main:not(.gr) :is(.kn-faq, .lg-faq, .faq, .faq-list) details[open] > summary + p,
+  .fr-group[open] > :is(.fr-mobile-links, .fr-langs),
+  .fr-mobile[open] .fr-drawer > nav {
+    animation: sundai-settle 190ms ease-out;
+  }
+  .fr-mega[open] .fr-paper,
+  .fr-mega[open] .fr-pic-chip > b {
+    animation: sundai-paper 365ms cubic-bezier(.18,.7,.25,1);
+  }
+  .fr-entry .fr-point i { transition: rotate 310ms ease-out, scale 210ms ease-out }
+  .fr-entry:is(:hover, :focus-visible) .fr-point i { rotate: 90deg; scale: 1.35 }
+  main:not(.gr) a.pc-service .pc-service-icon {
+    transition: rotate 260ms ease-out, translate 220ms ease-out;
+  }
+  main:not(.gr) a.pc-service:is(:hover, :focus-visible) .pc-service-icon {
+    rotate: -5deg; translate: 0 -2px;
+  }
+  .fr-contact-choice { transition: background-color 200ms, border-color 200ms }
+  .fr-contact-choice .fc-arrow,
+  main:not(.gr) a.pc-service .pc-service-go svg { transition: translate 220ms ease-out }
+  .fr-contact-choice:is(:hover, :focus-visible) .fc-arrow,
+  main:not(.gr) a.pc-service:is(:hover, :focus-visible) .pc-service-go svg {
+    translate: 4px 0;
+  }
+  [dir=rtl] .fr-contact-choice:is(:hover, :focus-visible) .fc-arrow,
+  [dir=rtl] main:not(.gr) a.pc-service:is(:hover, :focus-visible) .pc-service-go svg {
+    translate: -4px 0;
+  }
+
+  /* Long reads only. The indicator tracks scroll without a JS scroll listener. */
+  @supports (animation-timeline: scroll(root block)) {
+    @keyframes sundai-progress {
+      from { transform: scaleX(0) }
+      to { transform: scaleX(1) }
+    }
+    body:has(main:is(.kn-reading, .ar-reading, .lr-reading):not(.gr)) .fr-header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: #75dbb7;
+      pointer-events: none;
+      transform-origin: var(--sundai-start, left) center;
+      animation: sundai-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    [dir=rtl] .fr-header, body:has(main.kn-reading article[dir=rtl]) .fr-header {
+      --sundai-start: right;
+    }
+  }
+}
