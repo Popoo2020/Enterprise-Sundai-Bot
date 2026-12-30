@@ -387,7 +387,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
     ...articleSlugs.map(slug=>routeFor(lang,'read',slug)),
     ...(lang === 'en' ? [subsidyGuide, ...workflowGuides].map(record => routeFor(lang,'read',record.slug)) : []),
     ...courseSlugs.map(slug=>routeFor(lang,'courses',slug)),
-    ...[...servicePages,shopifyPilot].map(slug=>routeFor(lang,'services',slug))
+    ...[...servicePages,shopifyPilot,'security-questionnaires'].map(slug=>routeFor(lang,'services',slug))
   ]);
   assert.deepEqual(urls.slice().sort(),routes.map(route=>'https://sundaibot.com'+route).sort());
   assert.ok(urls.every(url=>!url.includes('intro-call')));
@@ -1000,5 +1000,28 @@ test('arrival demo activates both decisions locally and returns focus to the nex
       assert.deepEqual(visible(buttons,'arrivalAction'),available);
       if (action) assert.equal(focused,state);
     }
+  }
+});
+
+test('GRC review offers localized, quote-only plans and keeps the example local', async () => {
+  for (const lang of languages) {
+    const route = routeFor(lang,'services','security-questionnaires');
+    const page = await readFile(publicFile(route),'utf8');
+    const contents = main(page);
+    const quote = routeFor(lang,'governance-quote');
+    const form = await readFile(publicFile(quote),'utf8');
+    assert.equal((contents.match(/class="gr-case"/g) || []).length,4);
+    assert.ok(contents.includes('gr-button gr-export" disabled'));
+    assert.doesNotMatch(contents, /<form[^>]+action=|type="file"|checkout/);
+    assert.ok(form.includes('id="grc-choice" hidden'));
+    assert.ok(form.includes('<select name="interest" disabled>'));
+    for (const [code,price] of [['single',149],['monthly',295],['team',595]]) {
+      assert.ok(contents.includes('<bdi>€'+price+'</bdi>'));
+      assert.ok(hrefs(contents).includes(quote+'?plan='+code+'#request'));
+      assert.ok(form.includes('value="GRC / '+code+' / EUR '+price+'"'));
+    }
+    const parent = await readFile(publicFile(routeFor(lang,'services','compliance-ai-governance')),'utf8');
+    assert.ok(hrefs(main(parent)).includes(route));
+    for (const alt of languages) assert.ok(hrefs(page).includes(routeFor(alt,'services','security-questionnaires')));
   }
 });
