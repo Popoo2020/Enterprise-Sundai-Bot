@@ -159,15 +159,18 @@ export async function buildReferencePreview(isPublic = false) {
         outfile: path.join(staging, 'assets/heycatch-analytics.js'),
         bundle: true, minify: true, format: 'esm', platform: 'browser', target: 'es2020'
       });
-      const analyticsTags = '<link rel="stylesheet" href="/assets/analytics-consent.css"><script type="module" src="/assets/heycatch-analytics.js"></script>';
-      for await (const name of glob('**/*.html', {cwd:staging})) {
-        const file = path.join(staging, name);
-        const html = await readFile(file, 'utf8');
-        const verification = name === 'index.html'
-          ? '<meta name="google-site-verification" content="PN40tlS9vZyvPlAiOxtwdT0T_k2_D01AHuO1W5iWKbk">'
-          : '';
-        await writeFile(file, html.replace(/<\/head>/i, verification + analyticsTags + '</head>'));
-      }
+    }
+    const motionTags = '<link rel="stylesheet" href="/assets/brand-home/motion.css"><script defer src="/assets/brand-home/motion.js"></script>';
+    const analyticsTags = isPublic ? '<link rel="stylesheet" href="/assets/analytics-consent.css"><script type="module" src="/assets/heycatch-analytics.js"></script>' : '';
+    for await (const name of glob('**/*.html', {cwd:staging})) {
+      const file = path.join(staging, name);
+      const html = await readFile(file, 'utf8');
+      const verification = isPublic && name === 'index.html'
+        ? '<meta name="google-site-verification" content="PN40tlS9vZyvPlAiOxtwdT0T_k2_D01AHuO1W5iWKbk">'
+        : '';
+      await writeFile(file, html.replace(/<\/head>/i, verification + motionTags + analyticsTags + '</head>'));
+    }
+    if (isPublic) {
       await writeDiscoveryDirectory(staging, articlesFor);
       const robots = await readFile(path.join(staging,'robots.txt'),'utf8');
       await writeFile(path.join(staging,'robots.txt'), robots.trimEnd()+'\nSitemap: https://sundaibot.com/sitemap-sundai.xml\n');

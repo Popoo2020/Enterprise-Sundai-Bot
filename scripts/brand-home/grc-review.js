@@ -36,7 +36,9 @@
     const state=checked?'approved':r.status;
     const bar=el('div',null,'gr-bar');
     bar.append(el('strong',c.states[state],'gr-status '+state),el('small',c.asof+' · '+date));
-    node.replaceChildren(bar,en('h3',q),el('p',c.explain[r.status]));
+    node.replaceChildren(bar,en('h3',q));
+    const clarification=el('p',c.explain[r.status]);
+    if(!r.draft) node.append(clarification);
     if(r.refs.length) node.append(el('b',r.draft?c.draft:c.refs,'gr-eyebrow'));
     for(const id of r.refs) {
       const row=data.find(t=>t.id===id);
@@ -44,12 +46,25 @@
       note.append(en('blockquote',row.text),en('small',row.id+' · '+row.title+' / '+row.section),el('small',c.until+' '+row.validUntil));
       node.append(note);
     }
+    if (r.draft) node.append(clarification);
     if (r.status==='review' && node===detail) {
+      const check=el('details',null,'gr-proof');
+      const heading=el('summary',c.inspect);
+      heading.append(el('i',null,'gr-plus'));
+      const proof=el('p');
+      proof.append(el('b',c.need),' · ',c.proof);
+      check.append(heading,proof);
+      node.append(check);
       const btn=el('button',checked?c.undo:c.approve,'gr-button gr-include');
       btn.type='button';
       btn.onclick=()=>{item.checked=!checked;render();detail.querySelector('button').focus({preventScroll:true});};
       node.append(btn);
     }
+  }
+  function progress(label,count) {
+    const n=el('bdi',count+' / '+cases.length);
+    n.dir='ltr';
+    total.replaceChildren(label+' · ',n);
   }
   function render(){
     tabs.forEach((tab,i)=>{
@@ -59,7 +74,7 @@
       tab.dataset.state=state;
     });
     const count=cases.filter(x=>x.checked).length;
-    total.textContent=c.reviewed+' · '+count+' / '+cases.length;
+    progress(c.reviewed,count);
     download.disabled=count===0;
     paint(detail,cases[selected],sources,day);
   }
@@ -72,7 +87,7 @@
   };
   root.querySelector('.gr-reset').onclick=()=>{
     cases.forEach(t=>t.checked=false);selected=0;init();render();
-    root.querySelector('details').open=false;
+    root.querySelector('.gr-try').open=false;
   };
   download.onclick=()=>{
     const rows=[['Question','Reviewed excerpt','Source','Section','Review by','As of','Scope']];
@@ -87,7 +102,7 @@
     link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
     root.append(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(link.href),3000);
-    total.textContent=c.saved+' · '+(rows.length-1)+' / '+cases.length;
+    progress(c.saved,rows.length-1);
   };
   form.addEventListener('input',()=>custom.replaceChildren());
   form.onsubmit=event=>{
