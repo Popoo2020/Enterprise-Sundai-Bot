@@ -7,6 +7,7 @@ import path from 'node:path';
 import {access, readdir, readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
+import {sprintCopy} from '../../scripts/brand-home/evidence-sprint-copy.mjs';
 import {quickCalls} from '../../scripts/brand-home/call.mjs';
 import {whatsappLink} from '../../scripts/brand-home/sales-channels.mjs';
 import {searchCopy} from '../../scripts/brand-home/search-copy.mjs';
@@ -801,7 +802,12 @@ test('automation, workshops and editorial series stay localised and actionable',
     assert.ok(hrefs(hero).includes(routeFor(lang,'partners')), lang+' partner route');
     assert.ok(hrefs(home).includes(routeFor(lang,'services','secure-ai-automation')), lang+' keeps the automation service accessible');
     const header = home.match(/<header class="fr-header"[\s\S]*?<\/header>/)?.[0];
-    assert.equal(hrefs(header).filter(href => href === routeFor(lang,'intro-call') + '?topic=roi-check&via=header').length, 3, lang + ' home ROI request on desktop, mobile and drawer');
+    const sprintCalls = [...header.matchAll(/<a class="[^"]*\bfc-nav\b[^"]*"[^>]*>([^<]+)<\/a>/g)];
+    assert.equal(sprintCalls.length, 3, lang + ' home call in desktop, mobile and drawer variants');
+    for (const [link, label] of sprintCalls) {
+      assert.deepEqual(hrefs(link), [routeFor(lang,'evidence-sprint')+'#call']);
+      assert.equal(label, sprintCopy[lang].cta);
+    }
     assert.equal(hrefs(header).filter(href => href === '#examples').length, 2, lang+' project links on desktop and mobile');
     assert.ok(hrefs(hero).includes('#courses'), lang+' links to the full workshop catalogue');
     assert.equal(hero.match(/<p class="fr-lead(?: |")/g)?.length, 1, lang+' single business message');

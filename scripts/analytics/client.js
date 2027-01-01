@@ -115,6 +115,11 @@ window.addEventListener('storage', event => {
 toggle(preference !== 'allow' && preference !== 'deny');
 
 // Only fixed labels leave this page. Do not send form values to analytics.
+for (const link of document.querySelectorAll('.fr-header .fr-sprint-call')) {
+  link.addEventListener('click', () => {
+    if (preference === 'allow') analytics.trackEvent('evidence_sprint_cta_click', {position:'home_menu', language:lang});
+  });
+}
 if (document.querySelector('body.sprint')) {
   const record = (event, position) => {
     if (preference === 'allow') analytics.trackEvent(event, {position, language:lang});

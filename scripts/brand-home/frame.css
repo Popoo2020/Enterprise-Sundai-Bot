@@ -121,6 +121,9 @@ html.fr-lock{overflow:hidden}
  .fr-bar{gap:8px}.fr-brand img{width:clamp(85px,26vw,117px)}.fc-nav svg{width:15px;height:15px}
 }
 @media(max-width:374px){.fr-header .fc-mobile{gap:4px;padding-inline:6px;font-size:11px}.fr-header .fc-mobile small{padding-inline-start:4px}.fr-bar{padding-inline:10px;gap:6px}}
+.fr-header .fr-sprint-call{min-height:44px}
+.fr-header .fr-sprint-call.fc-mobile{white-space:normal;text-align:center;text-wrap:balance;padding-block:4px}
+.fr-sprint-call.fc-mobile:has(+.fr-mobile[open]){visibility:hidden}
 .fc-arrow{display:inline-block;flex:none;width:18px;height:18px;vertical-align:middle}
 [dir=rtl] .fc-arrow{transform:scaleX(-1)}.fr-contact-choice .fc-arrow{color:#31499b;width:22px;height:22px}
 .fr-frameworks {
@@ -191,4 +194,9 @@ html.fr-lock{overflow:hidden}
 
 @media (max-width: 460px) {
   .fr-frameworks ul { grid-template-columns: 1fr; gap: 8px; }
+}
+@media(min-width:1051px) and (max-width:1180px){
+  .fr-bar:has(.fr-sprint-link){gap:13px}
+  .fr-desk-nav:has(.fr-sprint-link){font-size:.875rem;gap:12px}
+  .fr-header .fr-sprint-call{padding-inline:10px;font-size:.875rem}
 }

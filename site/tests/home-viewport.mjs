@@ -84,9 +84,12 @@ async function probe() {
       checkWidth();
       const sprintPath = base + 'evidence-sprint/';
       const sprintTarget = `[href="${sprintPath}"][hreflang="${lang}"]`;
-      for (const selector of ['.fr-desk-nav .fr-drop-list a.fr-entry', '.fr-mobile-links a.fr-entry', '.biz-question > a']) {
+      for (const selector of ['.fr-desk-nav > a.fr-sprint-link', '.fr-drawer nav > a.fr-sprint-link', '.biz-question > a']) {
         check(doc.querySelectorAll(selector + sprintTarget).length === 1, 'localized sprint link in ' + selector);
       }
+      const activeCalls = [...doc.querySelectorAll('.fr-header .fc-nav')].filter(el => !el.closest('.fr-mobile:not([open]) .fr-drawer') && el.getClientRects().length && win.getComputedStyle(el).visibility === 'visible');
+      check(activeCalls.length === 1 && activeCalls[0].pathname === sprintPath && activeCalls[0].hash === '#call', 'one visible Sprint call in the header');
+      check(activeCalls[0].getBoundingClientRect().height >= 44 && activeCalls[0].scrollWidth <= activeCalls[0].clientWidth + 1, 'header call fits and is tappable');
       const results = get('#results');
       check(get('#evidence').nextElementSibling === results, 'results immediately follow the examples');
       const cards = [...results.querySelectorAll('article')];

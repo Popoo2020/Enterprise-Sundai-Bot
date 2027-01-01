@@ -19,10 +19,11 @@ const icons = [
   'M4 6l1.5 1.5L8 4m3 2h9M4 12l1.5 1.5L8 10m3 2h9M4 18l1.5 1.5L8 16m3 2h9',
   'M10 2h4m-2 0v3m6 2 2-2M12 9v4l3 2M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0'
 ];
-function troll(name) {
+function troll(name, lazy=false) {
   const src = '/brand/crew/v2/' + name;
-  return `<img class="guide" alt="" width="160" height="160" src="${src}.webp" data-motion="${src}-motion.webp" decoding="async">`;
+  return `<img class="guide" alt=""${lazy ? ' loading="lazy"' : ''} width="160" height="160" src="${src}.webp" data-motion="${src}-motion.webp" decoding="async">`;
 }
+const standards = value => esc(value).replace(/ISO\/IEC (27001|42001)/g, '<bdi dir="ltr">ISO/IEC $1</bdi>');
 const item = ([key, text]) => `<div><dt>${esc(key)}</dt><dd>${esc(text)}</dd></div>`;
 const switches = (id, label, entries) => `<div class="selector" data-selector hidden role="group" aria-label="${esc(label)}">${
   entries.map((entry, i) => `<button type="button" aria-controls="${id}-${i}">${entry}</button>`).join('')
@@ -46,6 +47,8 @@ export function renderSprint(lang='en') {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(c.title)}</title>
 <meta name="description" content="${esc(c.desc)}">
+<link rel="preload" href="/assets/brand-home/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+${lang === 'he' ? '<link rel="preload" href="/assets/brand-home/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>' : ''}
 <link rel="stylesheet" href="/assets/brand-home/shell.css">
 <link rel="stylesheet" href="/assets/brand-home/frame.css">
 <link rel="stylesheet" href="/assets/brand-home/evidence-sprint.css">
@@ -68,6 +71,7 @@ ${languageNames[lang]}<i aria-hidden="true" class="fr-caret"></i></button>
 <p class="fr-principle">${esc(c.who)}</p>
 <h1 class="fr-title">${esc(c.headline[0])} <span>${esc(c.headline[1])}</span></h1>
 <p class="lead">${esc(c.lead)}</p>
+<p class="founder-proof"><strong>${esc(c.founder)}</strong> ${standards(c.training)}</p>
 <div class="offer"><div><strong>${price(prices[0])}</strong> <span>${esc(c.each)}</span><span class="pilot">${esc(c.pilot)}</span></div>${troll('bot')}</div>
 ${cta('hero')}
 </div>
@@ -96,7 +100,7 @@ ${cta('video')}
 </section>
 <section class="split demo">
 <div><p class="fr-principle">${esc(c.exampleTag)}</p><h2>${esc(c.exampleTitle)}</h2>
-<p>${esc(c.exampleIntro).replace('20–200','<bdi dir="ltr">20–200</bdi>')}</p>${troll('mark')}</div>
+<p>${esc(c.exampleIntro).replace('20–200','<bdi dir="ltr">20–200</bdi>')}</p>${troll('mark', true)}</div>
 <div class="sample" data-switch="1"><h3>${esc(c.sampleTitle)}</h3><dl>${item(c.sample[0])}</dl>
 ${switches('answer',c.sampleTitle,[esc(c.before),esc(c.after)])}
 <div aria-live="polite" class="switch-body">
@@ -108,7 +112,7 @@ ${switches('answer',c.sampleTitle,[esc(c.before),esc(c.after)])}
 <div class="plan-head"><div><p class="fr-principle">${esc(c.planTag)}</p><h2>${esc(c.planTitle)}</h2></div>
 <p>${esc(c.planIntro)}</p></div>
 ${switches('step', c.planTag, c.plan.map((_,i)=>days(i)))}
-<div aria-live="polite" class="switch-body">${c.plan.map(([name,text],i)=>`<div id="step-${i}" class="phase"><div><h4>${days(i)}</h4><h3>${esc(name)}</h3><p>${esc(text)}</p></div>${troll(crew[i])}</div>`).join('')}</div>
+<div aria-live="polite" class="switch-body">${c.plan.map(([name,text],i)=>`<div id="step-${i}" class="phase"><div><h4>${days(i)}</h4><h3>${esc(name)}</h3><p>${esc(text)}</p></div>${troll(crew[i], true)}</div>`).join('')}</div>
 </section>
 <section class="split pricing" id="pricing"><div><p class="fr-principle" lang="en" dir="ltr">${esc(c.pricingTag)}</p><h2>${esc(c.pricingTitle)}</h2>
 <p>${esc(c.pricingIntro)}</p>
@@ -120,12 +124,12 @@ ${cta('pricing')}</section>
 <div class="faq-services"><p>${esc(c.more)}</p>
 <div class="courses"><h3>${esc(c.courseTitle)}</h3>
 <ul lang="en" dir="ltr">
-<li>ISO/IEC 27001:2022 Lead Implementer · Udemy</li>
-<li><a href="https://coursera.org/verify/EJRZ6JYOOE6U" hreflang="en">AI System Impact Assessment Guidance</a> · BSI</li>
-</ul><small>${esc(c.coverage)}</small>${troll('bot')}</div></div></section>
-<section class="split" id="call" tabindex="-1"><div><p class="fr-principle">${esc(c.callTag)}</p><h2>${esc(c.callTitle)}</h2><p>${esc(c.callIntro)}</p></div>
-<form data-upgrade-form data-kind="booking" data-booking-minutes="10" data-lang="${lang}" action="/api/contact" method="post" data-accepted-copy="${esc(c.accepted)}" data-invalid-copy="${esc(c.invalid)}">
-<label>${c.name}<input required name="name" minlength="2" maxlength="100" autocomplete="name" dir="auto"></label>
+<li>ISO/IEC 27001:2022 Lead Implementer</li>
+<li><a href="https://coursera.org/verify/EJRZ6JYOOE6U" hreflang="en">AI System Impact Assessment Guidance</a></li>
+</ul><small>${standards(c.coverage)}</small>${troll('bot', true)}</div></div></section>
+<section class="split" id="call" tabindex="-1"><div><p class="fr-principle">${esc(c.callTag)}</p><h2 id="sprint-call-title">${esc(c.callTitle)}</h2><p id="sprint-call-note">${esc(c.callIntro)}</p></div>
+<form aria-labelledby="sprint-call-title" aria-describedby="sprint-call-note" data-upgrade-form data-kind="booking" data-booking-minutes="10" data-lang="${lang}" action="/api/contact" method="post" data-accepted-copy="${esc(c.accepted)}" data-invalid-copy="${esc(c.invalid)}">
+<label>${c.name}<input required name="name" pattern=".*\\S.*" minlength="2" maxlength="100" autocomplete="name" dir="auto"></label>
 <label>${c.company}<input required name="organisation" pattern=".*\\S.*" maxlength="150" autocomplete="organization" dir="auto"></label>
 <label>${c.email}<input required type="email" name="email" maxlength="200" autocomplete="email" dir="ltr"></label>
 <input type="hidden" name="message" value="${esc(c.message)}">
@@ -133,5 +137,8 @@ ${cta('pricing')}</section>
 <p role="status" aria-live="polite" data-form-status></p>
 <a class="fallback" dir="ltr" href="mailto:${contactEmail}?subject=NIS2%20Supplier%20Evidence%20Sprint">${contactEmail}</a>
 <small>${esc(c.privacy)} <a href="${privacy[lang]}"${lang==='he'?' hreflang="en"':''}>${esc(c.notice)}</a></small></form></section>
-</div></main><footer class="fr-footer"><div class="wrap">${renderFrameworkStrip(lang)}<bdi dir="ltr">SundAI · RIIMON HOLDINGS LTD</bdi></div></footer></body></html>`;
+</div></main><footer class="fr-footer"><div class="wrap">${renderFrameworkStrip(lang)}
+<small class="completed"><strong>${esc(c.additional)}</strong>
+<bdi lang="en" dir="ltr">Certified Threat Intelligence Analyst (CTIA) · EC-Council Certified DevSecOps Engineer (E|CDE) v2 · Certified Ethical Hacker (CEH) v13 AI</bdi></small>
+<bdi dir="ltr">SundAI · RIIMON HOLDINGS LTD</bdi></div></footer></body></html>`;
 }

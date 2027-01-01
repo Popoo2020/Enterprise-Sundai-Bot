@@ -1,3 +1,4 @@
+import { sprintCopy } from './evidence-sprint-copy.mjs';
 import { workflowGuides } from './workflow-guides.mjs';
 import { homeFaqs } from './knowledge.mjs';
 import { profileCopy } from './eric-profile-copy.mjs';
@@ -106,12 +107,15 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
     breadcrumb = structuredData({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:pages.map((page,i)=>({'@type':'ListItem',position:i+1,...page}))});
   }
   const feed = kind==='read' && !slug ? '<link rel="alternate" type="application/rss+xml" title="'+escape(entity.name)+'" href="'+canonical+'feed.xml">' : '';
-  const useCover = !kind || kind === 'read';
+  const sprint = kind === 'evidence-sprint' && !slug ? sprintCopy[lang] : null;
+  const useCover = !kind || kind === 'read' || Boolean(sprint);
   const isContract = kind === 'read' && slug === contractGuide.slug;
-  const coverImage = illustrated ? origin + illustrated.image : isContract ? origin + '/assets/brand-home/client-contract.jpg' : defaultCover;
+  const coverImage = sprint ? origin + '/assets/sprint-social/' + lang + '.jpg' : illustrated ? origin + illustrated.image : isContract ? origin + '/assets/brand-home/client-contract.jpg' : defaultCover;
+  const coverAlt = sprint ? sprint.headline.join(' ') + ' ' + sprint.lead
+    : illustrated ? illustrated.alt : isContract ? contractGuide.text[lang].alt : info.guideCover;
   if (useCover) entity.image = coverImage;
   const imageMeta = useCover
-    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="'+(illustrated ? 'image/webp' : 'image/jpeg')+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="'+(illustrated ? '675' : '630')+'"><meta property="og:image:alt" content="'+escape(illustrated ? illustrated.alt : isContract ? contractGuide.text[lang].alt : info.guideCover)+'">'
+    ? '<meta property="og:image" content="'+coverImage+'"><meta property="og:image:type" content="'+(illustrated ? 'image/webp' : 'image/jpeg')+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="'+(illustrated ? '675' : '630')+'"><meta property="og:image:alt" content="'+escape(coverAlt)+'">'
     : '<meta property="og:image" content="'+origin+'/assets/social-card.png"><meta property="og:image:alt" content="'+escape(info.socialLogo)+'">';
   const localeMeta = '<meta property="og:locale" content="'+socialLocales[lang]+'">'+articleLocales.filter(l=>l!==lang)
     .map(l=>'<meta property="og:locale:alternate" content="'+socialLocales[l]+'">').join('');

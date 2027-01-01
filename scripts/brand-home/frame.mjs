@@ -1,4 +1,5 @@
 import {grcSlug,grcCopy} from './grc-copy.mjs';
+import { sprintCopy } from './evidence-sprint-copy.mjs';
 import { beginners } from './beginners.mjs';
 import { trainingPartners } from './training-partners.mjs';
 import { courseTopics } from './search-copy.mjs';
@@ -62,7 +63,7 @@ const portal={
   sv:{base:'/sv/',training:'utbildning-forelasningar/',services:'tjanster/',guides:'free-guides/',trust:'tillit/',about:'om/',book:'book/',terms:'terms/',privacy:'integritet.html',access:'tillganglighet.html'},
   da:{base:'/da/',training:'kurser-foredrag/',services:'ydelser/',guides:'free-guides/',trust:'tillid/',about:'om/',book:'book/',terms:'terms/',privacy:'privatliv.html',access:'tilgaengelighed.html'}
 };
-function menuData(locale,{innerPage=false,course='',service='',booking=false,article='',hub=false,languagePaths=null}={}){
+function menuData(locale,{innerPage=false,home=false,course='',service='',booking=false,article='',hub=false,languagePaths=null}={}){
   const lang=locales[locale]?locale:'en', w=locales[lang],base=lang==='en'?'/':'/'+lang+'/';
   const local = id=>(innerPage?base:'')+'#'+id;
   const publicPaths=portal[lang]||portal.en;
@@ -78,7 +79,7 @@ function menuData(locale,{innerPage=false,course='',service='',booking=false,art
     sv:['Partnerprogram','Förmedla kunder eller sälj i eget namn.']
   };
   orgRows.splice(3,0,[grcCopy[lang].nav,grcCopy[lang].sub,serviceUrl(grcSlug)]);
-  orgRows.splice(4,0,[w.sprint,w.sprintSub,base+'evidence-sprint/',lang]);
+  if (!home) orgRows.splice(4,0,[w.sprint,w.sprintSub,base+'evidence-sprint/',lang]);
   orgRows.push([...programme[lang],base+'partners/']);
   const articles=knowledge[lang];
   const resourceRows=[[articles.articles,guideIndex[lang].navSummary,base+'read/'],[articles.faq,articles.faqIntro,local('faq')],[w.guides,w.guidesSub,base+'free-guides/'],[w.trust,w.trustSub,trustPaths[lang]],[w.about,w.aboutSub,live('about')]];
@@ -109,11 +110,18 @@ function desktopMega(label,panel,kind,w,local,extra=''){
 function mobileGroup(label,items,more){return '<details class="fr-group" data-fr-accordion><summary>'+label+chevron+'</summary><div class="fr-mobile-links">'+rows(items)+more+'</div></details>';}
 export function renderHeader(locale='en', options={}){
   const d=menuData(locale,options), {w,local}=d;
+  const sprint = d.base+'evidence-sprint/';
+  const sprintLink = mobile => options.home
+    ? '<a href="'+sprint+'" hreflang="'+d.lang+'" lang="en" class="'+(mobile?'fr-mobile-simple ':'')+'fr-sprint-link">Evidence Sprint</a>'
+    : '';
+  const action = mobile => options.home
+    ? '<a class="fr-button fr-purple fc-nav fr-sprint-call'+(mobile?' fc-mobile':'')+'" href="'+sprint+'#call" hreflang="'+d.lang+'">'+sprintCopy[d.lang].cta+'</a>'
+    : headerCall(d.lang,d.topic,mobile,d.booking);
   const blogLabel = {en:'Blog', he:'בלוג', sv:'Blogg', da:'Blog'}[d.lang];
   const blogSlot = '<template data-blog-label="'+blogLabel+'"></template>';
   const langs='<details class="fr-lang fr-group"><summary aria-label="'+w.language+'">'+d.lang.toUpperCase()+chevron+'</summary><div class="fr-langs">'+d.languageLinks+'</div></details>';
   const mobileLanguage='<details class="fr-group" data-fr-accordion><summary>'+w.language+chevron+'</summary><div class="fr-langs">'+d.languageLinks+'</div></details>';
-  return '<header class="fr-header" id="fr-top"><div class="fr-bar"><a class="fr-brand" href="'+d.base+'" aria-label="SundAI"><img src="/assets/sundai-wordmark-dark.svg" width="500" height="117" alt="SundAI"></a><nav class="fr-desk-nav" aria-label="'+w.nav+'">'+desktopMega(w.org,d.orgRows,'org',w,local)+desktopMega(w.schools,d.schoolRows,'school',w,local)+'<a href="'+local('examples')+'">'+w.work+'</a>'+desktopMega(w.resources,d.resourceRows,'resources',w,local,blogSlot)+'</nav><div class="fr-utilities">'+langs+headerCall(d.lang,d.topic,false,d.booking)+'</div>'+headerCall(d.lang,d.topic,true,d.booking)+'<details class="fr-mobile" data-fr-mobile><summary>'+w.menu+'<i class="fr-dots-trigger" aria-hidden="true"></i></summary><div class="fr-drawer"><nav aria-label="'+w.nav+'">'+mobileGroup(w.org,d.orgRows,'<a href="'+local('organisations')+'">'+w.teams+' ↗</a>')+mobileGroup(w.schools,d.schoolRows,'<a href="'+local('schools')+'">'+w.courses+' ↗</a>')+'<a class="fr-mobile-simple" href="'+local('examples')+'">'+w.work+'</a>'+mobileGroup(w.resources,d.resourceRows,blogSlot)+mobileLanguage+'</nav><div class="fr-drawer-end">'+headerCall(d.lang,d.topic,false,d.booking)+'</div></div></details></div></header>';
+  return '<header class="fr-header" id="fr-top"><div class="fr-bar"><a class="fr-brand" href="'+d.base+'" aria-label="SundAI"><img src="/assets/sundai-wordmark-dark.svg" width="500" height="117" alt="SundAI"></a><nav class="fr-desk-nav" aria-label="'+w.nav+'">'+sprintLink(false)+desktopMega(w.org,d.orgRows,'org',w,local)+desktopMega(w.schools,d.schoolRows,'school',w,local)+'<a href="'+local('examples')+'">'+w.work+'</a>'+desktopMega(w.resources,d.resourceRows,'resources',w,local,blogSlot)+'</nav><div class="fr-utilities">'+langs+action(false)+'</div>'+action(true)+'<details class="fr-mobile" data-fr-mobile><summary>'+w.menu+'<i class="fr-dots-trigger" aria-hidden="true"></i></summary><div class="fr-drawer"><nav aria-label="'+w.nav+'">'+sprintLink(true)+mobileGroup(w.org,d.orgRows,'<a href="'+local('organisations')+'">'+w.teams+' ↗</a>')+mobileGroup(w.schools,d.schoolRows,'<a href="'+local('schools')+'">'+w.courses+' ↗</a>')+'<a class="fr-mobile-simple" href="'+local('examples')+'">'+w.work+'</a>'+mobileGroup(w.resources,d.resourceRows,blogSlot)+mobileLanguage+'</nav><div class="fr-drawer-end">'+action(false)+'</div></div></details></div></header>';
 }
 export function renderFooter(locale='en',options={}){
   const d=menuData(locale,options),w=d.w;

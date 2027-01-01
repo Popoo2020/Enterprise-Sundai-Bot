@@ -86,7 +86,12 @@ async function serveAssets(request,env,assetRequest=request){
  }).on('[data-price]',{element(el){const html=renderCurrentPrice(el.getAttribute('data-price'),lang,now);if(html)el.setInnerContent(html,{html:true});}}).on('[data-launch-banner]',{element(el){el.setInnerContent(launchState(now)==='upcoming'?labels[lang].launchUpcoming:isLaunch(now)?labels[lang].offer:labels[lang].launchExpired);}}).on('script[data-upgrade-schema]',{
    text(chunk){this.value=(this.value||'')+chunk.text;chunk.remove();if(chunk.lastInTextNode){try{chunk.after(JSON.stringify(currentSchema(JSON.parse(this.value),now)).replaceAll('<','\\u003c'),{html:true});}catch{ /* Preserve valid published schema if a chunk boundary is unusual. */ chunk.after(this.value,{html:true});}this.value='';}}
  }).transform(response);
- const headers=new Headers(result.headers);headers.set('cache-control','public, max-age=0, must-revalidate');return new Response(result.body,{status:result.status,headers});
+ // These pages load consent-managed analytics themselves. Preserve the HTML and
+ // the strict script policy instead of allowing third-party script injection.
+ const retainMarkup = /^\/(?:sv\/|da\/|he\/)?(?:evidence-sprint\/?)?$/.test(pathname);
+ const headers = new Headers(result.headers);
+ headers.set('cache-control', 'public, max-age=0, must-revalidate' + (retainMarkup ? ', no-transform' : ''));
+ return new Response(result.body,{status:result.status,headers});
 }
 
 const diagnosticHeaders = {
