@@ -51,21 +51,25 @@ export function renderSprint(lang='en') {
 <a class="fr-skip" href="#main">${c.skip}</a>
 <header class="fr-header"><div class="wrap">
 <a class="fr-brand" href="${base(lang)}" aria-label="${esc(c.home)}"><img src="/assets/sundai-wordmark-dark.svg" width="500" height="117" alt="SundAI"></a>
-<nav class="sprint-lang" aria-label="${c.language}" dir="ltr">${Object.entries(languageNames).map(([l,name])=>
-  `<a href="${base(l)}evidence-sprint/" lang="${l}" hreflang="${l}" aria-label="${name}" title="${name}"${l===lang?' aria-current="page"':''}>${l==='he'?'עברית':l.toUpperCase()}</a>`).join('')}</nav>
+<nav class="sprint-lang" aria-label="${c.language}">
+<button class="language-button" type="button" hidden aria-expanded="false" aria-controls="sprint-locales">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+${languageNames[lang]}<i aria-hidden="true" class="fr-caret"></i></button>
+<div id="sprint-locales" dir="ltr">${Object.entries(languageNames).map(([l,name])=>
+  `<a href="${base(l)}evidence-sprint/" lang="${l}" hreflang="${l}" aria-label="${name}" title="${name}"${l===lang?' aria-current="page"':''}><span class="language-code">${l==='he'?'עברית':l.toUpperCase()}</span><span class="language-name">${name}</span></a>`).join('')}</div></nav>
 </div></header>
 <main id="main">
 <section class="fr-landing wrap">
 <div class="pitch">
 <p class="fr-principle">${esc(c.who)}</p>
-<div class="sprint-title"><h1 class="fr-title" lang="en" dir="ltr">NIS2 Supplier <span>Evidence Sprint</span></h1>${troll('bot')}</div>
+<h1 class="fr-title" lang="en" dir="ltr">NIS2 Supplier <span>Evidence Sprint</span></h1>
 <p class="lead">${esc(c.lead)}</p>
-<p class="offer"><strong>${price(prices[1])}</strong> ${esc(c.pilot)}</p>
+<div class="offer"><div><strong>${price(prices[1])}</strong> <span>${esc(c.each)}</span><span class="pilot">${esc(c.pilot)}</span></div>${troll('bot')}</div>
 ${cta('hero')}
 </div>
 <aside>
 ${troll('sunny')}
-<p class="source">${esc(c.simulation)} · <a href="${reportUrl}" hreflang="en">${esc(c.pdf)}</a></p>
+<p class="source"><span>${esc(c.simulation)}</span> <a href="${reportUrl}" hreflang="en">${esc(c.pdf)}</a></p>
 <div class="numbers"><div><strong>7</strong>${esc(c.tests)}</div><div><strong>${c.ratio}</strong>${esc(c.blocked)}</div></div>
 <figure><blockquote lang="en" dir="ltr">“${esc(excerpt)}”</blockquote>
 <figcaption><bdi lang="en" dir="ltr">${esc(client.name)}, ${esc(client.role)}, EASQ</bdi><br>${esc(c.attribution)}</figcaption></figure>
@@ -88,8 +92,9 @@ ${switches('step', c.planTag, c.plan.map((_,i)=>days(i)))}
 <div aria-live="polite" class="switch-body">${c.plan.map(([name,text],i)=>`<div id="step-${i}" class="phase"><div><h4>${days(i)}</h4><h3>${esc(name)}</h3><p>${esc(text)}</p></div>${troll(crew[i])}</div>`).join('')}</div>
 </section>
 <section class="split pricing"><div><p class="fr-principle">${esc(c.pricingTag)}</p><h2>${esc(c.pricingTitle)}</h2>
-<p>${esc(c.pricingIntro)}</p>${cta('pricing')}</div>
-<div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}</b></summary><p>${esc(text)}</p></details>`).join('')}</div></section>
+<p>${esc(c.pricingIntro)}</p></div>
+<div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}</b></summary><p>${esc(text)}</p></details>`).join('')}</div>
+${cta('pricing')}</section>
 <section class="split faq"><div><h2>${esc(c.faqTitle)}</h2>${troll('bot')}</div>
 <div>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
 <section class="split" id="call" tabindex="-1"><div><p class="fr-principle">${esc(c.callTag)}</p><h2>${esc(c.callTitle)}</h2><p>${esc(c.callIntro)}</p></div>
