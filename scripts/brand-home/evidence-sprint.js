@@ -59,9 +59,32 @@
   narrow.addEventListener('change', resize);
   resize();
   const keepSection = () => {
-    const section = location.hash === '#call' ? '#call' : '';
+    const section = ['#call', '#video'].includes(location.hash) ? location.hash : '';
     document.querySelectorAll('.sprint-lang a').forEach(link => { link.hash = section; });
   };
   window.addEventListener('hashchange', keepSection);
   keepSection();
+
+  const player = document.querySelector('.film-player');
+  if (player) {
+    const movie = player.querySelector('video');
+    const start = player.querySelector('button');
+    const fallback = player.querySelector('a');
+    // Native controls also work without JavaScript. Only fetch media on request.
+    const reveal = () => { start.hidden = true; movie.controls = true; };
+    const failed = () => { reveal(); fallback.hidden = false; };
+    movie.addEventListener('error', failed);
+    movie.addEventListener('play', reveal);
+    if (movie.error || !movie.canPlayType('video/mp4')) {
+      failed();
+    } else {
+      movie.controls = false;
+      start.hidden = false;
+      start.addEventListener('click', () => {
+        reveal();
+        movie.focus({preventScroll:true});
+        movie.play().catch(failed);
+      });
+    }
+  }
 })();

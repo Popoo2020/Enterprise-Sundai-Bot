@@ -5,6 +5,8 @@ import {reportUrl} from './access-report.mjs';
 import {contactEmail} from './call.mjs';
 import {sprintCopy} from './evidence-sprint-copy.mjs';
 
+import {filmCopy} from './sprint-film.mjs';
+
 const languageNames = {en:'English', sv:'Svenska', da:'Dansk', he:'עברית'};
 const privacy = {en:'/privacy.html', sv:'/sv/integritet.html', da:'/da/privatliv.html', he:'/privacy.html'};
 const base = lang => lang === 'en' ? '/' : '/' + lang + '/';
@@ -28,6 +30,8 @@ const switches = (id, label, entries) => `<div class="selector" data-selector hi
 
 export function renderSprint(lang='en') {
   const c = sprintCopy[lang];
+  const film = filmCopy[lang];
+  const movie = '/assets/sprint-video/evidence-' + lang;
   const client = testimonials.find(item => item.id === 'easq');
   const excerpt = client.quote.split('. ')[1] + '.';
   if (!client.quote.includes(excerpt)) throw new Error('Review the approved testimonial excerpt');
@@ -75,6 +79,21 @@ ${troll('sunny')}
 <figcaption><bdi lang="en" dir="ltr">${esc(client.name)}, ${esc(client.role)}, EASQ</bdi><br>${esc(c.attribution)}</figcaption></figure>
 </aside></section>
 <div class="wrap">
+<section class="split film" id="video" aria-labelledby="film-title">
+<div class="film-head"><p class="fr-principle">${esc(film.label)} · <bdi dir="ltr">0:51</bdi></p>
+<h2 id="film-title">${esc(film.title)}</h2></div>
+<div class="film-player">
+<div class="film-screen">
+<video width="1080" height="1350" dir="ltr" aria-labelledby="film-title" aria-describedby="film-language" controls playsinline preload="none" poster="${movie}.webp" src="${movie}.mp4"></video>
+<button type="button" aria-label="${esc(film.play)}" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 18 47 32 25 46Z" fill="currentColor"/></svg></button>
+</div>
+<small id="film-language">${esc(film.audio)}</small>
+<a href="${movie}.mp4" hidden>${esc(film.file)}</a>
+</div>
+<div class="film-body"><p>${esc(film.description)}</p>
+${cta('video')}
+<details><summary>${esc(film.read)}</summary>${film.transcript.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('')}</details></div>
+</section>
 <section class="split demo">
 <div><p class="fr-principle">${esc(c.exampleTag)}</p><h2>${esc(c.exampleTitle)}</h2>
 <p>${esc(c.exampleIntro).replace('20–200','<bdi dir="ltr">20–200</bdi>')}</p>${troll('mark')}</div>

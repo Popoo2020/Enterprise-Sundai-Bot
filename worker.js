@@ -31,7 +31,19 @@ async function quote(request){
  catch(error){void reader.cancel().catch(()=>{});return new Response(JSON.stringify({ok:false,code:error.message==='body_timeout'?'body_timeout':'invalid_bundle'}),{status:error.message==='body_timeout'?408:400,headers:diagnosticHeaders});}finally{clearTimeout(timer);reader.releaseLock();}
 }
 export function currentSchema(schema){const forbidden=new Set(['price','priceCurrency','lowPrice','highPrice','priceSpecification','offers','hasOfferCatalog']);function clean(value){if(Array.isArray(value))return value.map(clean).filter(x=>x!==null);if(value&&typeof value==='object'){if(['Offer','AggregateOffer','OfferCatalog','PriceSpecification'].includes(value['@type']))return null;return Object.fromEntries(Object.entries(value).filter(([key])=>!forbidden.has(key)).map(([key,item])=>[key,clean(item)]));}return value;}return clean(schema);}
-async function serveAssets(request,env,assetRequest=request){const response=await env.ASSETS.fetch(assetRequest);if(request.method==='HEAD'||!response.headers.get('content-type')?.includes('text/html'))return response;if(typeof HTMLRewriter==='undefined')return response;
+async function serveAssets(request,env,assetRequest=request){
+ let response=await env.ASSETS.fetch(assetRequest);
+ // Only these four pages may play their own video. Preserve every other CSP directive.
+ if (/^\/(?:da\/|sv\/|he\/)?evidence-sprint\/?$/.test(new URL(request.url).pathname)
+     && response.ok && response.headers.get('content-type')?.includes('text/html')) {
+   const policy = response.headers.get('Content-Security-Policy');
+   if (policy?.includes("media-src 'none'")) {
+     const headers = new Headers(response.headers);
+     headers.set('Content-Security-Policy', policy.replace("media-src 'none'", "media-src 'self'"));
+     response = new Response(response.body,{status:response.status, statusText:response.statusText, headers});
+   }
+ }
+ if(request.method==='HEAD'||!response.headers.get('content-type')?.includes('text/html'))return response;if(typeof HTMLRewriter==='undefined')return response;
  const pathname=new URL(request.url).pathname,lang=pathname.startsWith('/da/')?'da':pathname.startsWith('/sv/')?'sv':'en';const now=new Date();
  let presence;
  const result=new HTMLRewriter().on('template[data-blog-label]', {
