@@ -3,7 +3,6 @@ import { founderQualifications, hebrewFounderName } from './founder-background.m
 export const projectUrls = {
   documents: 'https://github.com/Popoo2020/RAG-Security-Eval-Harness/blob/42c9b63bfcab3073bfcd9a5cce703065ea507490/datasets/sample_cases.json#L2-L43',
   sentinel: 'https://github.com/Popoo2020/Sentinel-AI-AutoTriage/blob/4f7f3835a2975a3de96ef1120d8c4867d987ab6f/tests/test_auto_triage.py#L167-L192',
-  onboarding: 'https://github.com/Popoo2020/Popoo2020/tree/aaa590d92ad0eedc01e776d5fd84c697167562a8/case-studies/ariels-pizza-operations'
 };
 
 export const profileCopy = {
@@ -55,12 +54,6 @@ export const profileCopy = {
           title: 'Keeping a security incident open',
           body: 'My Microsoft Sentinel prototype passed 48 automated lab tests. In one simulation, the AI suggested closing a case. The recommendation was uncertain, so the case stayed open for an analyst.',
           linkLabel: 'See the Sentinel test'
-        },
-        {
-          key: 'onboarding',
-          title: 'Onboarding at Ariel’s Pizza',
-          body: 'In my business in Odense, I linked shift tasks, checklists and staff instructions. A new colleague could look up the next step while the shift was under way. The case study shows how the pieces fit together.',
-          linkLabel: 'Read the case study'
         }
       ]
     },
@@ -126,12 +119,6 @@ export const profileCopy = {
           title: 'מתי אירוע אבטחה נשאר פתוח?',
           body: 'אב־הטיפוס שלי ל־Microsoft Sentinel עבר 48 בדיקות אוטומטיות במעבדה. באחת ההדמיות ה־AI הציע לסגור אירוע. ההמלצה לא הייתה חד־משמעית, והאירוע נשאר פתוח לבדיקת אנליסט.',
           linkLabel: 'לבדיקה ב־Sentinel'
-        },
-        {
-          key: 'onboarding',
-          title: 'קליטת עובדים ב־Ariel’s Pizza',
-          body: 'בעסק שלי באודנסה חיברתי בין משימות המשמרת, רשימות הבדיקה וההנחיות לצוות. עובד חדש יכול היה למצוא את השלב הבא תוך כדי המשמרת. בתיאור המקרה אפשר לראות איך זה עבד.',
-          linkLabel: 'לתיאור המקרה'
         }
       ]
     },
@@ -185,12 +172,6 @@ export const profileCopy = {
           title: 'När ska ett säkerhetsärende hållas öppet?',
           body: 'Min prototyp för Microsoft Sentinel klarade 48 automatiska tester i labbmiljö. I en simulering föreslog AI:n att ett ärende skulle avslutas. Rekommendationen var osäker, så ärendet hölls öppet för en analytiker.',
           linkLabel: 'Se testet för Sentinel'
-        },
-        {
-          key: 'onboarding',
-          title: 'Introduktion på Ariel’s Pizza',
-          body: 'I mitt företag i Odense kopplade jag ihop arbetsuppgifter för varje skift med checklistor och instruktioner. En ny kollega kunde slå upp nästa steg mitt under arbetspasset. I fallstudien visar jag hur det gick till.',
-          linkLabel: 'Läs fallstudien'
         }
       ]
     },
@@ -244,12 +225,6 @@ export const profileCopy = {
           title: 'Hvornår skal en sikkerhedssag stå åben?',
           body: 'Min prototype til Microsoft Sentinel bestod 48 automatiske test i et laboratoriemiljø. I en simulering foreslog AI’en at lukke en sag. Anbefalingen var usikker, så sagen forblev åben, indtil en analytiker kunne gennemgå den.',
           linkLabel: 'Se testen for Sentinel'
-        },
-        {
-          key: 'onboarding',
-          title: 'Oplæring hos Ariel’s Pizza',
-          body: 'I min virksomhed i Odense samlede jeg vagtens opgaver, tjeklister og vejledninger til personalet. En ny kollega kunne slå næste trin op midt i vagten. I casen viser jeg, hvordan det fungerede.',
-          linkLabel: 'Læs om projektet'
         }
       ]
     },

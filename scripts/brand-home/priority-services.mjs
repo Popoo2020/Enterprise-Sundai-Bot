@@ -16,7 +16,6 @@ export const automation = {
       ['Compare like with like', 'Compare similar completed requests, including time spent approving and correcting them. Review cost per accepted result and agree whether to stop, adjust or expand. You approve extra work and its price first.']
     ],
     scope: 'One workflow and up to two systems with documented APIs. Bring a typical request to the free call. We confirm the first available start, access requirements and pilot scope together.',
-    fieldNote: ['Why Ariel starts small', 'At Ariel’s Pizza in Odense, I built tools for shift planning, daily tasks and staff guidance. That experience shapes my first question for your pilot. Who will use the result on a busy day, and how will they know it is right?', 'Inside the Ariel’s Pizza project'],
     example: ['Example calculation', '8 staff hours per month', 'If 120 monthly enquiries each take four fewer minutes including approval, that frees eight staff hours. To estimate monthly net value, multiply those hours by your internal hourly cost. Deduct monthly model and maintenance costs and the monthly share of setup costs.']
   },
   he: {
@@ -36,7 +35,6 @@ export const automation = {
       ['מחליטים אם להרחיב את השימוש', 'משווים את זמן הטיפול ואת העלות של פניות דומות, כולל הזמן שנדרש לבדיקה ולתיקונים. אם כדאי להרחיב את העבודה, נפרט מראש מה יתווסף וכמה זה יעלה. אתם מחליטים אם להתקדם.']
     ],
     scope: 'מתחילים מתהליך אחד ומחברים עד שתי מערכות שיש להן ממשק מתועד (API). בשיחת ההיכרות מספיק לתאר פנייה טיפוסית. יחד נברר מה כדאי לבדוק, אילו הרשאות נדרשות ומתי אפשר להתחיל.',
-    fieldNote: ['למה אני מתחיל במשימה אחת', 'ב־Ariel’s Pizza באודנסה בניתי כלים לתכנון משמרות, לניהול משימות ולהדרכת עובדים. גם אצלכם אשאל מה צריך לראות איש הצוות ביום עמוס כדי שיוכל לאשר את התשובה ללקוח.', 'כך עבדנו ב־Ariel’s Pizza'],
     example: ['דוגמה לחישוב', '8 שעות עבודה בחודש', 'נניח שמטפלים ב־120 פניות בחודש, וחוסכים ארבע דקות בכל פנייה גם אחרי שמביאים בחשבון את זמן האישור. זה חיסכון של שמונה שעות בחודש. כדי להעריך כמה כסף נחסך, מכפילים שמונה בעלות שעת עבודה ומפחיתים את העלות החודשית של המודל, התחזוקה והחלק היחסי של ההקמה.']
   },
   sv: {
@@ -56,7 +54,6 @@ export const automation = {
       ['Jämför likvärdiga ärenden', 'Jämför likvärdiga avslutade ärenden och räkna med tiden för kontroll och rättelser. Se vad ett godkänt resultat kostar och välj om ni vill avsluta, justera eller utöka. Ni godkänner tillägg och pris i förväg.']
     ],
     scope: 'Piloten omfattar ett arbetsflöde och högst två system med dokumenterade API:er. Ta med ett typiskt ärende till det kostnadsfria samtalet. Vi går igenom tidigaste start, åtkomst och omfattning.',
-    fieldNote: ['Därför börjar jag i liten skala', 'På Ariel’s Pizza i Odense byggde jag verktyg för schemaläggning, dagliga uppgifter och personalstöd. Den erfarenheten tar jag med till er pilot. Vem använder resultatet en stressig dag, och hur kan den personen kontrollera det?', 'Läs om arbetet på Ariel’s Pizza'],
     example: ['Räkneexempel', '8 arbetstimmar i månaden', 'Om 120 ärenden i månaden tar fyra minuter mindre vardera, inklusive godkännande, frigörs åtta arbetstimmar. Multiplicera med er interna timkostnad. Dra av månadens modell- och underhållskostnader samt månadens andel av startkostnaden för att uppskatta nettovärdet.']
   },
   da: {
@@ -76,7 +73,6 @@ export const automation = {
       ['Sammenlign tilsvarende sager', 'Sammenlign ensartede afsluttede sager, inklusive tid til godkendelse og rettelser. Se prisen pr. godkendt resultat, og vælg, om I vil stoppe, justere eller udvide. I godkender ekstra arbejde og pris på forhånd.']
     ],
     scope: 'Piloten omfatter én arbejdsgang og højst to systemer med dokumenterede API’er. Tag en typisk henvendelse med til den gratis samtale. Vi afklarer tidligste opstart, adgang og omfang.',
-    fieldNote: ['Derfor begynder jeg med én opgave', 'Hos Ariel’s Pizza i Odense byggede jeg værktøjer til vagtplanlægning, daglige opgaver og vejledning af medarbejdere. Den erfaring tager jeg med til jeres pilot. Hvem skal bruge resultatet på en travl dag, og hvordan kan de tjekke det?', 'Se arbejdet hos Ariel’s Pizza'],
     example: ['Regneeksempel', '8 arbejdstimer om måneden', 'Hvis 120 henvendelser om måneden hver tager fire minutter mindre inklusive godkendelse, frigiver det otte arbejdstimer. Gang med jeres interne timepris. Træk månedens udgifter til model og vedligehold samt månedens andel af etableringsudgiften fra for at anslå nettoværdien.']
   }
 };

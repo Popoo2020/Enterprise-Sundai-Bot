@@ -1,6 +1,5 @@
 import { agentWorkflowLink } from './agent-workflows.mjs';
 import { callUrl, quickCalls } from './call.mjs';
-import { projectPaths } from '../home-story.mjs';
 
 const github = 'https://github.com/Popoo2020/';
 const portfolio = github + 'Popoo2020/tree/main/';
@@ -26,7 +25,7 @@ const copy = {
     items: {
       "onboarding": [
         "New employee onboarding",
-        "At Ariel’s Pizza, I connected shifts and daily tasks to WhatsApp. New staff could ask the AI assistant how to do a job.",
+        "A new hire needs the right procedure for the task at hand. An internal assistant can point them to the approved instructions.",
         "In a warehouse, a new hire could ask how to check stock, follow the approved steps and flag a discrepancy for a supervisor.",
         "Missed tasks and calls to a supervisor per shift."
       ],
@@ -84,7 +83,7 @@ const copy = {
     items: {
       "onboarding": [
         "קליטת עובדים חדשים",
-        "במסעדה שלי, Ariel’s Pizza, חיברתי את סידור העבודה והמשימות היומיות ל־WhatsApp. עובדים חדשים יכלו לשאול את עוזר ה־AI איך לבצע משימה.",
+        "עובד חדש יכול לשאול את העוזר הפנימי איך לבצע משימה ולקבל קישור לנוהל המתאים.",
         "במחסן, למשל, עובד חדש יוכל לשאול איך סופרים מלאי, לקבל את ההנחיות שאישרתם ולדווח לאחראי על פער בכמויות.",
         "מספר המשימות שהתפספסו והפניות לאחראי בכל משמרת."
       ],
@@ -142,7 +141,7 @@ const copy = {
     items: {
       "onboarding": [
         "Introduktion för nyanställda",
-        "På min restaurang Ariel’s Pizza kopplade jag schemat och arbetsuppgifterna till WhatsApp. Nyanställda kunde fråga AI-assistenten om våra rutiner.",
+        "En nyanställd kan fråga en intern AI-assistent hur en uppgift ska utföras och få en länk till den godkända rutinen.",
         "På ett lager kan en nyanställd fråga hur inventeringen går till, följa era rutiner och rapportera avvikelser till arbetsledaren.",
         "Avbrott för arbetsledaren per pass och missade uppgifter."
       ],
@@ -200,7 +199,7 @@ const copy = {
     items: {
       "onboarding": [
         "Introduktion af nye medarbejdere",
-        "På min restaurant Ariel’s Pizza koblede jeg vagtplanen og arbejdsopgaverne til WhatsApp. Nye medarbejdere kunne spørge AI-assistenten om vores rutiner.",
+        "En ny medarbejder kan spørge en intern AI-assistent, hvordan en opgave skal løses, og få et link til den godkendte vejledning.",
         "På et lager kan en ny medarbejder spørge, hvordan man tæller varer, følge jeres vejledning og melde afvigelser til den ansvarlige.",
         "Afbrydelser pr. vagt for vagtlederen og antal glemte opgaver."
       ],
@@ -268,8 +267,7 @@ export function workflowExamples(locale, planner) {
     const [title, built, use, metric] = c.items[key].map(escape);
     const quick = quickCalls[locale];
     const action = topic === 'roi-check' ? quick.topics[topic].label + ' · ' + quick.duration : c.discuss;
-    const proofLang = url ? 'en' : locale;
-    const label = c.source + (proofLang === locale ? '' : ' (' + c.language + ')');
+    const label = c.source + (locale === 'en' ? '' : ' (' + c.language + ')');
     return `<details class="pc-course biz-case" id="example-${key}">
       <summary><strong>${title}</strong><i aria-hidden="true"></i></summary>
       <div class="pc-course-body">
@@ -277,7 +275,7 @@ export function workflowExamples(locale, planner) {
         <p class="biz-measure"><b>${c.measure}</b> ${metric}</p>
         <div class="biz-links">
           <a href="${callUrl(locale,topic,'example-'+key)}">${action}</a>
-          <a href="${url || projectPaths[proofLang]}" hreflang="${proofLang}">${label}</a>
+          ${url ? `<a href="${url}" hreflang="en">${label}</a>` : ''}
           ${links[key] || ''}
         </div>
       </div>

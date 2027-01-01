@@ -83,6 +83,7 @@ function placePanel() {
   // In the page flow, visitors can read the offer and use the booking controls
   // while optional analytics stays off. Reopening uses the footer's location.
   if (openedFromFooter) open.before(panel);
+  else if (document.body.classList.contains('sprint')) footer.before(panel);
   else if (hero) hero.after(panel);
   else if (footer) footer.before(panel);
   else open.before(panel);
@@ -112,3 +113,17 @@ window.addEventListener('storage', event => {
   toggle(!preference);
 });
 toggle(preference !== 'allow' && preference !== 'deny');
+
+// Only fixed labels leave this page. Do not send form values to analytics.
+if (document.querySelector('body.sprint')) {
+  const record = (event, position) => {
+    if (preference === 'allow') analytics.trackEvent(event, {position});
+  };
+  for (const link of document.querySelectorAll('a[data-call]')) {
+    link.addEventListener('click', () => record('evidence_sprint_cta_click', link.dataset.call));
+  }
+  document.querySelector('form[data-upgrade-form]').addEventListener('submit', () => record('evidence_sprint_cta_click', 'form'));
+  window.addEventListener('sundai:metric', event => {
+    if (event.detail?.event === 'enquiry_submitted') record('evidence_sprint_request_accepted', 'form');
+  });
+}

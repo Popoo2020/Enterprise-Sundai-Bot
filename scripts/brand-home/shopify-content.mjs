@@ -323,7 +323,6 @@ export function renderShopifyMain(lang) {
   const money = cents => `<bdi>${currency.format(cents / 100)}</bdi>`;
   const pilot = 'https://github.com/Popoo2020/Popoo2020/tree/main/case-studies/shopify-launch-workflow';
   const controls = 'https://github.com/Popoo2020/Popoo2020/blob/main/case-studies/shopify-launch-workflow/docs/security-privacy-ai.md';
-  const caseStudy = 'https://investindk.com/cases/a-taste-of-italian-innovation-bringing-sustainable-pizza-to-denmark';
   const costs = [3900, 1650, 128, 770];
   const lines = t.labels.map((label, i) => `<div class="sfo-line"><dt>${label}</dt><dd>${money(costs[i])}</dd></div>`).join('');
   const steps = t.stages.map(([title, body]) => `<article class="sfo-stage"><h3>${title}</h3><p>${body}</p></article>`).join('');
@@ -375,7 +374,6 @@ export function renderShopifyMain(lang) {
     </section>
     <section class="sfo-guidance sfo-wrap" aria-labelledby="sfo-guidance-title">
       <h2 id="sfo-guidance-title">${t.coachingTitle}</h2><div class="sfo-stages">${steps}</div>
-      <div class="sfo-links"><a href="${caseStudy}">${t.caseLink}</a></div>
     </section>
     <section class="sfo-evidence sfo-wrap" aria-labelledby="sfo-evidence-title">
       <h2 id="sfo-evidence-title">${t.evidenceTitle}</h2><div><p class="sfo-proof-copy">${t.evidenceText}</p>

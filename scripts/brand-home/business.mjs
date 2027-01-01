@@ -1,4 +1,3 @@
-import { onboardingCostsId, projectPaths } from '../home-story.mjs';
 import { backgroundDialog, backgroundUrl } from './founder-background.mjs';
 import { resultsSection } from './results.mjs';
 import { workflowExamples } from './workflow-examples.mjs';
@@ -16,7 +15,7 @@ const copy = {
     title: ["Should you automate it at all?"],
     offer: "Before writing a line of code, we weigh real time saved against setup, upkeep, and compliance (ISO, GDPR, EU AI Act).",
     design: "If the long-term numbers and security don’t add up, we tell you not to build it.",
-    savingsLink: "How one business cut onboarding and training costs by about 73%",
+    sprintLink: "Answer customer security questionnaires with the NIS2 Supplier Evidence Sprint",
     background: "Projects & training",
     providerCall: "Plan a pre-launch access review",
     team: "Our team", growth: "Work directly with the founder",
@@ -39,7 +38,7 @@ const copy = {
     title: ["האם האוטומציה בכלל משתלמת לכם?"],
     offer: "לפני שכותבים שורת קוד, אנחנו מודדים זמן שנחסך מול עלות הקמה, תחזוקה וסיכוני אבטחה (ISO, GDPR, EU AI Act).",
     design: "אם המספרים והגנת המידע לא מסתדרים לטווח ארוך, אנחנו ממליצים לא לבנות.",
-    savingsLink: "איך עסק אחד חסך כ־73% בעלויות הקליטה והחפיפה",
+    sprintLink: "מענה לשאלוני אבטחה של לקוחות במסגרת <bdi dir='ltr'>NIS2 Supplier Evidence Sprint</bdi> (באנגלית)",
     background: "פרויקטים והכשרות",
     providerCall: "לבדיקת הרשאות לפני השקה",
     team: "הצוות שלנו", growth: "משרד בוטיק לאבטחת AI ובקרת עלויות",
@@ -62,7 +61,7 @@ const copy = {
     title: ["Lönar det sig ens att automatisera?"],
     offer: "Innan vi bygger något väger vi sparad tid mot kostnad, drift och regelverk (ISO, GDPR, EU AI Act).",
     design: "Om kalkylen och säkerheten inte håller på sikt säger vi ifrån.",
-    savingsLink: "Så sänkte ett företag kostnaderna för introduktion och upplärning med cirka 73 %",
+    sprintLink: "Besvara kundernas säkerhetsfrågor med NIS2 Supplier Evidence Sprint (på engelska)",
     background: "Projekt och utbildning",
     providerCall: "Planera en behörighetskontroll",
     team: "Vårt team", growth: "Direktkontakt med grundaren",
@@ -85,7 +84,7 @@ const copy = {
     title: ["Kan det overhovedet betale sig at automatisere?"],
     offer: "Før vi bygger noget, vejer vi sparet tid op mod opsætning, drift og compliance (ISO, GDPR, EU AI Act).",
     design: "Hvis økonomien og sikkerheden ikke holder på lang sigt, siger vi fra.",
-    savingsLink: "Sådan sænkede en virksomhed udgifterne til introduktion og oplæring med ca. 73 %",
+    sprintLink: "Besvar kundernes sikkerhedsspørgsmål med NIS2 Supplier Evidence Sprint (på engelsk)",
     background: "Projekter og kurser",
     providerCall: "Planlæg en adgangskontrol",
     team: "Vores team", growth: "Direkte kontakt med stifteren",
@@ -119,7 +118,7 @@ function offerHeading(c, locale) {
     <h2 id="biz-title">${c.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
     <p class="biz-offer">${c.offer}</p>
     <p class="biz-offer">${c.design}</p>
-    <a href="${projectPaths[locale]}#${onboardingCostsId}">${c.savingsLink}</a>
+    <a href="/evidence-sprint/" hreflang="en">${c.sprintLink}</a>
   </div>
   <div class="biz-team" id="our-team" role="group" aria-labelledby="team-title">
     <div class="biz-team-intro">

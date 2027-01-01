@@ -139,7 +139,8 @@ test('rendered pages use their requested language and have working local links',
       anchorCache.set(route, ids);
       if (route === profileRoutes[locale]) {
         assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]).mainEntity.name, founderName(locale));
-        assert.equal((main(html).match(/<article class="eric-project">/g) || []).length, 3);
+        assert.equal((main(html).match(/<article class="eric-project">/g) || []).length, 2);
+        assert.doesNotMatch(main(html), /pizza|restaurant|restaurang|מסעדה/i);
         for (const qualification of ['Novia', 'IBMI', 'Mini-MBA', 'MSCS', 'EC-Council University']) {
           assert.ok(main(html).includes(qualification), route + ' missing qualification ' + qualification);
         }
@@ -389,6 +390,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
     ...courseSlugs.map(slug=>routeFor(lang,'courses',slug)),
     ...[...servicePages,shopifyPilot,'security-questionnaires'].map(slug=>routeFor(lang,'services',slug))
   ]);
+  routes.push('/evidence-sprint/');
   assert.deepEqual(urls.slice().sort(),routes.map(route=>'https://sundaibot.com'+route).sort());
   assert.ok(urls.every(url=>!url.includes('intro-call')));
   for(const url of urls){
@@ -396,7 +398,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
     assert.ok(html.includes('rel="canonical" href="'+url+'"'));
     const alternateLinks=[...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-    const englishOnly = [subsidyGuide, ...workflowGuides].some(record => new URL(url).pathname === routeFor('en','read',record.slug));
+    const englishOnly = new URL(url).pathname === '/evidence-sprint/' || [subsidyGuide, ...workflowGuides].some(record => new URL(url).pathname === routeFor('en','read',record.slug));
     assert.deepEqual(alternateLinks.map(m=>m[1]).sort(),englishOnly ? ['en','x-default'] : ['da','en','he','sv','x-default']);
     for(const [,language,other] of alternateLinks){
       assert.ok(urls.includes(other));
@@ -502,23 +504,20 @@ test('public pages use localized trust links and publish discoverable guides and
     const governance = serviceUrlFor('compliance-ai-governance');
     assert.deepEqual(hrefs(cards), [serviceUrlFor('cloud-security'),governance,governance+'#monthly-review']);
     assert.match(await publicPage(governance), /id="monthly-review"/, lang + ' monthly review destination');
-    const onboarding = home.match(/<details [^>]*id="example-onboarding"[\s\S]*?<\/details>/)?.[0];
-    assert.ok(onboarding?.includes('Ariel’s Pizza') && onboarding.includes('WhatsApp'), lang + ' operations example retains real project evidence');
-    const caseLink = onboarding.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>(.*?)<\/a>/s);
-    assert.ok(caseLink, lang + ' direct case link inside the operations example');
+    assert.doesNotMatch(home, /pizza|73\s*%|restaurant|restaurang|מסעדה/i, lang + ' homepage excludes the former case');
+    const header = homeHtml.match(/<header\b[^>]*id="fr-top"[\s\S]*?<\/header>/)?.[0];
+    assert.equal(hrefs(header).filter(url => url === '/evidence-sprint/').length, 2, lang + ' sprint in desktop and mobile menus');
     const plannerLang = lang === 'he' ? 'en' : lang;
-    const casePath = new URL(caseLink[1], canonical('/')).pathname;
     const evidence = home.match(/<section\b[^>]*id="evidence"[\s\S]*?<\/section>/)?.[0];
-    assert.equal(casePath, caseRoutes[lang], lang + ' translated case study path');
     const resultSection = home.match(/<section\b[^>]*id="results"[\s\S]*?<\/section>/)?.[0];
-    assert.ok(resultSection?.includes('TechBuddy') && hrefs(resultSection).includes(casePath), lang + ' result links to its local case study');
-    const fullCaseLink = evidence?.match(/<a\b[^>]*href="([^"]*ariels-pizza\/)"[^>]*>([\s\S]*?)<\/a>/);
-    assert.ok(fullCaseLink && new URL(fullCaseLink[1], canonical('/')).pathname === casePath, lang + ' full case link matches early evidence');
-    const casePage = await publicPage(casePath);
-    assert.match(resultSection, /73\s*%/, lang + ' onboarding saving on the homepage');
+    assert.match(resultSection, /TechBuddy/, lang + ' education partnership retained');
+    assert.match(resultSection, /NIS2 Supplier Evidence Sprint/);
+    assert.deepEqual(hrefs(resultSection), ['/evidence-sprint/#call','#schools']);
+    if (lang === 'en') assert.match(resultSection, />Request a 10-minute call<\/a>/);
     const businessIntro = home.match(/<div class="biz-question">([\s\S]*?)<\/div>/)[1];
-    assert.deepEqual(hrefs(businessIntro), [caseRoutes[lang] + '#onboarding-costs'], lang + ' local measurement link in the business introduction');
-    assert.match(businessIntro, /<a [^>]+>[^<]*73\s*%[^<]*<\/a>/, lang + ' link identifies the result');
+    assert.deepEqual(hrefs(businessIntro), ['/evidence-sprint/'], lang + ' sprint in the business introduction');
+    assert.match(businessIntro, /NIS2 Supplier Evidence Sprint/);
+    const casePage = await publicPage(caseRoutes[lang]);
     const costs = main(casePage).match(/<h2 id="onboarding-costs"[^>]*>([\s\S]*?)<\/section>/)[1];
     assert.match(costs, /73\s*%/);
     assert.match(costs, /DKK/);
@@ -532,8 +531,8 @@ test('public pages use localized trust links and publish discoverable guides and
     assert.match(plannerPage, new RegExp('<html[^>]*lang="' + plannerLang + '"'), lang + ' planner destination language');
     if (lang === 'he') {
       const englishNotice = /(?:^|>)[^<>]*\(באנגלית\)[^<>]*(?:<|$)/;
-      assert.doesNotMatch(caseLink[2], englishNotice, 'case study is in Hebrew');
-      assert.doesNotMatch(fullCaseLink[2], englishNotice, 'full case study is in Hebrew');
+      assert.match(businessIntro, englishNotice, 'sprint link identifies English content');
+      assert.match(resultSection, englishNotice, 'sprint call link identifies English content');
       assert.match(planner[2], englishNotice, 'Hebrew planner link identifies English content');
     }
     const hub = routeFor(lang,'read');
@@ -897,7 +896,7 @@ test('business examples pair a short project title with evidence and a local cal
       assert.ok(body.includes('class="biz-measure"'), lang + ' metric for ' + key);
       const [call, evidence] = hrefs(body);
       assert.equal(call, routeFor(lang, 'intro-call') + '?topic=' + topics[key] + '&via=example-' + key);
-      assert.ok(key === 'onboarding' ? evidence.endsWith('/ariels-pizza/') : evidence.startsWith('https://github.com/Popoo2020/'), lang + ' proof for ' + key);
+      assert.ok(key === 'onboarding' ? evidence === routeFor(lang, 'services', 'private-ai-agents-rag') : evidence.startsWith('https://github.com/Popoo2020/'), lang + ' proof for ' + key);
     }
   }
 });

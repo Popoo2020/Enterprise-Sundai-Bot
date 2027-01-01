@@ -1,3 +1,4 @@
+import {renderSprint} from "./brand-home/evidence-sprint.mjs";
 import {grcSlug,grcCopy} from './brand-home/grc-copy.mjs';
 import {renderGrc} from './brand-home/grc-page.mjs';
 import {renderSales} from './brand-home/sales.mjs';
@@ -103,6 +104,7 @@ export async function buildReferencePreview(isPublic = false) {
       }
     }
 
+    await writePage(staging, 'evidence-sprint', renderSprint(), isPublic, routes);
     await mkdir(path.join(staging, 'blog'), {recursive:true});
     await writeFile(path.join(staging, 'blog', 'index.html'), renderBlogShell());
 

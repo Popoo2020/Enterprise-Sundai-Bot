@@ -7,6 +7,7 @@ import { knowledge, articleSlugs, guideIndex } from './knowledge-data.mjs';
 import { callCopy, callUrl, headerCall, quickCalls, topicKeys, callArrow } from './call.mjs';
 const locales = {
   en: {
+    sprint:'NIS2 Supplier Evidence Sprint', sprintSub:'Reusable answers to security questionnaires in 14 days.',
     schools:'Courses', org:'Business services', work:'Our work', resources:'Articles & FAQs', courses:'School programmes', teams:'Services for organisations',
     youth:'AI and online safety for teens', pupils:'Investigate a suspicious clip and build a working website.', teach:'AI for teachers', teachers:'Prepare a lesson, teach it and refine it with your colleagues.',
     agents:'Custom AI agents', agentTask:'Connect internal knowledge and assign tasks across models.',
@@ -18,6 +19,7 @@ const locales = {
     schoolLong:'A pilot for my school',orgLong:'A call about my organisation',pilotSub:'90 minutes with one group.',callSub:'A free 20-minute fit call.', privacy:'Privacy',terms:'Terms',a11y:'Accessibility',toTop:'Back to top',four:'All courses', legalName:'Operated by RIIMON HOLDINGS LTD', begin:'Skip to navigation destination'
   },
   he: {
+    sprint:'NIS2 Supplier Evidence Sprint (באנגלית)', sprintSub:'תוך 14 יום תקבלו תשובות שאפשר לשלב בשאלוני אבטחה נוספים.',
     schools:'קורסים',org:'שירותים לעסקים',work:'דוגמאות מהשטח',resources:'מאמרים ושאלות נפוצות',courses:'תוכניות לבתי ספר',teams:'שירותים לארגונים',
     youth:'AI ובטיחות ברשת לנוער',pupils:'בודקים סרטון חשוד ובונים אתר שאפשר להשתמש בו.',teach:'AI לצוותי הוראה',teachers:'מכינים שיעור, מלמדים ומשפרים אותו יחד עם עמיתים.',
     agents:'פיתוח סוכני AI לארגונים', agentTask:'מחברים סוכנים לידע פנימי ומחלקים משימות בין מודלים.',
@@ -29,6 +31,7 @@ const locales = {
     schoolLong:'פיילוט לבית הספר שלנו',orgLong:'שיחת היכרות לארגון שלנו',pilotSub:'90 דקות עם קבוצה אחת.',callSub:'20 דקות, ללא תשלום.',privacy:'פרטיות',terms:'תנאי שימוש',a11y:'נגישות',toTop:'חזרה לראש העמוד',four:'לכל הקורסים',legalName:'מופעל על ידי RIIMON HOLDINGS LTD',begin:'דלגו ליעד בתפריט'
   },
   sv: {
+    sprint:'NIS2 Supplier Evidence Sprint (på engelska)', sprintSub:'På 14 dagar får ni svar som ni kan återanvända i kundernas säkerhetsformulär.',
     schools:'Kurser',org:'Företagstjänster',work:'Våra projekt',resources:'Artiklar och frågor',courses:'Skolprogram',teams:'Tjänster för organisationer',
     youth:'AI och nätsäkerhet för unga',pupils:'Granska ett misstänkt klipp och bygg en fungerande webbplats.',teach:'AI för lärare',teachers:'Planera, genomför och förbättra en lektion tillsammans.',
     agents:'Skräddarsydda AI-agenter', agentTask:'Använd interna källor och fördela uppgifter mellan modeller.',
@@ -40,6 +43,7 @@ const locales = {
     schoolLong:'En pilot för min skola',orgLong:'Ett samtal för min organisation',pilotSub:'90 minuter med en grupp.',callSub:'Ett kostnadsfritt samtal på 20 minuter.',privacy:'Integritet',terms:'Villkor',a11y:'Tillgänglighet',toTop:'Till sidans början',four:'Alla kurser',legalName:'Drivs av RIIMON HOLDINGS LTD',begin:'Hoppa till menyval'
   },
   da: {
+    sprint:'NIS2 Supplier Evidence Sprint (på engelsk)', sprintSub:'På 14 dage får I svar, som I kan genbruge i sikkerhedsspørgeskemaer.',
     schools:'Kurser',org:'Erhverv',work:'Vores projekter',resources:'Artikler og spørgsmål',courses:'Skoleforløb',teams:'Ydelser til organisationer',
     youth:'AI og sikkerhed på nettet for unge',pupils:'Undersøg et mistænkeligt klip, og byg en fungerende hjemmeside.',teach:'AI for lærere',teachers:'Forbered, gennemfør og forbedr en lektion sammen.',
     agents:'Skræddersyede AI-agenter', agentTask:'Brug interne kilder, og fordel opgaver mellem modeller.',
@@ -74,6 +78,7 @@ function menuData(locale,{innerPage=false,course='',service='',booking=false,art
     sv:['Partnerprogram','Förmedla kunder eller sälj i eget namn.']
   };
   orgRows.splice(3,0,[grcCopy[lang].nav,grcCopy[lang].sub,serviceUrl(grcSlug)]);
+  orgRows.splice(4,0,[w.sprint,w.sprintSub,'/evidence-sprint/']);
   orgRows.push([...programme[lang],base+'partners/']);
   const articles=knowledge[lang];
   const resourceRows=[[articles.articles,guideIndex[lang].navSummary,base+'read/'],[articles.faq,articles.faqIntro,local('faq')],[w.guides,w.guidesSub,base+'free-guides/'],[w.trust,w.trustSub,trustPaths[lang]],[w.about,w.aboutSub,live('about')]];

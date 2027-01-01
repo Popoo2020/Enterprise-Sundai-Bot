@@ -56,7 +56,7 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
     };
   }
   const guideCollection = kind==='read' || kind==='free-guides';
-  const pageType = course?'Course':kind==='services'?'Service':guideCollection?(slug?'Article':'CollectionPage'):'WebPage';
+  const pageType = course?'Course':(kind==='services'||kind==='evidence-sprint')?'Service':guideCollection?(slug?'Article':'CollectionPage'):'WebPage';
   const entity = {'@context':'https://schema.org','@type':pageType,'@id':canonical+'#content',url:canonical,name:title.replace(/ \| SundAI$/,''),description:desc};
   if (pageType==='Article') {
     Object.assign(entity,{inLanguage:lang,headline:entity.name,publisher:org,mainEntityOfPage:canonical});
@@ -96,7 +96,7 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
     }))
   }) : '';
   const illustrated = kind === 'read' && [subsidyGuide, ...workflowGuides].find(guide => guide.slug === slug);
-  const articleLocales = illustrated ? ['en'] : locales;
+  const articleLocales = illustrated || kind === 'evidence-sprint' ? ['en'] : locales;
   const alternatives = [...articleLocales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+localizedUrl(l==='x-default'?'en':l)+'">').join('');
   let breadcrumb = '';
   if (guideCollection) {

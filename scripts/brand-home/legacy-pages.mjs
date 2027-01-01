@@ -1,3 +1,4 @@
+import {ericProfilePaths} from './eric-profile.mjs';
 import {readdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {callUrl} from './call.mjs';
@@ -8,7 +9,7 @@ import {serviceSlugs} from './services.mjs';
 import {agentWorkflowLink} from './agent-workflows.mjs';
 import {restyleDocument} from './legacy-archive.mjs';
 import {htmlEscape} from '../seo-render.mjs';
-import {caseHubs, projectPaths} from '../home-story.mjs';
+import {caseHubs} from '../home-story.mjs';
 
 // These destinations exist in the branded site, outside the standalone planner build.
 function renderAutomationLinks(lang) {
@@ -29,18 +30,18 @@ const trustPages = new Set(['trust/index.html', 'da/tillid/index.html', 'sv/till
 const founderProfiles = {
   'about/index.html': {
     heading: 'Eric Ariel Rimón, founder of SundAI',
-    bio: 'Eric holds a professional Mini-MBA certificate from IBMI with a focus on economics and leadership. At his own restaurant in Odense, he built tools for planning shifts and an AI assistant that helps staff find the restaurant’s operating instructions. He brings that experience to client projects by working out with the team which tasks to automate and where a person needs to review the result.',
-    link: 'See how the team at Ariel’s Pizza uses these tools'
+    bio: 'Eric holds a professional Mini-MBA certificate from IBMI with a focus on economics and leadership. He tests how AI systems handle access to client data and when a human reviewer should intervene.',
+    link: 'Explore Eric’s cybersecurity work'
   },
   'sv/om/index.html': {
     heading: 'Eric Ariel Rimón, grundare av SundAI',
-    bio: 'Eric har ett Mini-MBA-certifikat från IBMI med inriktning på ekonomi och ledarskap. På sin egen restaurang i Odense byggde han verktyg för schemaläggning och en AI-assistent som hjälper personalen att hitta arbetsinstruktioner. I kunduppdragen går han tillsammans med dem som gör jobbet igenom vilka moment som kan automatiseras och när någon behöver granska resultatet.',
-    link: 'Så använder personalen på Ariel’s Pizza verktygen'
+    bio: 'Eric har ett Mini-MBA-certifikat från IBMI med inriktning på ekonomi och ledarskap. Han testar hur AI-system hanterar åtkomst till kunddata och när en människa behöver granska resultatet.',
+    link: 'Se Erics arbete med cybersäkerhet'
   },
   'da/om/index.html': {
     heading: 'Eric Ariel Rimón, stifter af SundAI',
-    bio: 'Eric har et Mini-MBA-certifikat fra IBMI med fokus på økonomi og ledelse. I sin egen restaurant i Odense byggede han værktøjer til vagtplanlægning og en AI-assistent, der hjælper medarbejderne med at finde arbejdsinstruktioner. I kundeprojekter gennemgår han arbejdsgangen med medarbejderne og aftaler med dem, hvilke trin der kan automatiseres, og hvornår en kollega skal tjekke resultatet.',
-    link: 'Se, hvordan medarbejderne hos Ariel’s Pizza bruger værktøjerne'
+    bio: 'Eric har et Mini-MBA-certifikat fra IBMI med fokus på økonomi og ledelse. Han tester, hvordan AI-systemer håndterer adgang til kundedata, og hvornår en medarbejder skal gennemgå resultatet.',
+    link: 'Se Erics arbejde med cybersikkerhed'
   },
 };
 
@@ -88,9 +89,11 @@ export async function rebrandLegacyPages(staging, isPublic) {
       const heading = {en: 'Projects and evidence', he: 'פרויקטים ותיעוד', sv: 'Projekt och underlag', da: 'Projekter og dokumentation'}[lang];
       html = html.replace('<div class="geo-proof">', `<h2 class="fr-only-sr">${heading}</h2><div class="geo-proof">`);
     }
+    // Leave archived case studies accessible, without promoting them in the planner.
+    html = html.replace(/<div class="container planner-proof">[^]*?ariels-pizza[^]*?<\/div>/g, '');
     const founder = founderProfiles[file];
     if (founder) {
-      const profile = `<h3>${htmlEscape(founder.heading)}</h3><p>${htmlEscape(founder.bio)}</p><p><a href="${projectPaths[lang]}">${htmlEscape(founder.link)}</a></p>`;
+      const profile = `<h3>${htmlEscape(founder.heading)}</h3><p>${htmlEscape(founder.bio)}</p><p><a href="${ericProfilePaths[lang]}">${htmlEscape(founder.link)}</a></p>`;
       html = html.replace('<dl class="identity-facts">', profile + '<dl class="identity-facts">');
     }
     const interactiveScripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)]
