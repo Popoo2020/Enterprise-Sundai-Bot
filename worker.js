@@ -31,8 +31,38 @@ async function quote(request){
  catch(error){void reader.cancel().catch(()=>{});return new Response(JSON.stringify({ok:false,code:error.message==='body_timeout'?'body_timeout':'invalid_bundle'}),{status:error.message==='body_timeout'?408:400,headers:diagnosticHeaders});}finally{clearTimeout(timer);reader.releaseLock();}
 }
 export function currentSchema(schema){const forbidden=new Set(['price','priceCurrency','lowPrice','highPrice','priceSpecification','offers','hasOfferCatalog']);function clean(value){if(Array.isArray(value))return value.map(clean).filter(x=>x!==null);if(value&&typeof value==='object'){if(['Offer','AggregateOffer','OfferCatalog','PriceSpecification'].includes(value['@type']))return null;return Object.fromEntries(Object.entries(value).filter(([key])=>!forbidden.has(key)).map(([key,item])=>[key,clean(item)]));}return value;}return clean(schema);}
+// Some asset responses ignore the initial two-byte probe used by Safari.
+// Keep native partial responses and limit this fallback to the four short MP4s.
+async function sprintMedia(request, response) {
+  if (response.status !== 200 || !response.headers.get('content-type')?.startsWith('video/mp4')) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const full = () => new Response(response.body, {headers});
+  const range = request.headers.get('Range')?.trim().match(/^bytes=(\d*)-(\d*)$/i);
+  const ifRange = request.headers.get('If-Range');
+  if (request.method !== 'GET' || !range || (!range[1] && !range[2]) ||
+      (ifRange && ifRange !== headers.get('ETag') && ifRange !== headers.get('Last-Modified'))) return full();
+
+  const file = await response.blob();
+  const size = file.size;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+  headers.delete('Content-Encoding');
+  if (start >= size || start > end) {
+    headers.set('Content-Range', 'bytes */' + size);
+    headers.set('Content-Length', '0');
+    return new Response(null, {status:416, headers});
+  }
+  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(file.slice(start, end + 1, 'video/mp4'), {status:206, headers});
+}
+
 async function serveAssets(request,env,assetRequest=request){
  let response=await env.ASSETS.fetch(assetRequest);
+ if (/^\/assets\/sprint-video\/evidence-(?:en|he|sv|da)\.mp4$/.test(new URL(request.url).pathname)) {
+   return sprintMedia(request, response);
+ }
  // Only these four pages may play their own video. Preserve every other CSP directive.
  if (/^\/(?:da\/|sv\/|he\/)?evidence-sprint\/?$/.test(new URL(request.url).pathname)
      && response.ok && response.headers.get('content-type')?.includes('text/html')) {
