@@ -32,6 +32,7 @@ const paths = Object.fromEntries(Object.keys(copy).map(l => [l, (l === 'en' ? '/
 
 export function renderGovernanceQuote(lang) {
   const c = copy[lang];
+  const service = grcCopy[lang];
   const frame = {innerPage:true, languagePaths:paths};
   const prefix = lang === 'en' ? '/' : '/'+lang+'/';
   const privacyPath = {en:'/privacy.html', he:'/privacy.html', da:'/da/privatliv.html', sv:'/sv/integritet.html'}[lang];
@@ -43,7 +44,16 @@ export function renderGovernanceQuote(lang) {
   <section class="fc-intro"><a class="fc-back" href="${prefix}services/compliance-ai-governance/">SundAI · AI Governance</a><h1>${c.title}</h1><p class="fc-outcome">${c.lead}</p></section>
   <section class="fc-ticket" id="request" aria-labelledby="quote-title"><div class="fc-ticket-top"><h2 id="quote-title">${c.form}</h2></div>
   <form class="gq-form" data-upgrade-form data-kind="enquiry" data-lang="${lang}" data-accepted-copy="${c.sent}" action="/api/contact" method="post">
-  <div class="fc-fields"><label id="grc-choice" hidden data-service="${grcCopy[lang].nav}" data-lead="${grcCopy[lang].qa[2][1]}" data-request="${c.form}">${grcCopy[lang].plans}<select name="interest" disabled><option value=""></option>${grcPlans.map(([code,price],i)=>`<option data-code="${code}" value="GRC / ${code} / EUR ${price}">${grcCopy[lang].names[i]} · €${price} ${i?grcCopy[lang].month:grcCopy[lang].once}</option>`).join('')}</select></label><label>${c.name}<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>${c.email}<input name="email" type="email" dir="ltr" autocomplete="email" maxlength="200" required></label></div>
+  <div class="fc-fields">
+  <label id="grc-choice" hidden data-service="${service.nav}" data-lead="${service.qa[2][1]}" data-request="${c.form}">${service.choice}
+    <select name="interest" disabled><option value=""></option>${grcPlans.map(([code,price],i)=>`<option data-code="${code}" data-limit="${service.limits[i]}" data-condition="${service.conditions[i ? 1 : 0]}" value="GRC / ${code} / EUR ${price}">${service.names[i]} · €${price} ${i?service.month:service.once}</option>`).join('')}</select>
+  </label>
+  <div id="grc-terms" hidden>
+    <p aria-live="polite"></p>
+    <p>${service.quoteNote}</p>
+    <a href="${prefix}evidence-sprint/#pricing">${service.setupLink}</a>
+  </div>
+  <label>${c.name}<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>${c.email}<input name="email" type="email" dir="ltr" autocomplete="email" maxlength="200" required></label></div>
   <label>${c.org}<input name="organisation" autocomplete="organization" maxlength="150"></label>
   <label>${c.brief}<textarea name="product" rows="3" maxlength="1200" dir="auto"></textarea></label><input type="hidden" name="message" value="${c.subject}">
   <div data-turnstile></div><button type="submit" class="fc-primary">${c.send}</button><p class="fc-status" role="status" data-form-status></p></form>

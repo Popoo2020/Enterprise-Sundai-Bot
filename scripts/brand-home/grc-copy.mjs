@@ -7,10 +7,10 @@ export const grcCopy = {
     "title": "Security questionnaire automation and GRC review",
     "description": "Review customer security questionnaires with source references, flag conflicting policies and prepare a response for approval. Try a four-question example.",
     "tag": "Governance, risk & compliance",
-    "headline": "What can you prove to a buyer?",
-    "intro": "SundAI’s GRC agent matches security questions to passages in your documents and flags missing evidence. You decide what to share.",
+    "headline": "Is a customer security questionnaire holding up your next deal?",
+    "intro": "We check up to 20 questions against your documents and flag missing evidence. Pay €149 upfront for the review. We credit the full amount towards your 14-day Evidence Sprint if you proceed.",
     "primary": "Try the demo",
-    "secondary": "Plans from",
+    "secondary": "First review",
     "paper": "Customer questionnaire",
     "policy": "Access policy · § 4.2",
     "quote": "“All administrator accounts must use multi-factor authentication.”",
@@ -57,7 +57,7 @@ export const grcCopy = {
     "source": "Sample record",
     "date": "Review by",
     "asof": "Review date",
-    "services": "What the team gets",
+    "services": "What we review, depending on scope",
     "lead": "Start with the questionnaire holding up a sale. For recurring reviews, bring the related supplier files, policies and AI use cases into the same process.",
     "items": [
       [
@@ -81,29 +81,30 @@ export const grcCopy = {
         "A register showing which tool is used, what data it touches and who approves it."
       ]
     ],
-    "plans": "Review plans",
-    "plansLead": "Open a plan to request an introductory quote. We agree the scope and fee in writing before work starts. No charge today.",
+    "plans": "From first review to ongoing support",
+    "plansLead": "Request a quote here. We confirm scope and price in writing before work starts. You won’t be charged when you submit the form.",
     "names": [
-      "Single review",
-      "Monthly review",
-      "GRC team"
+      "First review",
+      "Pack maintenance",
+      "Advanced maintenance"
     ],
     "limits": [
-      "Up to 20 questions",
-      "Up to 50 questions per month",
-      "Up to 100 questions per month"
+      "Up to 20 questions · prepaid",
+      "After setup only · up to 50 questions a month",
+      "After setup only · up to 100 questions a month"
     ],
     "features": [
       [
         "One customer questionnaire",
-        "Source references and an open issues list"
+        "Source references and an open issues list",
+        "We deduct the full €149 from the setup price if you proceed."
       ],
       [
-        "Up to two questionnaires",
+        "Update approved answers for up to two questionnaires a month.",
         "Monthly evidence check and a 30-minute review"
       ],
       [
-        "Up to four questionnaires and an evidence check",
+        "Update approved answers for up to four questionnaires a month and check the evidence.",
         "One vendor, one policy up to 10 pages and one AI use case per month"
       ]
     ],
@@ -129,7 +130,16 @@ export const grcCopy = {
     "contact": "Discuss this review",
     "cross": "See what happens when two policies give different answers to a buyer’s security question.",
     "skip": "Skip to questionnaire",
-    "inspect": "What would prove it?"
+    "inspect": "What would prove it?",
+    "setupTitle": "Build your answer pack in 14 days",
+    "setup": "In the Evidence Sprint, we prepare answers with sources for your team to approve. Two suppliers can join the January 2027 pilot for €2,450 each in exchange for honest feedback. The pilot requires a 50% deposit. The standard sprint costs €3,900.",
+    "setupLink": "See Evidence Sprint pricing",
+    "conditions": [
+      "Prepay €149 for up to 20 questions from one questionnaire. We credit the full €149 towards setup if you continue with the Evidence Sprint.",
+      "We update answers you approved during the Evidence Sprint. The setup fee is separate."
+    ],
+    "quoteNote": "Quote request only. No payment is taken here.",
+    "choice": "Service"
   },
   "he": {
     "nav": "שאלוני אבטחת מידע",
@@ -137,10 +147,10 @@ export const grcCopy = {
     "title": "מענה לשאלוני אבטחת מידע ובדיקת מסמכים לצורכי GRC",
     "description": "הכינו תשובות לשאלוני אבטחת מידע של לקוחות עם הפניה למקור. התנסו בבדיקה של ארבע שאלות וגלו מה חסר, איפה המסמכים סותרים זה את זה ומה אפשר להעביר לאישור.",
     "tag": "ממשל, ניהול סיכונים וציות",
-    "headline": "מה אפשר להוכיח ללקוח?",
-    "intro": "סוכן ה־GRC של SundAI מאתר במסמכים שלכם תשובות לשאלוני אבטחה ומסמן מה עדיין חסר. אתם מחליטים מה לשתף.",
+    "headline": "שאלון אבטחת מידע של לקוח מעכב את העסקה הבאה שלכם?",
+    "intro": "נבדוק עד 20 שאלות מול המסמכים שלכם ונציין אילו אסמכתאות חסרות. הבדיקה עולה 149 אירו בתשלום מראש. אם תמשיכו להקמת מאגר התשובות, נקזז את מלוא הסכום.",
     "primary": "להדגמה",
-    "secondary": "מסלולים מ־",
+    "secondary": "בדיקה ראשונית ב־",
     "paper": "שאלון לקוח",
     "policy": "נוהל בקרת גישה · סעיף 4.2",
     "quote": "״כל חשבון מנהל מערכת מחייב אימות רב־שלבי.״",
@@ -187,7 +197,7 @@ export const grcCopy = {
     "source": "מסמך לדוגמה",
     "date": "בתוקף עד",
     "asof": "מועד הבדיקה",
-    "services": "מה הצוות מקבל",
+    "services": "מה בודקים בהתאם להיקף העבודה",
     "lead": "אפשר להתחיל בשאלון שמעכב עסקה. בבדיקה חודשית נוכל לעבור גם על מסמכי הספקים, הנהלים והשימושים ב־AI שקשורים אליו.",
     "items": [
       [
@@ -211,29 +221,30 @@ export const grcCopy = {
         "מיפוי הכלים שבשימוש, המידע שנגיש לכל כלי ומי שמוסמך לאשר את השימוש בו."
       ]
     ],
-    "plans": "מסלולים ומחירים",
-    "plansLead": "פתחו מסלול כדי לבקש הצעה במחיר היכרות. נסכם את היקף העבודה והמחיר בכתב לפני שנתחיל. הבקשה ללא תשלום.",
+    "plans": "מבדיקה ראשונית לתחזוקה שוטפת",
+    "plansLead": "כאן מבקשים הצעת מחיר בלבד. נסכם את היקף העבודה ואת המחיר בכתב לפני שנתחיל. אין חיוב בטופס.",
     "names": [
-      "בדיקה חד־פעמית",
-      "בדיקה חודשית",
-      "מסלול GRC משולב"
+      "בדיקה ראשונית",
+      "תחזוקת המאגר",
+      "תחזוקה מורחבת"
     ],
     "limits": [
-      "עד 20 שאלות",
-      "עד 50 שאלות בחודש",
-      "עד 100 שאלות בחודש"
+      "עד 20 שאלות · תשלום מראש",
+      "רק לאחר ההקמה · עד 50 שאלות בחודש",
+      "רק לאחר ההקמה · עד 100 שאלות בחודש"
     ],
     "features": [
       [
         "שאלון לקוח אחד",
-        "הפניות למקורות ורשימת שאלות פתוחות"
+        "הפניות למקורות ורשימת שאלות פתוחות",
+        "אם תבחרו להקים את המאגר, נקזז את מלוא עלות הבדיקה ממחיר ההקמה."
       ],
       [
-        "עד שני שאלונים",
+        "עדכון תשובות שאישרתם עבור עד שני שאלונים בחודש",
         "בדיקת אסמכתאות חודשית ושיחת סיכום של חצי שעה"
       ],
       [
-        "עד ארבעה שאלונים ובדיקת אסמכתאות",
+        "עדכון תשובות שאישרתם עבור עד ארבעה שאלונים בחודש ובדיקת האסמכתאות",
         "בכל חודש נבדוק גם ספק אחד, נוהל אחד עד עשרה עמודים ושימוש אחד ב־AI"
       ]
     ],
@@ -259,7 +270,16 @@ export const grcCopy = {
     "contact": "בואו נדבר על הבדיקה",
     "cross": "מה קורה כששני נהלים נותנים תשובות שונות לאותה שאלה של לקוח?",
     "skip": "דילוג לשאלון",
-    "inspect": "איך מוודאים שהנוהל מיושם?"
+    "inspect": "איך מוודאים שהנוהל מיושם?",
+    "setupTitle": "הקמת מאגר תשובות תוך 14 יום",
+    "setup": "במסגרת Evidence Sprint נכין תשובות עם אסמכתאות לאישורכם. בינואר 2027 נציע לשני ספקים פיילוט ב־2,450 אירו לכל ספק בתמורה למשוב כן. לפיילוט נדרשת מקדמה של 50%. המחיר הרגיל להקמה הוא 3,900 אירו.",
+    "setupLink": "למחירי ההקמה של מאגר התשובות",
+    "conditions": [
+      "הבדיקה כוללת עד 20 שאלות משאלון אחד ועולה 149 אירו בתשלום מראש. אם תמשיכו להקמת המאגר במסגרת Evidence Sprint, נקזז את מלוא הסכום.",
+      "נעדכן את התשובות שאישרתם בספרינט. התשלום על הקמת המאגר נפרד."
+    ],
+    "quoteNote": "בקשה להצעת מחיר בלבד. אין חיוב בטופס.",
+    "choice": "בחירת שירות"
   },
   "da": {
     "nav": "Sikkerhedsspørgeskemaer",
@@ -267,10 +287,10 @@ export const grcCopy = {
     "title": "Automatisering af sikkerhedsspørgeskemaer og GRC-gennemgang",
     "description": "Gennemgå kunders sikkerhedsspørgeskemaer med kildehenvisninger, find modstridende politikker, og gør et svar klar til godkendelse. Prøv et eksempel med fire spørgsmål.",
     "tag": "Styring, risikostyring og compliance",
-    "headline": "Hvad kan I dokumentere over for en køber?",
-    "intro": "SundAIs GRC-agent finder svar på sikkerhedsspørgsmål i jeres dokumenter og viser, hvor der mangler dokumentation. I vælger, hvad I deler.",
+    "headline": "Forsinker kundens spørgeskema om it-sikkerhed jeres næste aftale?",
+    "intro": "Vi gennemgår op til 20 spørgsmål i kundens spørgeskema og viser, hvor I mangler dokumentation. I betaler 149 € på forhånd. Går I videre med en Evidence Sprint, trækker vi hele beløbet fra oprettelsesprisen.",
     "primary": "Prøv demoen",
-    "secondary": "Priser fra",
+    "secondary": "Første gennemgang",
     "paper": "Kundens spørgeskema",
     "policy": "Adgangspolitik · § 4.2",
     "quote": "»Alle administratorkonti skal bruge multifaktorgodkendelse.«",
@@ -317,7 +337,7 @@ export const grcCopy = {
     "source": "Eksempel på dokumentation",
     "date": "Gennemgå senest",
     "asof": "Dato for gennemgang",
-    "services": "Det får jeres team",
+    "services": "Det kan vi gennemgå efter aftale",
     "lead": "Start med det spørgeskema, der forsinker et salg. Ved løbende gennemgange kan I tage de relevante leverandørdokumenter, politikker og eksempler på brug af AI med i samme proces.",
     "items": [
       [
@@ -341,29 +361,30 @@ export const grcCopy = {
         "Et register, der viser, hvilket værktøj I bruger, hvilke data det behandler, og hvem der godkender det."
       ]
     ],
-    "plans": "Pakker og priser",
-    "plansLead": "Åbn en pakke for at få et tilbud til introduktionspris. Vi aftaler omfang og pris skriftligt, før vi går i gang. I betaler ikke noget i dag.",
+    "plans": "Fra første gennemgang til vedligeholdelse",
+    "plansLead": "Her beder I om et tilbud uden at betale. Vi aftaler omfang og pris skriftligt, inden arbejdet begynder.",
     "names": [
-      "Én gennemgang",
-      "Månedlig gennemgang",
-      "GRC-team"
+      "Første gennemgang",
+      "Vedligeholdelse",
+      "Udvidet vedligeholdelse"
     ],
     "limits": [
-      "Op til 20 spørgsmål",
-      "Op til 50 spørgsmål om måneden",
-      "Op til 100 spørgsmål om måneden"
+      "Op til 20 spørgsmål · forudbetaling",
+      "Efter afsluttet forløb · op til 50 spørgsmål pr. måned",
+      "Efter afsluttet forløb · op til 100 spørgsmål pr. måned"
     ],
     "features": [
       [
         "Ét spørgeskema fra en kunde",
-        "Kildehenvisninger og en liste over åbne punkter"
+        "Kildehenvisninger og en liste over åbne punkter",
+        "Vi trækker hele beløbet fra oprettelsesprisen, hvis I går videre."
       ],
       [
-        "Op til to spørgeskemaer",
+        "Vi opdaterer godkendte svar til op til to spørgeskemaer om måneden.",
         "Månedlig kontrol af dokumentationen og en gennemgang på 30 minutter"
       ],
       [
-        "Op til fire spørgeskemaer og kontrol af dokumentationen",
+        "Vi opdaterer godkendte svar til op til fire spørgeskemaer om måneden og kontrollerer dokumentationen.",
         "Én leverandør, én politik på op til 10 sider og ét eksempel på brug af AI om måneden"
       ]
     ],
@@ -389,7 +410,16 @@ export const grcCopy = {
     "contact": "Tal med os om gennemgangen",
     "cross": "Se, hvad der sker, når to politikker giver forskellige svar på en købers spørgsmål om sikkerhed.",
     "skip": "Gå til spørgeskemaet",
-    "inspect": "Hvad vil dokumentere det?"
+    "inspect": "Hvad vil dokumentere det?",
+    "setupTitle": "Få en svarbank på 14 dage",
+    "setup": "I en Evidence Sprint udarbejder vi svar med kilder, som I kan godkende. I januar 2027 kan to leverandører deltage i pilotforløbet for 2.450 € hver mod at give ærlig feedback. For pilotforløbet betaler I 50 % på forhånd. Normalprisen er 3.900 €.",
+    "setupLink": "Se priser for Evidence Sprint",
+    "conditions": [
+      "I betaler 149 € på forhånd for op til 20 spørgsmål i ét spørgeskema. Vi trækker hele beløbet fra oprettelsesprisen, hvis I går videre med en Evidence Sprint.",
+      "Vi holder de svar, I godkendte under forløbet, ajour. Oprettelsen betales separat."
+    ],
+    "quoteNote": "I beder kun om et tilbud. I betaler ikke her.",
+    "choice": "Vælg ydelse"
   },
   "sv": {
     "nav": "Säkerhetsformulär",
@@ -397,10 +427,10 @@ export const grcCopy = {
     "title": "Automatisering av säkerhetsformulär och GRC-granskning",
     "description": "Granska kundernas säkerhetsformulär med källhänvisningar, hitta motsägelser mellan policyer och förbered svar för godkännande. Prova ett exempel med fyra frågor.",
     "tag": "Styrning, riskhantering och regelefterlevnad",
-    "headline": "Vad kan ni styrka för köparen?",
-    "intro": "SundAI:s GRC-agent hittar svar på säkerhetsfrågor i era dokument och visar var underlag saknas. Ni väljer vad ni delar.",
+    "headline": "Försenar kundens säkerhetsformulär er nästa affär?",
+    "intro": "Vi granskar upp till 20 frågor mot era dokument och visar vilket underlag som saknas. Ni betalar 149 € i förskott. Om ni går vidare med en Evidence Sprint drar vi av hela beloppet från startkostnaden.",
     "primary": "Testa demon",
-    "secondary": "Paket från",
+    "secondary": "Första granskningen",
     "paper": "Kundens frågeformulär",
     "policy": "Åtkomstpolicy · § 4.2",
     "quote": "”Flerfaktorsautentisering krävs för alla administratörskonton.”",
@@ -447,7 +477,7 @@ export const grcCopy = {
     "source": "Exempeldokument",
     "date": "Granska senast",
     "asof": "Granskningsdatum",
-    "services": "Det här får ert team",
+    "services": "Det här kan ingå i granskningen",
     "lead": "Börja med formuläret som fördröjer en affär. Vid återkommande granskningar kan ni ta med relevanta leverantörsdokument, policyer och användningsfall för AI i samma process.",
     "items": [
       [
@@ -471,29 +501,30 @@ export const grcCopy = {
         "Ett register som visar vilket verktyg som används, vilka data det hanterar och vem som godkänner det."
       ]
     ],
-    "plans": "Paket och priser",
-    "plansLead": "Öppna ett paket för att begära en offert till introduktionspris. Vi kommer överens om omfattning och pris skriftligen innan arbetet börjar. Ni betalar inget i dag.",
+    "plans": "Från granskning till löpande underhåll",
+    "plansLead": "Här begär ni en offert utan att betala. Vi bekräftar omfattning och pris skriftligen innan arbetet börjar.",
     "names": [
-      "En granskning",
-      "Månadsvis granskning",
-      "GRC-team"
+      "Första granskningen",
+      "Underhåll",
+      "Utökat underhåll"
     ],
     "limits": [
-      "Högst 20 frågor",
-      "Högst 50 frågor per månad",
-      "Högst 100 frågor per månad"
+      "Upp till 20 frågor · förskottsbetalning",
+      "Efter avslutad sprint · högst 50 frågor per månad",
+      "Efter avslutad sprint · högst 100 frågor per månad"
     ],
     "features": [
       [
         "Ett frågeformulär från en kund",
-        "Källhänvisningar och en lista över öppna frågor"
+        "Källhänvisningar och en lista över öppna frågor",
+        "Vi drar av hela beloppet från startkostnaden om ni går vidare."
       ],
       [
-        "Högst två frågeformulär",
+        "Vi uppdaterar godkända svar för högst två formulär per månad.",
         "Månatlig kontroll av underlaget och en genomgång på 30 minuter"
       ],
       [
-        "Högst fyra frågeformulär och en kontroll av underlaget",
+        "Vi uppdaterar godkända svar för högst fyra formulär per månad och kontrollerar underlaget.",
         "En leverantör, en policy på högst 10 sidor och ett användningsfall för AI per månad"
       ]
     ],
@@ -519,6 +550,15 @@ export const grcCopy = {
     "contact": "Diskutera granskningen med oss",
     "cross": "Se vad som händer när två policyer ger olika svar på en säkerhetsfråga från en köpare.",
     "skip": "Gå till frågeformuläret",
-    "inspect": "Hur kan ni styrka det?"
+    "inspect": "Hur kan ni styrka det?",
+    "setupTitle": "En svarsbank på 14 dagar",
+    "setup": "Under en Evidence Sprint tar vi fram svar med källor som ni får godkänna. I januari 2027 kan två leverantörer delta i piloten för 2 450 € var mot att de ger ärlig återkoppling. För piloten betalar ni 50 % i förskott. Ordinarie pris är 3 900 €.",
+    "setupLink": "Se priser för Evidence Sprint",
+    "conditions": [
+      "Ni betalar 149 € i förskott för upp till 20 frågor i ett formulär. Vi drar av hela beloppet från startkostnaden om ni går vidare med en Evidence Sprint.",
+      "Vi håller de svar ni godkände under sprinten aktuella. Uppstarten debiteras separat."
+    ],
+    "quoteNote": "Det här är en offertförfrågan. Ni betalar inget här.",
+    "choice": "Välj tjänst"
   }
 };

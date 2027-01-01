@@ -2,12 +2,12 @@ const copy = {
   en: {
     title: 'What you take away',
     sprint: {
-      compactHeading: "One set of answers for your next customer review",
-      compactIntro: "Match each answer to a source and flag gaps for review.",
+      compactHeading: "Is a customer security questionnaire holding up your next deal?",
+      compactIntro: "Review up to 20 questions for €149 upfront. The full fee counts towards setup.",
       more: "What you receive",
       tag: "Supplier security · 14 days",
-      heading: "Reusable answers for customer security reviews",
-      body: "We work through a customer questionnaire with your team. Each draft answer points to supporting evidence or flags what is missing. Your team decides what to approve and reuse.",
+      heading: "Is a customer security questionnaire holding up your next deal?",
+      body: "We check up to 20 questions for €149 upfront. If you choose the 14-day sprint, we credit the full fee and build a reusable answer pack with sources and a list of gaps.",
       link: "Request a 10-minute call"
     },
     education: {
@@ -23,12 +23,12 @@ const copy = {
   he: {
     title: 'מה מקבלים בסיום',
     sprint: {
-      compactHeading: "תשובות שאפשר לשלב גם בשאלון הבא",
-      compactIntro: "לכל תשובה מצרפים מקור או מציינים איזה מסמך חסר.",
+      compactHeading: "שאלון אבטחה של לקוח מעכב את העסקה הבאה שלכם?",
+      compactIntro: "עד 20 שאלות ב־149 אירו מראש. אם תמשיכו לספרינט, נקזז את מלוא הסכום.",
       more: "מה מקבלים",
       tag: "אבטחת מידע לספקים · 14 יום",
-      heading: "מענה לשאלוני אבטחה של לקוחות",
-      body: "נעבור יחד על שאלון אבטחה שקיבלתם מלקוח. לכל תשובה שננסח נצרף אסמכתה או נציין מה חסר. הצוות שלכם יחליט אילו תשובות לאשר ולשמור לשימוש חוזר.",
+      heading: "שאלון אבטחה של לקוח מעכב את העסקה הבאה שלכם?",
+      body: "נבדוק עד 20 שאלות בתשלום מראש של 149 אירו. אם תמשיכו לספרינט, נקזז את מלוא הסכום ונקים בתוך 14 יום מאגר תשובות עם אסמכתאות ורשימת פערים.",
       link: "לתיאום שיחה של 10 דקות"
     },
     education: {
@@ -44,12 +44,12 @@ const copy = {
   sv: {
     title: 'Det här får ni med er',
     sprint: {
-      compactHeading: "Svar att använda i nästa säkerhetsgranskning",
-      compactIntro: "Se vilket underlag som stöder varje svar och vad som saknas.",
+      compactHeading: "Försenar kundens säkerhetsformulär er nästa affär?",
+      compactIntro: "Upp till 20 frågor för 149 € i förskott. Vi drar av hela beloppet om ni bokar sprinten.",
       more: "Det här ingår",
       tag: "Leverantörssäkerhet · 14 dagar",
-      heading: "Svar på kundernas säkerhetsfrågor",
-      body: "Vi går igenom ett säkerhetsformulär från en kund tillsammans med er. För varje svar anger vi en källa eller vad som saknas. Ni avgör vilka svar ni vill godkänna och återanvända.",
+      heading: "Försenar kundens säkerhetsformulär er nästa affär?",
+      body: "Vi granskar upp till 20 frågor för 149 € i förskott. Går ni vidare drar vi av hela beloppet och bygger en svarsbank med källor och en lista över luckor på 14 dagar.",
       link: "Be om ett samtal på 10 minuter"
     },
     education: {
@@ -65,12 +65,12 @@ const copy = {
   da: {
     title: 'Det får I med jer',
     sprint: {
-      compactHeading: "Svar til kundens næste sikkerhedstjek",
-      compactIntro: "Se dokumentationen for hvert svar, og få overblik over, hvad der mangler.",
+      compactHeading: "Forsinker kundens spørgsmål om it-sikkerhed jeres næste aftale?",
+      compactIntro: "Op til 20 spørgsmål for 149 € forud. Vi trækker beløbet fra prisen, hvis I går videre.",
       more: "Det får I",
       tag: "Leverandørsikkerhed · 14 dage",
-      heading: "Svar på kundernes sikkerhedsspørgsmål",
-      body: "Vi gennemgår et sikkerhedsspørgeskema fra en kunde sammen med jer. For hvert svar henviser vi til en kilde eller angiver, hvad der mangler. I afgør, hvilke svar I vil godkende og genbruge.",
+      heading: "Forsinker kundens spørgsmål om it-sikkerhed jeres næste aftale?",
+      body: "Vi gennemgår op til 20 spørgsmål for 149 € forud. Går I videre, modregner vi hele beløbet. På 14 dage får I svar med kilder og en liste over manglende dokumentation.",
       link: "Bed om en samtale på 10 minutter"
     },
     education: {
@@ -87,12 +87,12 @@ const copy = {
 
 function card(name, item, target, language) {
   return `<article class="pc-service">
-    <span class="pc-cat"><span class="result-wide">${item.tag.replaceAll('&', '&amp;')}</span><bdi class="result-compact" dir="ltr">${name}</bdi></span>
-    <h3><span class="result-wide"><bdi dir="ltr">${name}</bdi>: ${item.heading}</span><span class="result-compact">${item.compactHeading}</span></h3>
+    <span class="pc-cat"><span class="result-wide">${item.tag.replaceAll('&', '&amp;')}</span><bdi class="result-compact" dir="auto">${language ? item.tag : name}</bdi></span>
+    <h3><span class="result-wide">${language ? item.heading : `<bdi dir="ltr">${name}</bdi>: ${item.heading}`}</span><span class="result-compact">${item.compactHeading}</span></h3>
     <p class="result-compact">${item.compactIntro}</p>
     <details class="result-detail" open>
       <summary>${item.more}</summary>
-      <p>${item.body}</p>
+      <p>${language ? `<bdi lang="en" dir="ltr">${name}</bdi> · ` : ''}${item.body}</p>
     </details>
     <div class="biz-links"><a href="${target}"${language ? ` hreflang="${language}"` : ''}>${item.link}</a></div>
   </article>`;

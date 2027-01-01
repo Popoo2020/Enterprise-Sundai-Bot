@@ -44,7 +44,7 @@ ${['frame','grc-engine','grc-review'].map(k=>'<script defer src="/assets/brand-h
 <section class="gr-hero"><div class="gr-wrap gr-split"><div>
 <a class="gr-tag" href="${base}services/compliance-ai-governance/">${c.nav}</a>
 <h1>${c.headline}</h1><p>${c.intro}</p>
-<div class="gr-actions"><a class="gr-button" href="#questionnaire">${c.primary} ${arrow}</a><a class="gr-link" href="#plans">${c.secondary}${lang==='he'?'':' '}<bdi>€${grcPlans[0][1]}</bdi></a></div>
+<div class="gr-actions"><a class="gr-button" href="${base}governance-quote/?plan=single#request">${c.cta} ${arrow}</a><a class="gr-link" href="#questionnaire">${c.primary}</a><a class="gr-link" href="#plans">${c.secondary}${lang==='he'?'':' '}<bdi>€${grcPlans[0][1]}</bdi></a></div>
 </div>
 ${artwork}</div></section>
 <section class="gr-wrap gr-pad" id="questionnaire" aria-labelledby="gr-demo">
@@ -86,5 +86,9 @@ function grPlansHtml(c,base) {
       <ul>${c.features[i].map(f=>`<li>${tick}<span>${f}</span></li>`).join('')}</ul>
       <a class="gr-button" aria-label="${c.cta} · ${c.names[i]}" href="${base}governance-quote/?plan=${code}#request">${c.cta} ${arrow}</a>
     </div>
-  </details></article>`).join('');
+  </details></article>
+  ${i===0 ? `<article class="gr-setup">
+    <h3>${c.setupTitle}</h3>
+    <div><p>${c.setup}</p><a class="gr-link" href="${base}evidence-sprint/#pricing">${c.setupLink}</a></div>
+  </article>` : ''}`).join('');
 }

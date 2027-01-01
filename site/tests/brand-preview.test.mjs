@@ -476,6 +476,17 @@ test('the evidence sprint keeps language choices, pricing, proof and call reques
     assert.deepEqual(links.map(link => link.properties.href).sort(), sprintPaths, route + ' language choices');
     const prices = elements(single('.prices')).filter(el => el.tagName === 'details');
     assert.equal(prices.length, 4, route + ' four price disclosures');
+    const amounts = node => content(node).replace(/[.,\s€]/g,'');
+    assert.ok(amounts(single('.offer')).includes('149'), route + ' initial review first');
+    assert.equal(single('.pricing').properties.id, 'pricing', route + ' setup link target');
+    for (const [i, n] of [149,2450,3900,295].entries()) {
+      const summary = prices[i].children.find(el => el.tagName === 'summary');
+      assert.ok(amounts(summary).includes(String(n)), route + ' fee ' + n);
+    }
+    assert.match(content(prices[1]),/50\s*%/,route + ' pilot deposit');
+    assert.ok(amounts(prices[1]).includes('1225'),route + ' deposit amount');
+    assert.ok(amounts(single('.separate-review')).includes('1950'),route + ' distinct assessment');
+    if (lang === 'en') assert.equal(content(single('h1')), 'Is a customer security questionnaire holding up your next deal?');
     for (const price of prices) {
       assert.ok(price.children.some(el => el.tagName === 'summary' && content(el).trim()), route + ' named price');
     }
@@ -1059,6 +1070,12 @@ test('GRC review offers localized, quote-only plans and keeps the example local'
     assert.ok(contents.includes('gr-button gr-export" disabled'));
     assert.doesNotMatch(contents, /<form[^>]+action=|type="file"|checkout/);
     assert.ok(form.includes('id="grc-choice" hidden'));
+    const setup = routeFor(lang,'evidence-sprint')+'#pricing';
+    assert.ok(hrefs(contents).includes(setup) && hrefs(form).includes(setup),lang + ' setup pricing');
+    assert.ok(form.includes('id="grc-terms" hidden'));
+    assert.equal((form.match(/data-condition="[^"]+"/g)||[]).length,3,lang + ' all selections explain payment or eligibility');
+    assert.ok(contents.indexOf('?plan=single') < contents.indexOf('class="gr-setup"') &&
+      contents.indexOf('class="gr-setup"') < contents.indexOf('?plan=monthly'),lang + ' disclose setup before maintenance');
     assert.ok(form.includes('<select name="interest" disabled>'));
     for (const [code,price] of [['single',149],['monthly',295],['team',595]]) {
       assert.ok(contents.includes('<bdi>€'+price+'</bdi>'));

@@ -8,7 +8,7 @@ import {sprintCopy} from './evidence-sprint-copy.mjs';
 const languageNames = {en:'English', sv:'Svenska', da:'Dansk', he:'עברית'};
 const privacy = {en:'/privacy.html', sv:'/sv/integritet.html', da:'/da/privatliv.html', he:'/privacy.html'};
 const base = lang => lang === 'en' ? '/' : '/' + lang + '/';
-const prices = [149,2450,3900,1950];
+const prices = [149,2450,3900,295];
 const ranges = ['1–2','3–7','8–11','12–14'];
 const crew = ['bot','mark','dan','sunny'];
 const icons = [
@@ -62,9 +62,9 @@ ${languageNames[lang]}<i aria-hidden="true" class="fr-caret"></i></button>
 <section class="fr-landing wrap">
 <div class="pitch">
 <p class="fr-principle">${esc(c.who)}</p>
-<h1 class="fr-title" lang="en" dir="ltr">NIS2 Supplier <span>Evidence Sprint</span></h1>
+<h1 class="fr-title">${esc(c.headline[0])} <span>${esc(c.headline[1])}</span></h1>
 <p class="lead">${esc(c.lead)}</p>
-<div class="offer"><div><strong>${price(prices[1])}</strong> <span>${esc(c.each)}</span><span class="pilot">${esc(c.pilot)}</span></div>${troll('bot')}</div>
+<div class="offer"><div><strong>${price(prices[0])}</strong> <span>${esc(c.each)}</span><span class="pilot">${esc(c.pilot)}</span></div>${troll('bot')}</div>
 ${cta('hero')}
 </div>
 <aside>
@@ -91,9 +91,10 @@ ${switches('answer',c.sampleTitle,[esc(c.before),esc(c.after)])}
 ${switches('step', c.planTag, c.plan.map((_,i)=>days(i)))}
 <div aria-live="polite" class="switch-body">${c.plan.map(([name,text],i)=>`<div id="step-${i}" class="phase"><div><h4>${days(i)}</h4><h3>${esc(name)}</h3><p>${esc(text)}</p></div>${troll(crew[i])}</div>`).join('')}</div>
 </section>
-<section class="split pricing"><div><p class="fr-principle">${esc(c.pricingTag)}</p><h2>${esc(c.pricingTitle)}</h2>
-<p>${esc(c.pricingIntro)}</p></div>
-<div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}</b></summary><p>${esc(text)}</p></details>`).join('')}</div>
+<section class="split pricing" id="pricing"><div><p class="fr-principle" lang="en" dir="ltr">${esc(c.pricingTag)}</p><h2>${esc(c.pricingTitle)}</h2>
+<p>${esc(c.pricingIntro)}</p>
+<p class="separate-review"><strong>${esc(c.separate)} · ${price(1950)}</strong> ${esc(c.other)}</p></div>
+<div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}${i===3?`<small>${esc(c.month)}</small>`:''}</b></summary><p>${esc(text)}</p></details>`).join('')}</div>
 ${cta('pricing')}</section>
 <section class="split faq"><div><h2>${esc(c.faqTitle)}</h2>${troll('bot')}</div>
 <div>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>

@@ -12,3 +12,8 @@
 #grc-choice select{font-size:1rem}
 .fc-intro,.fc-ticket,.gq-form .fc-fields{min-inline-size:0}
 .fc-intro h1{overflow-wrap:anywhere}
+#grc-terms{grid-column:1/-1;color:#18161b;background:#edf3ff;border-inline-start:3px solid #2563ec;padding:12px 15px;font-size:1rem;line-height:1.45}
+#grc-terms p{margin:0;text-wrap:pretty}
+#grc-terms p+p{margin-block-start:.4em;font-weight:550}
+#grc-terms a{display:inline-flex;align-items:center;min-height:44px;color:#243d99;text-decoration:underline;text-underline-offset:.2em}
+.fc-intro:has(+ .fc-ticket #grc-choice:not([hidden])) h1{font-size:clamp(2rem,4vw,4rem);max-width:19ch}

@@ -6,6 +6,9 @@
   const entry = [...select.options].find(o => o.dataset.code === code);
   if (!entry || !code) return;
   box.hidden = false;
+  const terms = document.getElementById('grc-terms');
+  terms.hidden = false;
+  select.setAttribute('aria-describedby', terms.id);
   select.disabled = false;
   entry.selected = true;
   entry.defaultSelected = true;
@@ -17,8 +20,10 @@
   back.href = back.href.replace('compliance-ai-governance/', 'security-questionnaires/#plans');
   back.textContent = 'SundAI · ' + box.dataset.service;
   const sync = () => {
-    title.textContent = select.selectedOptions[0].textContent;
-    const subject = [box.dataset.request,box.dataset.service,title.textContent].join(' · ');
+    const selected = select.selectedOptions[0];
+    title.textContent = selected.textContent;
+    terms.querySelector('p').textContent = (selected.dataset.code === 'single' ? '' : selected.dataset.limit + '. ') + selected.dataset.condition;
+    const subject = [box.dataset.request,box.dataset.service,title.textContent,selected.dataset.limit].join(' · ');
     box.closest('form').elements.message.value = subject;
     const search = '?plan=' + select.selectedOptions[0].dataset.code;
     for (const a of document.querySelectorAll('.fr-langs a[href*="governance-quote"]')) {

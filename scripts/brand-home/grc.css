@@ -194,3 +194,20 @@
   [dir=rtl] .gr-button:hover svg{transform:translateX(-4px) scaleX(-1)}
 }
 @media(prefers-reduced-motion:reduce){html:has(.gr){scroll-behavior:auto}}
+
+/* Keep the offer and setup terms visible without opening a plan. */
+.gr-hero h1{font-size:clamp(2.35rem,4.6vw,4.75rem);line-height:1.06;hyphens:auto}
+.gr-setup{display:grid;grid-template-columns:30% 1fr;gap:18px;padding-block:24px}
+.gr-setup h3,.gr-setup .gr-link{color:#87edca}
+.gr-setup p{max-width:65ch;font-size:1rem}
+.gr-setup .gr-link:hover{color:white}
+@media(max-width:1000px){
+  .gr-setup{grid-template-columns:27% 1fr;gap:12px}
+  .gr-hero h1:lang(sv){font-size:clamp(1.9rem,4.1vw,2.6rem)}
+}
+@media(max-width:760px){
+  .gr-hero h1,.gr-hero h1:lang(sv){font-size:clamp(1.95rem,8.8vw,3.25rem)}
+  .gr-setup{grid-template-columns:1fr;padding-block:20px;gap:8px}
+  .gr-setup h3{font-size:1.2rem}
+  .gr-setup p{font-size:.96rem}
+}
