@@ -417,3 +417,7 @@ html:has(body.sprint){scroll-padding-top:0;-webkit-text-size-adjust:100%;text-si
   .sprint .source a{display:block;width:fit-content}
   .sprint .source>span::after{content:none}
 }
+.sprint .founder-proof{padding-inline-end:6px}
+.sprint .founder-proof sup{line-height:0}
+.sprint .fr-footer #credential-source{display:block;font-size:.875rem;margin-top:4px}
+.sprint .fr-footer .completed abbr{text-decoration:none}
