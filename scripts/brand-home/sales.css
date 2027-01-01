@@ -101,10 +101,14 @@
 .sk-cost small{width:100%}
 .sk main .sk-month{font-size:1rem}
 .sk .sk-plans ul{list-style:none;padding:1.25rem 0 0;border-top:1px solid var(--rule);display:grid;gap:.7rem;margin-top:1.2rem}
-.sk-plans li{display:flex;gap:.55rem}
-.sk-plans svg{color:#1854d7;margin-top:.17rem}
+.sk-plans li,.sk-aftercare li{display:flex;gap:.55rem}
+.sk-plans svg,.sk-aftercare svg{color:#1854d7;margin-top:.17rem}
 .sk-guarantee{margin-top:2.1rem}
 .sk .sk-guarantee p {font-size:1.04rem}
+.sk-aftercare{border-top:1px solid var(--rule);padding-top:2.1rem;scroll-margin-block-start:1.5rem}
+.sk-aftercare h3 span{white-space:nowrap;color:#1854d7}
+.sk main .sk-aftercare ul{list-style:none;padding:0;display:grid;gap:.7rem;margin-block:1rem;font-size:1.04rem}
+.sk main .sk-aftercare p+p{margin-top:.85rem}
 .sk-fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.5rem}
 .sk-fields label{min-width:0;font-weight:530;display:flex;flex-direction:column;justify-content:space-between;gap:.35rem}
 .sk-fields input,.sk-fields select{border:1px solid #aebdd2;border-radius:6px;min-height:48px;padding:.65rem .85rem;color:var(--ink);width:100%;background:#fff;font-size:1.08rem}

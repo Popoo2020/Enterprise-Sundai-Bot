@@ -55,6 +55,17 @@ export default {
   bonus: 'Vi gennemgår totrinslogin, beskyttelse mod falske mails (SPF og DKIM) og enkle regler for brug af AI.',
   guarantee: 'Opstartsgaranti for Starter',
   terms: 'Når vi har aftalt opgavens omfang og fået de nødvendige adgange, er I i gang inden for 7 arbejdsdage. Ellers er den første måneds vedligeholdelse gratis. Vi finjusterer arbejdsgangen i 14 dage efter opstart.',
+  warranty: '30 dages garanti efter hver rettelse',
+  cover: 'Garantien gælder i 30 kalenderdage fra leveringen af hver rettelse. Hvis samme fejl opstår igen af samme årsag inden for den aftalte opgave, retter vi fejlen, gentager den aftalte test og viser jer resultatet uden ekstra omkostninger.',
+  allowance: 'Garantien gælder også uden abonnement. Vi trækker aldrig rettelser under garantien fra jeres månedlige kvote.',
+  changes: 'Vi vurderer ændringer i krav, eksterne systemer eller data særskilt. Inden vi går i gang med arbejde, der koster ekstra, aftaler vi omfang og pris med jer på skrift.',
+  careItems: [
+    'Hver måned tester vi ét aftalt scenarie og sammenligner resultatet med det forventede.',
+    'Vi gennemgår tilgængelige fejllogfiler og tjekker de forbindelser, I har godkendt.',
+    'I får en kort oversigt over resultaterne.',
+    'Vi bruger op til 30 minutter på en mindre rettelse eller justering i den eksisterende arbejdsgang.'
+  ],
+  response: 'Vores mål er at give et første svar inden for to arbejdsdage. Vi tilbyder hverken døgnvagt eller garanti for, hvornår fejlen er løst.',
   estimate: 'Hvad er tiden værd?',
   explain: 'Husk at regne tid til gennemgang og rettelser med, når I vurderer, hvor mange minutter I sparer. Brug jeres egne tal for en typisk måned.',
   inputs: ['Henvendelser om måneden', 'Sparede minutter pr. henvendelse', 'Personaleomkostning pr. time (€)', 'Værktøjer pr. måned (€)', 'Medregn vedligeholdelse af Starter (195 €/md.)'],

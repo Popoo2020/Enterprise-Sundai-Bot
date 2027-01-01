@@ -101,7 +101,7 @@
 .gr-plans .gr-plus:before,.gr-plans .gr-plus:after{width:45%}
 .gr-includes{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:0 0 28px}
 .gr-includes ul{display:grid;gap:8px;list-style:none}
-.gr-includes li{display:flex;gap:10px;font-size:1rem;max-width:56ch}
+.gr-includes li{display:flex;gap:10px;font-size:1rem;max-width:68ch}
 .gr-includes svg{flex:none;color:#80edc6;margin-top:2px}
 .gr-includes a{flex:none}
 .gr-more{align-items:start}
@@ -201,6 +201,10 @@
 .gr-setup h3,.gr-setup .gr-link{color:#87edca}
 .gr-setup p{max-width:65ch;font-size:1rem}
 .gr-setup .gr-link:hover{color:white}
+.gr-follow{border-bottom:1px solid var(--line)}
+.gr-follow p{color:white}
+.gr-corrections{padding-block:0}
+.gr-corrections p+p{margin-top:12px}
 @media(max-width:1000px){
   .gr-setup{grid-template-columns:27% 1fr;gap:12px}
   .gr-hero h1:lang(sv){font-size:clamp(1.9rem,4.1vw,2.6rem)}

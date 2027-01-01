@@ -55,6 +55,17 @@ export default {
   bonus: 'The security check covers two-step sign-in, email protection (SPF and DKIM) and simple rules for using AI.',
   guarantee: 'Starter launch guarantee',
   terms: 'Live in 7 business days once scope and access are ready, or your first month of care is free. We fine-tune the workflow for 14 days after launch.',
+  warranty: '30 days of cover after every fix',
+  cover: 'Each fix is covered for 30 calendar days from delivery. If the same fault returns with the same root cause within the agreed scope, we’ll fix it, rerun the agreed test and share the result at no extra cost.',
+  allowance: 'No subscription is required. Covered fixes never use your monthly allowance.',
+  changes: 'We assess changes to requirements, external systems or data separately. We agree the scope and price with you in writing before any paid work starts.',
+  careItems: [
+    'Each month we run one agreed scenario and compare the result with the expected outcome.',
+    'We review available error logs and check the connections you approved.',
+    'We send you a short summary of the results.',
+    'We spend up to 30 minutes on one minor fix or adjustment to the existing workflow.'
+  ],
+  response: 'We aim to reply within two business days. We don’t offer round-the-clock support or guarantee a resolution time.',
   estimate: 'What is that time worth?',
   explain: 'Count the minutes saved after staff review and corrections. Adjust the example to match your month.',
   inputs: ['Requests per month', 'Minutes saved per request', 'Staff cost per hour (€)', 'Monthly tools (€)', 'Include Starter care (€195/month)'],

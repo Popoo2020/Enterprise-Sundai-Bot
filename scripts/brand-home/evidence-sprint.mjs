@@ -4,13 +4,14 @@ import {testimonials} from '../testimonials.mjs';
 import {reportUrl} from './access-report.mjs';
 import {contactEmail} from './call.mjs';
 import {sprintCopy} from './evidence-sprint-copy.mjs';
+import {grcCopy, grcPlans} from './grc-copy.mjs';
 
 import {filmCopy} from './sprint-film.mjs';
 
 const languageNames = {en:'English', sv:'Svenska', da:'Dansk', he:'עברית'};
 const privacy = {en:'/privacy.html', sv:'/sv/integritet.html', da:'/da/privatliv.html', he:'/privacy.html'};
 const base = lang => lang === 'en' ? '/' : '/' + lang + '/';
-const prices = [149,2450,3900,295];
+const prices = [grcPlans[0][1],2450,3900];
 const ranges = ['1–2','3–7','8–11','12–14'];
 const crew = ['bot','mark','dan','sunny'];
 const icons = [
@@ -31,6 +32,7 @@ const switches = (id, label, entries) => `<div class="selector" data-selector hi
 
 export function renderSprint(lang='en') {
   const c = sprintCopy[lang];
+  const support = grcCopy[lang];
   const film = filmCopy[lang];
   const movie = '/assets/sprint-video/evidence-' + lang;
   const client = testimonials.find(item => item.id === 'easq');
@@ -117,8 +119,21 @@ ${switches('step', c.planTag, c.plan.map((_,i)=>days(i)))}
 <section class="split pricing" id="pricing"><div><p class="fr-principle" lang="en" dir="ltr">${esc(c.pricingTag)}</p><h2>${esc(c.pricingTitle)}</h2>
 <p>${esc(c.pricingIntro)}</p>
 <p class="separate-review"><strong>${esc(c.separate)} · ${price(1950)}</strong> ${esc(c.other)}</p></div>
-<div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}${i===3?`<small>${esc(c.month)}</small>`:''}</b></summary><p>${esc(text)}</p></details>`).join('')}</div>
+<div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}</b></summary><p>${esc(text)}</p></details>`).join('')}</div>
 ${cta('pricing')}</section>
+<section class="split after-setup" id="after-setup" aria-labelledby="after-title">
+<div><h2 id="after-title">${esc(support.followTitle)}</h2><p>${esc(support.follow)}</p></div>
+<div class="support-plans">${grcPlans.map(([code,fee],i) => {
+  if (code !== 'keep' && code !== 'monthly') return '';
+  return `<article data-plan="${code}">
+    <h3><bdi lang="en">${esc(support.names[i])}</bdi><span>${price(fee)} <small>${esc(support.month)}</small></span></h3>
+    <p>${esc(support.limits[i])}</p>
+    <ul>${support.features[i].map(text=>`<li>${esc(text)}</li>`).join('')}</ul>
+    <a href="${base(lang)}governance-quote/?plan=${code}#request" aria-label="${esc(support.cta)} · ${esc(support.names[i])}">${esc(support.cta)}</a>
+  </article>`;
+}).join('')}</div>
+<div class="corrections"><h3>${esc(support.coverTitle)}</h3><p>${esc(support.cover)}</p><p>${esc(support.extra)}</p></div>
+</section>
 <section class="split faq" id="faq"><h2>${esc(c.faqTitle)}</h2>
 <div class="faq-list">${c.faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <div class="faq-services"><p>${esc(c.more)}</p>

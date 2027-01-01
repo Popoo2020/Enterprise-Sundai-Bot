@@ -1,5 +1,5 @@
 export const grcSlug = 'security-questionnaires';
-export const grcPlans = [['single',149],['monthly',295],['team',595]];
+export const grcPlans = [['single',149],['keep',149],['monthly',295],['team',595]];
 export const grcCopy = {
   "en": {
     "nav": "Security questionnaires",
@@ -85,23 +85,29 @@ export const grcCopy = {
     "plansLead": "Request a quote here. We confirm scope and price in writing before work starts. You won’t be charged when you submit the form.",
     "names": [
       "First review",
-      "Pack maintenance",
+      "Keep Current",
+      "Buyer Ready",
       "Advanced maintenance"
     ],
     "limits": [
       "Up to 20 questions · prepaid",
-      "After setup only · up to 50 questions a month",
-      "After setup only · up to 100 questions a month"
+      "Up to 5 answer updates · no new questionnaires",
+      "Up to 50 questions in total · up to 2 questionnaires per month",
+      "Up to 100 questions in total · up to 4 questionnaires per month"
     ],
     "features": [
       [
         "One customer questionnaire",
         "Source references and an open issues list",
-        "We deduct the full €149 from the setup price if you proceed."
+        "We credit the full €149 once towards your Evidence Sprint setup fee."
       ],
       [
-        "Update approved answers for up to two questionnaires a month.",
-        "Monthly evidence check and a 30-minute review"
+        "Send one set of approved sources each month. We update up to 5 existing answers and their references."
+      ],
+      [
+        "We match questions to approved answers, check the sources and flag gaps. Your team approves the final answers.",
+        "Includes up to 5 answer updates, a change log and a review call of up to 30 minutes.",
+        "We aim to send an initial reply within one business day."
       ],
       [
         "Update approved answers for up to four questionnaires a month and check the evidence.",
@@ -111,7 +117,7 @@ export const grcCopy = {
     "once": "one time",
     "month": "per month",
     "cta": "Request a quote",
-    "terms": "For one organisation. Any applicable tax and extra work are quoted separately. Custom integrations and certification are outside these plans.",
+    "terms": "For one organisation. Applicable taxes are quoted separately. Custom integrations and certification are outside these plans.",
     "faq": "Before you start",
     "qa": [
       [
@@ -124,7 +130,7 @@ export const grcCopy = {
       ],
       [
         "How do we begin?",
-        "Choose a plan and tell us the number of questions and your deadline. Leave confidential files out of the form. We agree how to handle documents before any transfer."
+        "Choose a plan and tell us how many answers you need to update or questions you need to cover, and by when. Leave confidential files out of the form. We agree how to handle documents before any transfer."
       ]
     ],
     "contact": "Discuss this review",
@@ -135,11 +141,16 @@ export const grcCopy = {
     "setup": "In the Evidence Sprint, we prepare answers with sources for your team to approve. Two suppliers can join the January 2027 pilot for €2,450 each in exchange for honest feedback. The pilot requires a 50% deposit. The standard sprint costs €3,900.",
     "setupLink": "See Evidence Sprint pricing",
     "conditions": [
-      "Prepay €149 for up to 20 questions from one questionnaire. We credit the full €149 towards setup if you continue with the Evidence Sprint.",
-      "We update answers you approved during the Evidence Sprint. The setup fee is separate."
+      "Prepay €149 for up to 20 questions from one questionnaire. We credit the full €149 once towards your Evidence Sprint setup fee.",
+      "Optional after the Evidence Sprint. Setup is separate. You pay for one monthly plan only."
     ],
     "quoteNote": "Quote request only. No payment is taken here.",
-    "choice": "Service"
+    "choice": "Service",
+    "followTitle": "After the sprint",
+    "follow": "Keep the answer pack with no monthly fee, or choose one plan. Buyer Ready includes maintenance and questionnaires for one monthly price.",
+    "coverTitle": "30 days of corrections included",
+    "cover": "For 30 days after delivery, we fix our factual errors and incorrect references using the sources available at delivery. This is free even without a subscription and does not count towards your monthly limit.",
+    "extra": "We agree the scope and price of new research, changed requirements or extra work with you in writing before we start. Buyer approval and certification are never guaranteed."
   },
   "he": {
     "nav": "שאלוני אבטחת מידע",
@@ -225,23 +236,29 @@ export const grcCopy = {
     "plansLead": "כאן מבקשים הצעת מחיר בלבד. נסכם את היקף העבודה ואת המחיר בכתב לפני שנתחיל. אין חיוב בטופס.",
     "names": [
       "בדיקה ראשונית",
-      "תחזוקת המאגר",
+      "Keep Current",
+      "Buyer Ready",
       "תחזוקה מורחבת"
     ],
     "limits": [
       "עד 20 שאלות · תשלום מראש",
-      "רק לאחר ההקמה · עד 50 שאלות בחודש",
-      "רק לאחר ההקמה · עד 100 שאלות בחודש"
+      "עד 5 עדכוני תשובות · ללא שאלונים חדשים",
+      "עד 50 שאלות בסך הכול, ב־2 שאלונים לכל היותר בחודש",
+      "עד 100 שאלות בסך הכול, ב־4 שאלונים לכל היותר בחודש"
     ],
     "features": [
       [
         "שאלון לקוח אחד",
         "הפניות למקורות ורשימת שאלות פתוחות",
-        "אם תבחרו להקים את המאגר, נקזז את מלוא עלות הבדיקה ממחיר ההקמה."
+        "אם תמשיכו לספרינט, נקזז את מלוא עלות הבדיקה פעם אחת ממחיר ההקמה."
       ],
       [
-        "עדכון תשובות שאישרתם עבור עד שני שאלונים בחודש",
-        "בדיקת אסמכתאות חודשית ושיחת סיכום של חצי שעה"
+        "מדי חודש אפשר לשלוח מקבץ אחד של מקורות שאישרתם. נעדכן עד 5 תשובות קיימות ואת ההפניות למקורות."
+      ],
+      [
+        "נתאים לשאלות תשובות שאישרתם, נבדוק את האסמכתאות ונסמן פערים. אתם מאשרים את התשובות הסופיות.",
+        "המחיר כולל עד 5 עדכוני תשובות, יומן שינויים ושיחת סקירה של עד 30 דקות.",
+        "אנחנו שואפים לתת מענה ראשוני בתוך יום עסקים אחד."
       ],
       [
         "עדכון תשובות שאישרתם עבור עד ארבעה שאלונים בחודש ובדיקת האסמכתאות",
@@ -251,7 +268,7 @@ export const grcCopy = {
     "once": "לבדיקה",
     "month": "לחודש",
     "cta": "לקבלת הצעת מחיר",
-    "terms": "כל מסלול מיועד לארגון אחד. מסים ככל שיחולו ועבודה נוספת יפורטו בנפרד בהצעה. המסלולים אינם כוללים פיתוח ממשקים או הסמכה לתקן.",
+    "terms": "כל מסלול מיועד לארגון אחד. מסים, ככל שיחולו, יפורטו בנפרד בהצעה. המסלולים אינם כוללים פיתוח ממשקים או הסמכה לתקן.",
     "faq": "לפני שמתחילים",
     "qa": [
       [
@@ -264,7 +281,7 @@ export const grcCopy = {
       ],
       [
         "איך מתחילים?",
-        "בחרו מסלול וציינו את מספר השאלות ואת המועד המבוקש. אל תצרפו מידע סודי. לפני העברת מסמכים נסכם יחד איך נטפל בהם."
+        "בחרו מסלול וציינו כמה תשובות תרצו לעדכן או על כמה שאלות תצטרכו לענות ועד מתי. אל תצרפו מידע סודי. לפני העברת מסמכים נסכם יחד איך נטפל בהם."
       ]
     ],
     "contact": "בואו נדבר על הבדיקה",
@@ -275,11 +292,16 @@ export const grcCopy = {
     "setup": "במסגרת Evidence Sprint נכין תשובות עם אסמכתאות לאישורכם. בינואר 2027 נציע לשני ספקים פיילוט ב־2,450 אירו לכל ספק בתמורה למשוב כן. לפיילוט נדרשת מקדמה של 50%. המחיר הרגיל להקמה הוא 3,900 אירו.",
     "setupLink": "למחירי ההקמה של מאגר התשובות",
     "conditions": [
-      "הבדיקה כוללת עד 20 שאלות משאלון אחד ועולה 149 אירו בתשלום מראש. אם תמשיכו להקמת המאגר במסגרת Evidence Sprint, נקזז את מלוא הסכום.",
-      "נעדכן את התשובות שאישרתם בספרינט. התשלום על הקמת המאגר נפרד."
+      "הבדיקה כוללת עד 20 שאלות משאלון אחד ועולה 149 אירו בתשלום מראש. אם תמשיכו לספרינט, נקזז את מלוא עלות הבדיקה פעם אחת ממחיר ההקמה.",
+      "המסלול לבחירה רק אחרי השלמת הספרינט. ההקמה בתשלום נפרד. משלמים על מסלול חודשי אחד בלבד."
     ],
     "quoteNote": "בקשה להצעת מחיר בלבד. אין חיוב בטופס.",
-    "choice": "בחירת שירות"
+    "choice": "בחירת שירות",
+    "followTitle": "אחרי הספרינט",
+    "follow": "המאגר נשאר אצלכם ללא תשלום חודשי. אם תרצו ליווי, בוחרים מסלול אחד. במסלול Buyer Ready התחזוקה והטיפול בשאלונים כלולים במחיר חודשי אחד.",
+    "coverTitle": "30 ימי אחריות לתיקון טעויות",
+    "cover": "במשך 30 יום מהמסירה נתקן טעויות שלנו בעובדות או בהפניות למקורות שהיו זמינים במועד המסירה. התיקון ללא תשלום גם בלי מנוי ואינו יורד מהמכסה החודשית.",
+    "extra": "לפני מחקר חדש, טיפול בדרישות שהשתנו או עבודה נוספת, נסכם אתכם בכתב את ההיקף והמחיר. אין התחייבות לאישור הלקוח או להסמכה לתקן."
   },
   "da": {
     "nav": "Sikkerhedsspørgeskemaer",
@@ -365,23 +387,29 @@ export const grcCopy = {
     "plansLead": "Her beder I om et tilbud uden at betale. Vi aftaler omfang og pris skriftligt, inden arbejdet begynder.",
     "names": [
       "Første gennemgang",
-      "Vedligeholdelse",
+      "Keep Current",
+      "Buyer Ready",
       "Udvidet vedligeholdelse"
     ],
     "limits": [
       "Op til 20 spørgsmål · forudbetaling",
-      "Efter afsluttet forløb · op til 50 spørgsmål pr. måned",
-      "Efter afsluttet forløb · op til 100 spørgsmål pr. måned"
+      "Op til 5 opdaterede svar · ingen nye spørgeskemaer",
+      "Op til 50 spørgsmål i alt fordelt på højst 2 spørgeskemaer om måneden",
+      "Op til 100 spørgsmål i alt fordelt på højst 4 spørgeskemaer om måneden"
     ],
     "features": [
       [
         "Ét spørgeskema fra en kunde",
         "Kildehenvisninger og en liste over åbne punkter",
-        "Vi trækker hele beløbet fra oprettelsesprisen, hvis I går videre."
+        "Går I videre med en Evidence Sprint, trækker vi hele beløbet fra oprettelsesprisen én gang."
       ],
       [
-        "Vi opdaterer godkendte svar til op til to spørgeskemaer om måneden.",
-        "Månedlig kontrol af dokumentationen og en gennemgang på 30 minutter"
+        "Send ét sæt godkendte kilder hver måned. Vi opdaterer op til 5 eksisterende svar og deres kildehenvisninger."
+      ],
+      [
+        "Vi finder godkendte svar, tjekker kilderne og viser, hvor der mangler dokumentation. I godkender de endelige svar.",
+        "Prisen omfatter op til 5 opdaterede svar, en ændringslog og et møde på op til 30 minutter, hvor vi gennemgår svarene.",
+        "Vi tilstræber at give jer et første svar inden for én arbejdsdag."
       ],
       [
         "Vi opdaterer godkendte svar til op til fire spørgeskemaer om måneden og kontrollerer dokumentationen.",
@@ -391,7 +419,7 @@ export const grcCopy = {
     "once": "engangsbeløb",
     "month": "pr. måned",
     "cta": "Bed om et tilbud",
-    "terms": "Priserne gælder for én organisation. Eventuelle skatter og afgifter samt ekstraarbejde angives særskilt i tilbuddet. Specialudviklede integrationer og certificering indgår ikke i pakkerne.",
+    "terms": "Priserne gælder for én organisation. Eventuelle skatter og afgifter angives særskilt i tilbuddet. Specialudviklede integrationer og certificering indgår ikke i pakkerne.",
     "faq": "Før I går i gang",
     "qa": [
       [
@@ -404,7 +432,7 @@ export const grcCopy = {
       ],
       [
         "Hvordan kommer vi i gang?",
-        "Vælg en pakke, og fortæl os, hvor mange spørgsmål I har, og hvornår I skal svare. Vedhæft ikke fortrolige filer i formularen. Vi aftaler, hvordan dokumenterne skal håndteres, før I overfører noget."
+        "Vælg en pakke. Fortæl os, hvor mange svar I vil opdatere eller spørgsmål I skal besvare, og angiv jeres frist. Vedhæft ikke fortrolige filer i formularen. Vi aftaler, hvordan dokumenterne skal håndteres, før I overfører noget."
       ]
     ],
     "contact": "Tal med os om gennemgangen",
@@ -415,11 +443,16 @@ export const grcCopy = {
     "setup": "I en Evidence Sprint udarbejder vi svar med kilder, som I kan godkende. I januar 2027 kan to leverandører deltage i pilotforløbet for 2.450 € hver mod at give ærlig feedback. For pilotforløbet betaler I 50 % på forhånd. Normalprisen er 3.900 €.",
     "setupLink": "Se priser for Evidence Sprint",
     "conditions": [
-      "I betaler 149 € på forhånd for op til 20 spørgsmål i ét spørgeskema. Vi trækker hele beløbet fra oprettelsesprisen, hvis I går videre med en Evidence Sprint.",
-      "Vi holder de svar, I godkendte under forløbet, ajour. Oprettelsen betales separat."
+      "I betaler 149 € på forhånd for op til 20 spørgsmål i ét spørgeskema. Går I videre med en Evidence Sprint, trækker vi hele beløbet fra oprettelsesprisen én gang.",
+      "Pakken er valgfri efter en Evidence Sprint. Oprettelse betales særskilt. I betaler kun for én månedspakke."
     ],
     "quoteNote": "I beder kun om et tilbud. I betaler ikke her.",
-    "choice": "Vælg ydelse"
+    "choice": "Vælg ydelse",
+    "followTitle": "Efter forløbet",
+    "follow": "I beholder svarbanken uden månedlig betaling. Ønsker I hjælp, vælger I én pakke. Buyer Ready dækker både vedligeholdelse og spørgeskemaer til én månedspris.",
+    "coverTitle": "Rettelser i 30 dage",
+    "cover": "I 30 dage efter levering retter vi vores egne faktuelle fejl og forkerte henvisninger ud fra de kilder, der var tilgængelige ved levering. Det er gratis, også uden abonnement, og tæller ikke med i jeres månedlige kvote.",
+    "extra": "Vi aftaler omfang og pris skriftligt, før vi går i gang med nye undersøgelser, ændrede krav eller ekstraarbejde. Vi kan ikke garantere kundens godkendelse eller certificering."
   },
   "sv": {
     "nav": "Säkerhetsformulär",
@@ -505,23 +538,29 @@ export const grcCopy = {
     "plansLead": "Här begär ni en offert utan att betala. Vi bekräftar omfattning och pris skriftligen innan arbetet börjar.",
     "names": [
       "Första granskningen",
-      "Underhåll",
+      "Keep Current",
+      "Buyer Ready",
       "Utökat underhåll"
     ],
     "limits": [
       "Upp till 20 frågor · förskottsbetalning",
-      "Efter avslutad sprint · högst 50 frågor per månad",
-      "Efter avslutad sprint · högst 100 frågor per månad"
+      "Upp till 5 uppdaterade svar · inga nya formulär",
+      "Totalt upp till 50 frågor i högst 2 formulär per månad",
+      "Totalt upp till 100 frågor i högst 4 formulär per månad"
     ],
     "features": [
       [
         "Ett frågeformulär från en kund",
         "Källhänvisningar och en lista över öppna frågor",
-        "Vi drar av hela beloppet från startkostnaden om ni går vidare."
+        "Går ni vidare med en Evidence Sprint drar vi av hela beloppet från startkostnaden en gång."
       ],
       [
-        "Vi uppdaterar godkända svar för högst två formulär per månad.",
-        "Månatlig kontroll av underlaget och en genomgång på 30 minuter"
+        "Skicka en samling godkända källor varje månad. Vi uppdaterar upp till 5 befintliga svar och deras källhänvisningar."
+      ],
+      [
+        "Vi matchar frågorna med godkända svar, granskar källorna och visar var det saknas underlag. Ni godkänner de slutliga svaren.",
+        "Priset omfattar upp till 5 uppdaterade svar, en ändringslogg och ett möte på upp till 30 minuter för att gå igenom svaren.",
+        "Vårt mål är att ge ett första svar inom en arbetsdag."
       ],
       [
         "Vi uppdaterar godkända svar för högst fyra formulär per månad och kontrollerar underlaget.",
@@ -531,7 +570,7 @@ export const grcCopy = {
     "once": "engångsavgift",
     "month": "per månad",
     "cta": "Begär offert",
-    "terms": "Priserna gäller en organisation. Eventuella skatter och tilläggsarbeten specificeras separat i offerten. Anpassade integrationer och certifiering ingår inte i paketen.",
+    "terms": "Priserna gäller en organisation. Eventuella skatter specificeras separat i offerten. Anpassade integrationer och certifiering ingår inte i paketen.",
     "faq": "Innan ni börjar",
     "qa": [
       [
@@ -544,7 +583,7 @@ export const grcCopy = {
       ],
       [
         "Hur kommer vi i gång?",
-        "Välj ett paket och ange hur många frågor ni har och när ni behöver svaren. Bifoga inga konfidentiella filer i formuläret. Vi kommer överens om hur dokumenten ska hanteras innan några filer överförs."
+        "Välj ett paket. Ange hur många svar ni vill uppdatera eller hur många frågor ni behöver besvara och när ni behöver resultatet. Bifoga inga konfidentiella filer i formuläret. Vi kommer överens om hur dokumenten ska hanteras innan några filer överförs."
       ]
     ],
     "contact": "Diskutera granskningen med oss",
@@ -555,10 +594,15 @@ export const grcCopy = {
     "setup": "Under en Evidence Sprint tar vi fram svar med källor som ni får godkänna. I januari 2027 kan två leverantörer delta i piloten för 2 450 € var mot att de ger ärlig återkoppling. För piloten betalar ni 50 % i förskott. Ordinarie pris är 3 900 €.",
     "setupLink": "Se priser för Evidence Sprint",
     "conditions": [
-      "Ni betalar 149 € i förskott för upp till 20 frågor i ett formulär. Vi drar av hela beloppet från startkostnaden om ni går vidare med en Evidence Sprint.",
-      "Vi håller de svar ni godkände under sprinten aktuella. Uppstarten debiteras separat."
+      "Ni betalar 149 € i förskott för upp till 20 frågor i ett formulär. Går ni vidare med en Evidence Sprint drar vi av hela beloppet från startkostnaden en gång.",
+      "Paketet är valfritt efter en Evidence Sprint. Startkostnaden tillkommer separat. Ni betalar bara för ett månadspaket."
     ],
     "quoteNote": "Det här är en offertförfrågan. Ni betalar inget här.",
-    "choice": "Välj tjänst"
+    "choice": "Välj tjänst",
+    "followTitle": "Efter sprinten",
+    "follow": "Ni behåller svarsbanken utan månadsavgift. Vill ni ha fortsatt hjälp väljer ni ett paket. I Buyer Ready ingår både underhåll och frågeformulär i samma månadspris.",
+    "coverTitle": "Rättelser i 30 dagar",
+    "cover": "I 30 dagar efter leverans rättar vi våra egna sakfel och felaktiga hänvisningar utifrån de källor som fanns vid leveransen. Det är kostnadsfritt även utan abonnemang och påverkar inte er månadskvot.",
+    "extra": "Vi avtalar skriftligen om omfattning och pris innan vi påbörjar nya utredningar, hanterar ändrade krav eller utför extraarbete. Vi kan inte garantera kundens godkännande eller certifiering."
   }
 };

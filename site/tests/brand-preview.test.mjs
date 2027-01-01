@@ -476,13 +476,26 @@ test('the evidence sprint keeps language choices, pricing, proof and call reques
     const links = elements(single('.sprint-lang')).filter(el => el.tagName === 'a');
     assert.deepEqual(links.map(link => link.properties.href).sort(), sprintPaths, route + ' language choices');
     const prices = elements(single('.prices')).filter(el => el.tagName === 'details');
-    assert.equal(prices.length, 4, route + ' four price disclosures');
+    assert.equal(prices.length, 3, route + ' review, pilot and standard setup');
     const amounts = node => content(node).replace(/[.,\s€]/g,'');
     assert.ok(amounts(single('.offer')).includes('149'), route + ' initial review first');
     assert.equal(single('.pricing').properties.id, 'pricing', route + ' setup link target');
-    for (const [i, n] of [149,2450,3900,295].entries()) {
+    for (const [i, n] of [149,2450,3900].entries()) {
       const summary = prices[i].children.find(el => el.tagName === 'summary');
       assert.ok(amounts(summary).includes(String(n)), route + ' fee ' + n);
+    }
+    const support = elements(single('.support-plans'));
+    assert.equal(support.filter(el=>el.tagName === 'article').length, 2, route + ' two monthly choices');
+    assert.ok(!support.some(el=>el.properties.hidden || el.tagName === 'details'), route + ' compare without interaction');
+    assert.match(content(single('.corrections')), /30/, route + ' correction period');
+    for (const [code,name,fee,limits] of [['keep','Keep Current',149,[5]],['monthly','Buyer Ready',295,[50,2,5,30]]]) {
+      const plan = support.find(el=>el.properties.dataPlan === code);
+      assert.ok(plan && content(plan).includes(name), route + ' ' + name);
+      assert.ok(amounts(elements(plan).find(el=>el.tagName === 'h3')).includes(String(fee)),route + ' fee ' + code);
+      const features = elements(plan).filter(el=>['p','li'].includes(el.tagName)).map(content).join(' ');
+      for (const n of limits) assert.ok(features.match(/\d+/g).includes(String(n)),route + ' ' + code + ' limit ' + n);
+      assert.equal(elements(plan).find(el=>el.tagName === 'a').properties.href,
+        routeFor(lang,'governance-quote')+'?plan='+code+'#request', route + ' quote ' + code);
     }
     assert.match(content(prices[1]),/50\s*%/,route + ' pilot deposit');
     assert.ok(amounts(prices[1]).includes('1225'),route + ' deposit amount');
@@ -1079,11 +1092,12 @@ test('GRC review offers localized, quote-only plans and keeps the example local'
     const setup = routeFor(lang,'evidence-sprint')+'#pricing';
     assert.ok(hrefs(contents).includes(setup) && hrefs(form).includes(setup),lang + ' setup pricing');
     assert.ok(form.includes('id="grc-terms" hidden'));
-    assert.equal((form.match(/data-condition="[^"]+"/g)||[]).length,3,lang + ' all selections explain payment or eligibility');
+    assert.equal((form.match(/data-condition="[^"]+"/g)||[]).length,4,lang + ' all selections explain payment or eligibility');
     assert.ok(contents.indexOf('?plan=single') < contents.indexOf('class="gr-setup"') &&
-      contents.indexOf('class="gr-setup"') < contents.indexOf('?plan=monthly'),lang + ' disclose setup before maintenance');
+      contents.indexOf('class="gr-setup"') < contents.indexOf('?plan=keep') &&
+      contents.indexOf('?plan=keep') < contents.indexOf('?plan=monthly'),lang + ' disclose setup before maintenance');
     assert.ok(form.includes('<select name="interest" disabled>'));
-    for (const [code,price] of [['single',149],['monthly',295],['team',595]]) {
+    for (const [code,price] of [['single',149],['keep',149],['monthly',295],['team',595]]) {
       assert.ok(contents.includes('<bdi>€'+price+'</bdi>'));
       assert.ok(hrefs(contents).includes(quote+'?plan='+code+'#request'));
       assert.ok(form.includes('value="GRC / '+code+' / EUR '+price+'"'));
@@ -1107,9 +1121,17 @@ test('shared motion is opt-in and the compact review keeps prices and links in H
       }
     }
     const html = main(await readFile(publicFile(service),'utf8'));
-    const plans = [...html.matchAll(/<details name="gr-plans">\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)];
-    assert.equal(plans.length,3,lang);
-    for (const [,summary,content] of plans) {
+    const plans = [...html.matchAll(/<details data-plan="(\w+)"( open)?>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)];
+    assert.deepEqual(plans.map(plan=>plan[1]), ['single','keep','monthly','team'],lang);
+    assert.match(html, /class="gr-setup gr-corrections">[\s\S]+?30/,lang+' correction cover');
+    for (const [,code,open,summary,content] of plans) {
+      if (code==='keep' || code==='monthly') assert.ok(open,lang+' monthly comparison visible by default');
+      if (code==='keep') assert.match(summary,/Keep Current[\s\S]+?5[\s\S]+?€149/,lang);
+      if (code==='monthly') {
+        assert.match(summary,/Buyer Ready[\s\S]+?50[\s\S]+?2[\s\S]+?€295/,lang);
+        assert.match(content,/5[\s\S]+?30/,lang+' includes updates and a review');
+      }
+      if (code==='team') assert.match(summary,/100[\s\S]+?4[\s\S]+?€595/,lang);
       assert.match(summary,/class="gr-limit"/);
       assert.match(summary,/<bdi>€\d+<\/bdi>/);
       assert.equal(hrefs(content).filter(url=>url.includes('governance-quote/?plan=')).length,1);

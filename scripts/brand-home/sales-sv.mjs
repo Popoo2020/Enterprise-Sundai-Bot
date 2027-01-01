@@ -55,6 +55,17 @@ export default {
   bonus: 'Vi går igenom tvåstegsinloggning, skydd mot förfalskad e-post (SPF och DKIM) och enkla regler för hur ni använder AI.',
   guarantee: 'Startgaranti för Starter',
   terms: 'När vi har kommit överens om omfattningen och fått rätt behörigheter är ni igång inom 7 arbetsdagar. Annars bjuder vi på första månadens underhåll. Vi finjusterar arbetsflödet i 14 dagar efter start.',
+  warranty: '30 dagars garanti efter varje rättelse',
+  cover: 'Garantin gäller i 30 kalenderdagar från leveransen av varje rättelse. Om samma fel återkommer av samma orsak inom det avtalade uppdraget åtgärdar vi felet, upprepar det avtalade testet och visar er resultatet utan extra kostnad.',
+  allowance: 'Garantin gäller även utan abonnemang. Rättelser som omfattas av garantin räknas inte av från er månadskvot.',
+  changes: 'Vi bedömer ändringar i krav, externa system eller data separat. Innan vi påbörjar arbete som kostar extra kommer vi skriftligen överens med er om omfattning och pris.',
+  careItems: [
+    'Varje månad testar vi ett överenskommet scenario och jämför resultatet med det förväntade utfallet.',
+    'Vi granskar tillgängliga felloggar och kontrollerar de anslutningar ni har godkänt.',
+    'Ni får en kort sammanfattning av resultaten.',
+    'Vi ägnar upp till 30 minuter åt en mindre rättelse eller justering i det befintliga arbetsflödet.'
+  ],
+  response: 'Vårt mål är att ge ett första svar inom två arbetsdagar. Tjänsten omfattar varken jour dygnet runt eller en garanti för när felet är löst.',
   estimate: 'Vad är tiden värd?',
   explain: 'Räkna med tiden för granskning och rättelser när ni uppskattar hur många minuter ni sparar. Ange era egna siffror för en vanlig månad.',
   inputs: ['Ärenden per månad', 'Sparade minuter per ärende', 'Personalkostnad per timme (€)', 'Verktyg per månad (€)', 'Ta med underhåll för Starter (195 €/månad)'],

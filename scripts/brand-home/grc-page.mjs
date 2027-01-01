@@ -65,7 +65,9 @@ ${artwork}</div></section>
 <section class="gr-plans-band" id="plans" aria-labelledby="gr-pricing">
 <div class="gr-wrap gr-pad">
 <div class="gr-heading"><h2 id="gr-pricing">${c.plans}</h2><p>${c.plansLead}</p></div>
-<div class="gr-plans">${grPlansHtml(c,base)}</div><p class="gr-privacy">${c.terms}</p></div></section>
+<div class="gr-plans">${grPlansHtml(c,base)}</div>
+<div class="gr-setup gr-corrections"><h3>${c.coverTitle}</h3><div><p>${c.cover}</p><p>${c.extra}</p><p class="gr-privacy">${c.terms}</p></div></div>
+</div></section>
 <div class="gr-wrap gr-more gr-pad">
 <section class="gr-scope">
 <h2>${c.services}</h2>
@@ -78,7 +80,7 @@ ${c.qa.map(([q,a])=>`<details name="gr-answers"><summary>${q}${plus}</summary><p
 }
 function grPlansHtml(c,base) {
   return grcPlans.map(([code,price],i)=>`<article>
-  <details name="gr-plans">
+  <details data-plan="${code}"${code==='keep'||code==='monthly'?' open':''}>
     <summary><span class="gr-name">${c.names[i]}</span><span class="gr-limit">${c.limits[i]}</span>
       <span class="gr-price"><bdi>€${price}</bdi> <span>${i?c.month:c.once}</span></span>${plus}
     </summary>
@@ -90,5 +92,6 @@ function grPlansHtml(c,base) {
   ${i===0 ? `<article class="gr-setup">
     <h3>${c.setupTitle}</h3>
     <div><p>${c.setup}</p><a class="gr-link" href="${base}evidence-sprint/#pricing">${c.setupLink}</a></div>
-  </article>` : ''}`).join('');
+  </article>
+  <div class="gr-setup gr-follow"><h3>${c.followTitle}</h3><p>${c.follow}</p></div>` : ''}`).join('');
 }

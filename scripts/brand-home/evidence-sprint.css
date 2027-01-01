@@ -10,7 +10,6 @@
 .sprint .fr-title{font-size:clamp(2rem,4.1vw,4.6rem);letter-spacing:-.045em;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
 .sprint .fr-title:lang(he){letter-spacing:-.015em;line-height:1.12}
 .sprint .offer>div{text-wrap:pretty}
-.sprint .prices small{display:block;text-align:end;font-size:.875rem;letter-spacing:normal;font-weight:400}
 .sprint .separate-review{font-size:1rem;line-height:1.45;margin:20px 0;padding-inline-start:14px;border-inline-start:2px solid #464650}
 .sprint .separate-review strong{display:block;color:#d1d2da}
 .sprint:dir(rtl) .pricing .fr-principle{text-align:right;border-inline:0;border-right:2px solid #7e9cff;padding-inline:0 .7rem}
@@ -35,6 +34,20 @@
 .sprint .pricing{row-gap:0;align-content:start;grid-template-rows:auto 1fr}
 .sprint .pricing .fr-action{place-self:start}
 .sprint .prices{grid-column:2;grid-row:1/3}
+.sprint .after-setup{grid-template-rows:auto 1fr;row-gap:16px;align-items:start}
+.sprint .support-plans{grid-column:2;grid-row:1/3}
+.sprint .support-plans article+article{border-top:1px solid #464650;margin-top:16px;padding-top:22px}
+.sprint .support-plans h3{display:flex;gap:6px 14px;justify-content:space-between;flex-wrap:wrap;align-items:baseline;margin-bottom:10px;color:white}
+.sprint .support-plans h3 span{color:var(--mint);white-space:nowrap}
+.sprint .support-plans small{font-weight:400}
+.sprint .support-plans p{color:var(--brand-light);font-weight:550;margin:0}
+.sprint .support-plans ul{padding-inline-start:1.12em;margin:10px 0 4px}
+.sprint .support-plans li+li{margin-top:6px}
+.sprint .support-plans li::marker{color:var(--mint)}
+.sprint .support-plans a{display:inline-flex;align-items:center;min-height:44px;font-weight:550}
+.sprint .corrections{font-size:1rem;padding-inline-start:16px;border-inline-start:2px solid var(--mint)}
+.sprint .corrections h3{margin:0;color:white;font-size:1.125rem}
+.sprint .corrections p{margin:8px 0 0}
 .sprint dl,.sprint dd{margin:0}
 .sprint dt,.sprint summary{font-size:1.25rem}
 .sprint dd{margin-top:8px}
@@ -213,6 +226,8 @@ html:has(body.sprint){scroll-padding-top:0;-webkit-text-size-adjust:100%;text-si
   .sprint .pricing h2+p{margin:0}
   .sprint .pricing .separate-review{order:1;margin:4px 0}
   .sprint .prices{grid-column:1;grid-row:auto}
+  .sprint .after-setup .support-plans{grid-area:auto}
+  .sprint .support-plans h3{font-size:1.2rem}
   .sprint main details+details{padding-top:6px;margin-top:6px}
   .sprint main details summary{min-height:48px;gap:12px;font-size:1.0625rem;line-height:1.35}
   .sprint main details p{margin:4px 0 14px}

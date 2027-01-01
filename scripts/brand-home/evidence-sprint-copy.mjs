@@ -51,14 +51,12 @@ export const sprintCopy = {
     ],
     pricingTag: "NIS2 Supplier Evidence Sprint",
     pricingTitle: "Start with one questionnaire",
-    pricingIntro: "Pay €149 upfront for the first review. If you go ahead, we deduct the full fee from the setup price. Monthly maintenance is optional and starts only after the sprint.",
+    pricingIntro: "Pay €149 upfront to check up to 20 questions. If you go ahead with the sprint, we deduct the full €149 once from the setup fee.",
     prices: [
       ["First review · prepaid", "We check up to 20 questions from one questionnaire against your documents. You see which answers have support and which need more evidence."],
       ["Setup · January pilot", "Two suppliers can book the full 14-day sprint in January 2027 in exchange for honest feedback. A 50% deposit (€1,225) is due before we start. No public endorsement required."],
-      ["Setup · standard price", "The same 14-day sprint at the regular price. We build your reusable answer pack, link each answer to its source where available and flag gaps for review."],
-      ["Monthly maintenance after setup", "Once the sprint is complete, we keep the approved answers and references up to date. This covers only maintenance of the existing pack."]
+      ["Setup · standard price", "The same 14-day sprint at the regular price. We build your reusable answer pack, link each answer to its source where available and flag gaps for review."]
     ],
-    month: "/month",
     separate: "Separate assessment",
     other: "The Readiness Review assesses your AI controls. It does not include an answer pack.",
     faqTitle: "What can you send the buyer?",
@@ -139,14 +137,12 @@ export const sprintCopy = {
     ],
     pricingTag: "NIS2 Supplier Evidence Sprint",
     pricingTitle: "Börja med ett formulär",
-    pricingIntro: "Ni betalar 149 € i förskott. Om ni går vidare drar vi av hela beloppet från priset för att bygga svarsbanken. Löpande underhåll är frivilligt och kan börja först efter sprinten.",
+    pricingIntro: "Ni betalar 149 € i förskott för en granskning av upp till 20 frågor. Om ni går vidare med sprinten drar vi av hela beloppet från startkostnaden en gång.",
     prices: [
       ["Första granskningen · förskott", "Vi granskar upp till 20 frågor i ett formulär mot era dokument. Ni ser vilka svar som har stöd och var det behövs mer underlag."],
       ["Svarsbank · pilot i januari", "I januari 2027 kan två leverantörer boka hela sprinten på 14 dagar mot att de ger ärlig återkoppling. Ni betalar 50 % (1 225 €) i förskott. Ni behöver inte lämna ett offentligt omdöme."],
-      ["Svarsbank · ordinarie pris", "Samma sprint på 14 dagar till ordinarie pris. Vi bygger er svarsbank, anger källor och lyfter fram de frågor där underlag saknas."],
-      ["Underhåll efter sprinten", "När sprinten är klar kan vi hålla era godkända svar och källhänvisningar aktuella. Månadspriset gäller bara underhåll av den befintliga svarsbanken."]
+      ["Svarsbank · ordinarie pris", "Samma sprint på 14 dagar till ordinarie pris. Vi bygger er svarsbank, anger källor och lyfter fram de frågor där underlag saknas."]
     ],
-    month: "/månad",
     separate: "Separat bedömning",
     other: "I en Readiness Review bedömer vi era AI-kontroller. Ingen svarsbank ingår.",
     faqTitle: "Vad kan ni skicka till kunden?",
@@ -227,14 +223,12 @@ export const sprintCopy = {
     ],
     pricingTag: "NIS2 Supplier Evidence Sprint",
     pricingTitle: "Start med ét spørgeskema",
-    pricingIntro: "I betaler 149 € på forhånd. Går I videre, trækker vi hele beløbet fra opstartsprisen. Månedlig vedligeholdelse er valgfri og kan først begynde efter forløbet.",
+    pricingIntro: "I betaler 149 € på forhånd for en gennemgang af op til 20 spørgsmål. Går I videre med forløbet, trækker vi hele beløbet fra oprettelsesprisen én gang.",
     prices: [
       ["Første gennemgang · forudbetalt", "Vi gennemgår op til 20 spørgsmål fra ét skema og sammenholder dem med jeres dokumenter. I ser, hvilke svar I kan dokumentere, og hvor der mangler belæg."],
       ["Opstart · pilot i januar", "I januar 2027 kan to leverandører få hele forløbet på 14 dage mod at give ærlig feedback. I betaler 50 % (1.225 €) inden opstart. Vi kræver ingen offentlig anbefaling."],
-      ["Opstart · normalpris", "Samme forløb på 14 dage til normalpris. Vi samler svarene, henviser til kilder og viser, hvor der mangler dokumentation."],
-      ["Vedligeholdelse efter opstart", "Når forløbet er afsluttet, kan vi holde jeres godkendte svar og kildehenvisninger ajour. Månedsprisen dækker kun vedligeholdelse af de eksisterende svar."]
+      ["Opstart · normalpris", "Samme forløb på 14 dage til normalpris. Vi samler svarene, henviser til kilder og viser, hvor der mangler dokumentation."]
     ],
-    month: "/md.",
     separate: "Særskilt vurdering",
     other: "En Readiness Review vurderer jeres AI-kontroller. Den omfatter ikke et sæt svar til kunderne.",
     faqTitle: "Hvad kan I sende til kunden?",
@@ -315,14 +309,12 @@ export const sprintCopy = {
     ],
     pricingTag: "NIS2 Supplier Evidence Sprint",
     pricingTitle: "מתחילים בשאלון אחד",
-    pricingIntro: "על הבדיקה הראשונה משלמים 149 אירו מראש. אם תמשיכו להקמה, נקזז את מלוא הסכום ממחירה. רק אחרי השלמת ההקמה תוכלו לבחור בתחזוקה חודשית.",
+    pricingIntro: "הבדיקה הראשונה כוללת עד 20 שאלות ועולה 149 אירו בתשלום מראש. אם תמשיכו לספרינט, נקזז את מלוא הסכום פעם אחת ממחיר ההקמה.",
     prices: [
       ["בדיקה ראשונית בתשלום מראש", "נבדוק עד 20 שאלות משאלון אחד מול המסמכים שלכם. נסמן אילו תשובות מגובות באסמכתאות ואיזה מידע עדיין חסר."],
       ["הקמה במחיר פיילוט", "בינואר 2027 שני ספקים יוכלו לקבל את הספרינט המלא של 14 יום בתמורה למשוב כן. לפני תחילת העבודה משלמים מקדמה של 50% (1,225 אירו). אין צורך בהמלצה פומבית."],
-      ["הקמה במחיר רגיל", "אותו ספרינט של 14 יום במחיר הרגיל. נקים מאגר תשובות לשימוש חוזר, נקשר אותן לאסמכתאות ונציין היכן חסר תיעוד."],
-      ["תחזוקה לאחר ההקמה", "בתום הספרינט נוכל לעדכן עבורכם את התשובות שאישרתם ואת האסמכתאות שלהן. התשלום החודשי מכסה תחזוקה של המאגר הקיים בלבד."]
+      ["הקמה במחיר רגיל", "אותו ספרינט של 14 יום במחיר הרגיל. נקים מאגר תשובות לשימוש חוזר, נקשר אותן לאסמכתאות ונציין היכן חסר תיעוד."]
     ],
-    month: "לחודש",
     separate: "בדיקה נפרדת",
     other: "במסגרת Readiness Review נבחן את הבקרות שלכם על השימוש בבינה מלאכותית. הבדיקה אינה כוללת הקמת מאגר תשובות.",
     faqTitle: "מה אפשר לשלוח ללקוח?",

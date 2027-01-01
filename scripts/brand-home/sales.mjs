@@ -64,15 +64,23 @@ function scenarios(t){
 }
 function packages(t){
   const plans = [['Starter','€995','€195'],['Growth','€2,190','€345'],['Enterprise','€4,500','€650']];
+  const from = t.from + (t.from.endsWith('־') ? '' : ' ');
   return `<section class="sk-section sk-wrap" id="plans" aria-labelledby="sk-pack"><h2 id="sk-pack">${t.plans}</h2>
     <div class="sk-plans">${plans.map(([name,price,care],i)=>{
-      const prefix = i===2 ? t.from+(t.from.endsWith('־')?'':' ') : '';
+      const prefix = i===2 ? from : '';
       return `<article><h3 lang="en">${name}</h3><p>${t.tier[i]}</p>
       <div class="sk-cost">${prefix}<bdi dir="ltr">${price}</bdi><small>${t.setup}</small></div>
       <p class="sk-month">${t.care} · ${prefix}<bdi dir="ltr">${care}</bdi>${i<2?' ('+t.optional+')':''}</p>
       <ul>${t.features[i].map(s=>`<li>${check}${s}</li>`).join('')}</ul></article>`;
     }).join('')}</div>
     <div class="sk-guarantee"><div><h3>${t.guarantee}</h3><p>${t.terms}</p></div><div><p>${t.bonus}</p>${handout('Client',t.pdf)}</div></div>
+    <div class="sk-guarantee sk-aftercare" id="aftercare">
+      <div><h3>${t.warranty}</h3><p>${t.cover}</p><p><strong>${t.allowance}</strong></p><p>${t.changes}</p></div>
+      <div><h3>${t.care} · <span>${from}<bdi dir="ltr">${plans[0][2]}</bdi></span></h3>
+        <ul>${t.careItems.map(item=>`<li>${check}${item}</li>`).join('')}</ul>
+        <p>${t.response}</p>
+      </div>
+    </div>
   </section>`;
 }
 function calculator(t){
@@ -132,7 +140,7 @@ export function renderSales(lang,partner=false){
   <main id="main"><section class="sk-hero"><div class="sk-wrap">
     <div class="sk-intro"><p class="sk-label">${name}</p><h1>${title[0]} <span>${title[1]}</span></h1>
     <p class="sk-lead">${lead}</p><p class="sk-start">${partner?t.partnersFor:t.start}</p>
-    <div class="sk-actions">${action}<a class="sk-line" href="${partner?'#tracks':'#plans'}">${partner?t.compare:t.fees}</a></div></div>
+    <div class="sk-actions">${action}<a class="sk-line" href="${partner?'#tracks':'#plans'}">${partner?t.compare:t.fees}</a>${partner?'':`<a class="sk-line" href="#aftercare">${t.warranty}</a>`}</div></div>
     ${partner?receipt(t):ticket(t)}</div></section>
     ${partner?partnerSections(t,lang):renderArrivalDemo(lang)+scenarios(t)+chat(t,lang,url)+packages(t)+calculator(t)+security(t,lang)}
     ${renderFounderProof(lang,partner)}
