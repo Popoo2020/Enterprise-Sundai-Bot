@@ -93,8 +93,8 @@ async function probe() {
       cards.forEach((card, index) => {
         const link = card.querySelector('a');
         const destination = index ? link.hash === '#schools' && get('#schools') :
-          link.pathname === {en:'/case-studies/ariels-pizza/', he:'/he/case-studies/ariels-pizza/', sv:'/sv/fallstudier/ariels-pizza/', da:'/da/cases/ariels-pizza/'}[lang];
-        check(destination && link.getBoundingClientRect().height >= 44, 'localised results card link');
+          link.pathname === '/evidence-sprint/' && link.hash === '#call' && link.hreflang === 'en';
+        check(destination && link.getBoundingClientRect().height >= 44, 'sprint call or local school link');
         const compact = width <= 800;
         const detail = card.querySelector('.result-detail');
         const summary = detail.querySelector('summary');
