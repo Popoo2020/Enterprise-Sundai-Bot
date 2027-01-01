@@ -96,8 +96,14 @@ ${switches('step', c.planTag, c.plan.map((_,i)=>days(i)))}
 <p class="separate-review"><strong>${esc(c.separate)} · ${price(1950)}</strong> ${esc(c.other)}</p></div>
 <div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}${i===3?`<small>${esc(c.month)}</small>`:''}</b></summary><p>${esc(text)}</p></details>`).join('')}</div>
 ${cta('pricing')}</section>
-<section class="split faq"><div><h2>${esc(c.faqTitle)}</h2>${troll('bot')}</div>
-<div>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
+<section class="split faq" id="faq"><h2>${esc(c.faqTitle)}</h2>
+<div class="faq-list">${c.faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+<div class="faq-services"><p>${esc(c.more)}</p>
+<div class="courses"><h3>${esc(c.courseTitle)}</h3>
+<ul lang="en" dir="ltr">
+<li>ISO/IEC 27001:2022 Lead Implementer · Udemy</li>
+<li><a href="https://coursera.org/verify/EJRZ6JYOOE6U" hreflang="en">AI System Impact Assessment Guidance</a> · BSI</li>
+</ul><small>${esc(c.coverage)}</small>${troll('bot')}</div></div></section>
 <section class="split" id="call" tabindex="-1"><div><p class="fr-principle">${esc(c.callTag)}</p><h2>${esc(c.callTitle)}</h2><p>${esc(c.callIntro)}</p></div>
 <form data-upgrade-form data-kind="booking" data-booking-minutes="10" data-lang="${lang}" action="/api/contact" method="post" data-accepted-copy="${esc(c.accepted)}" data-invalid-copy="${esc(c.invalid)}">
 <label>${c.name}<input required name="name" minlength="2" maxlength="100" autocomplete="name" dir="auto"></label>

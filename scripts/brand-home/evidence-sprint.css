@@ -319,3 +319,24 @@ html:has(body.sprint){scroll-padding-top:0;-webkit-text-size-adjust:100%;text-si
   .sprint .pitch .fr-title{font-size:clamp(1.5rem,3.7vw,2.05rem)}
   .sprint .pitch .fr-principle,.sprint .pitch .offer{margin:3px 0}
 }
+
+.sprint .faq{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;row-gap:20px}
+.sprint .faq-list{grid-area:1/2/3/3}
+.sprint .faq-services>p{margin:0;text-wrap:pretty}
+.sprint .courses{padding-inline-start:16px;border-inline-start:2px solid var(--brand-light);margin-top:30px}
+.sprint .courses h3{margin:0 0 12px;font-size:1.125rem;color:white}
+.sprint .courses ul{margin:0 0 8px;padding:0;list-style:none;font-size:1rem;text-align:inherit}
+.sprint:dir(rtl) .courses ul{text-align:right}
+.sprint .courses li+li{margin-top:6px}
+.sprint .courses li{line-height:1.45;text-wrap:pretty}
+.sprint .courses .guide{width:112px;margin:16px 0 0}
+.sprint .courses small{display:block}
+.sprint .faq details p,.sprint #call p{text-wrap:pretty}
+@media(max-width:760px){
+  .sprint .faq{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;row-gap:16px}
+  .sprint .faq-list{grid-area:auto}
+  .sprint .faq-services{border-top:1px solid #464650;padding-top:20px}
+  .sprint .courses{margin-top:18px;padding-inline-start:12px}
+  .sprint .courses h3{font-size:1rem;margin-bottom:8px}
+  .sprint .courses ul{font-size:.9375rem}
+}
