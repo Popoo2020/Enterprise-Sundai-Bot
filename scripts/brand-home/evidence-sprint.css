@@ -59,9 +59,7 @@
 .sprint aside{position:relative}
 .sprint aside .guide,.sprint .offer .guide{display:none}
 @media(min-width:1051px){
-  .sprint aside .guide{display:block;position:absolute;inset-inline-end:calc(clamp(92px,8.6vw,130px)*-.31);top:0;transform:translateY(-51%) scaleX(-1);width:clamp(92px,8.6vw,130px);height:auto;aspect-ratio:350/414}
-  .sprint:dir(rtl) aside .guide{transform:translateY(-51%)}
-  .sprint .source{padding-inline-end:54px}
+  .sprint aside .guide{display:block;position:absolute;left:calc(clamp(92px,8.6vw,130px)*-.31);top:0;transform:translateY(-51%);width:clamp(92px,8.6vw,130px);height:auto;aspect-ratio:350/414}
 }
 .sprint #sprint-locales{display:flex;align-items:center;gap:4px}
 .sprint .sprint-lang a[hreflang]{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 7px;font-size:.9375rem;font-weight:600;text-decoration:none;color:#d1d2da;border-bottom:2px solid transparent}
@@ -79,7 +77,7 @@
 .sprint .split>*,.sprint .plan-head>*{min-width:0}
 .sprint .guide{display:block;object-fit:contain;object-position:bottom;width:clamp(124px,12vw,180px);height:auto;aspect-ratio:1}
 .sprint .demo .guide,.sprint .faq .guide{margin:24px auto 0}
-.sprint:dir(ltr) .demo .guide,.sprint:dir(rtl) .phase .guide{transform:scaleX(-1)}
+
 .sprint .demo{align-items:center}
 .sprint .sample h3{font-size:1rem;margin-bottom:18px}
 .sprint .sample dt{font-size:1.05rem;color:var(--brand-light)}
@@ -169,7 +167,7 @@ html:has(body.sprint){scroll-padding-top:0;-webkit-text-size-adjust:100%;text-si
   .sprint .source>span::after,.sprint .pilot::before{content:none}
   .sprint .offer::after{content:"";position:absolute;inset-inline-end:0;inset-block:0;z-index:-1;width:40%;background:radial-gradient(circle,#424448 1.45px,transparent 1.7px) center/13px 13px;mask-image:radial-gradient(ellipse at 65% 80%,black 0%,transparent 76%)}
   .sprint .offer .guide{display:block;width:clamp(78px,23vw,110px);margin-inline-end:6px}
-  .sprint:dir(rtl) .offer .guide,.sprint:dir(rtl) .offer::after{transform:scaleX(-1)}
+  .sprint:dir(rtl) .offer::after{transform:scaleX(-1)}
   .sprint .fr-action{width:100%;font-size:1rem;min-height:52px;padding-inline:10px}
   .sprint .fr-action:hover{transform:none}
   .sprint aside{padding:12px 18px 18px}
@@ -290,7 +288,7 @@ html:has(body.sprint){scroll-padding-top:0;-webkit-text-size-adjust:100%;text-si
   .sprint blockquote{font-size:1rem;line-height:1.35}
 }
 @media(max-width:549px) and (max-height:610px){
-  .sprint .fr-landing{padding-top:12px;gap:12px}
+  .sprint .fr-landing{padding-top:10px;gap:10px}
   .sprint .fr-title{font-size:clamp(2rem,10vw,2.5rem)}
   .sprint .lead{font-size:1rem;line-height:1.35}
   .sprint .offer{display:block;margin-top:10px}
