@@ -29,7 +29,7 @@ const copy = {
       tag: "אבטחת מידע לספקים · 14 יום",
       heading: "מענה לשאלוני אבטחה של לקוחות",
       body: "נעבור יחד על שאלון אבטחה שקיבלתם מלקוח. לכל תשובה שננסח נצרף אסמכתה או נציין מה חסר. הצוות שלכם יחליט אילו תשובות לאשר ולשמור לשימוש חוזר.",
-      link: "לתיאום שיחה של 10 דקות (באנגלית)"
+      link: "לתיאום שיחה של 10 דקות"
     },
     education: {
       compactHeading: "דף פעילות שאפשר להעביר שוב בכיתה",
@@ -50,7 +50,7 @@ const copy = {
       tag: "Leverantörssäkerhet · 14 dagar",
       heading: "Svar på kundernas säkerhetsfrågor",
       body: "Vi går igenom ett säkerhetsformulär från en kund tillsammans med er. För varje svar anger vi en källa eller vad som saknas. Ni avgör vilka svar ni vill godkänna och återanvända.",
-      link: "Be om ett samtal på 10 minuter (på engelska)"
+      link: "Be om ett samtal på 10 minuter"
     },
     education: {
       compactHeading: "Ett arbetsblad att använda igen",
@@ -71,7 +71,7 @@ const copy = {
       tag: "Leverandørsikkerhed · 14 dage",
       heading: "Svar på kundernes sikkerhedsspørgsmål",
       body: "Vi gennemgår et sikkerhedsspørgeskema fra en kunde sammen med jer. For hvert svar henviser vi til en kilde eller angiver, hvad der mangler. I afgør, hvilke svar I vil godkende og genbruge.",
-      link: "Bed om en samtale på 10 minutter (på engelsk)"
+      link: "Bed om en samtale på 10 minutter"
     },
     education: {
       compactHeading: "Et arbejdsark til flere lektioner",
@@ -98,12 +98,12 @@ function card(name, item, target, language) {
   </article>`;
 }
 
-export function resultsSection(locale) {
+export function resultsSection(locale, base) {
   const c = copy[locale];
   return `<section class="home-results" id="results" aria-labelledby="results-title">
     <header class="biz-services-head"><h2 id="results-title">${c.title}</h2></header>
     <div class="biz-groups">
-      ${card('NIS2 Supplier Evidence Sprint', c.sprint, '/evidence-sprint/#call', 'en')}
+      ${card('NIS2 Supplier Evidence Sprint', c.sprint, base + 'evidence-sprint/#call', locale)}
       ${card('TechBuddy', c.education, '#schools')}
     </div>
   </section>`;

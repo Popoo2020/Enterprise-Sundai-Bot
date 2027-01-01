@@ -38,7 +38,7 @@ const copy = {
     title: ["האם האוטומציה בכלל משתלמת לכם?"],
     offer: "לפני שכותבים שורת קוד, אנחנו מודדים זמן שנחסך מול עלות הקמה, תחזוקה וסיכוני אבטחה (ISO, GDPR, EU AI Act).",
     design: "אם המספרים והגנת המידע לא מסתדרים לטווח ארוך, אנחנו ממליצים לא לבנות.",
-    sprintLink: "מענה לשאלוני אבטחה של לקוחות במסגרת <bdi dir='ltr'>NIS2 Supplier Evidence Sprint</bdi> (באנגלית)",
+    sprintLink: "מענה לשאלוני אבטחה של לקוחות במסגרת <bdi dir='ltr'>NIS2 Supplier Evidence Sprint</bdi>",
     background: "פרויקטים והכשרות",
     providerCall: "לבדיקת הרשאות לפני השקה",
     team: "הצוות שלנו", growth: "משרד בוטיק לאבטחת AI ובקרת עלויות",
@@ -61,7 +61,7 @@ const copy = {
     title: ["Lönar det sig ens att automatisera?"],
     offer: "Innan vi bygger något väger vi sparad tid mot kostnad, drift och regelverk (ISO, GDPR, EU AI Act).",
     design: "Om kalkylen och säkerheten inte håller på sikt säger vi ifrån.",
-    sprintLink: "Besvara kundernas säkerhetsfrågor med NIS2 Supplier Evidence Sprint (på engelska)",
+    sprintLink: "Besvara kundernas säkerhetsfrågor med NIS2 Supplier Evidence Sprint",
     background: "Projekt och utbildning",
     providerCall: "Planera en behörighetskontroll",
     team: "Vårt team", growth: "Direktkontakt med grundaren",
@@ -84,7 +84,7 @@ const copy = {
     title: ["Kan det overhovedet betale sig at automatisere?"],
     offer: "Før vi bygger noget, vejer vi sparet tid op mod opsætning, drift og compliance (ISO, GDPR, EU AI Act).",
     design: "Hvis økonomien og sikkerheden ikke holder på lang sigt, siger vi fra.",
-    sprintLink: "Besvar kundernes sikkerhedsspørgsmål med NIS2 Supplier Evidence Sprint (på engelsk)",
+    sprintLink: "Besvar kundernes sikkerhedsspørgsmål med NIS2 Supplier Evidence Sprint",
     background: "Projekter og kurser",
     providerCall: "Planlæg en adgangskontrol",
     team: "Vores team", growth: "Direkte kontakt med stifteren",
@@ -110,7 +110,7 @@ const icons = {
   'secure-ai-automation': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3zM15 15h6v6h-6zM10 6h5a3 3 0 0 1 3 3v4m-3-3 3 3 3-3M14 18H9a3 3 0 0 1-3-3v-4"/></svg>',
 };
 
-function offerHeading(c, locale) {
+function offerHeading(c, locale, base) {
   const quick = quickCalls[locale];
   return `<header class="biz-heading">
   <div class="biz-question">
@@ -118,7 +118,7 @@ function offerHeading(c, locale) {
     <h2 id="biz-title">${c.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
     <p class="biz-offer">${c.offer}</p>
     <p class="biz-offer">${c.design}</p>
-    <a href="/evidence-sprint/" hreflang="en">${c.sprintLink}</a>
+    <a href="${base}evidence-sprint/" hreflang="${locale}">${c.sprintLink}</a>
   </div>
   <div class="biz-team" id="our-team" role="group" aria-labelledby="team-title">
     <div class="biz-team-intro">
@@ -175,9 +175,9 @@ export function businessSection(locale, base, providerArt) {
         </div>
         <div class="biz-grid" role="group" aria-labelledby="services-title">${cards.join('')}</div>
         ${sampleReport(locale)}
-        ${offerHeading(c, locale)}
+        ${offerHeading(c, locale, base)}
         ${workflowExamples(locale, planner)}
-        ${resultsSection(locale)}
+        ${resultsSection(locale, base)}
       </div>
     </section>
     ${providerCollaboration(locale, c, providerArt)}

@@ -96,7 +96,7 @@ export function optimisePage(html, route, isPublic = false, languagePaths) {
     }))
   }) : '';
   const illustrated = kind === 'read' && [subsidyGuide, ...workflowGuides].find(guide => guide.slug === slug);
-  const articleLocales = illustrated || kind === 'evidence-sprint' ? ['en'] : locales;
+  const articleLocales = illustrated ? ['en'] : locales;
   const alternatives = [...articleLocales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+localizedUrl(l==='x-default'?'en':l)+'">').join('');
   let breadcrumb = '';
   if (guideCollection) {

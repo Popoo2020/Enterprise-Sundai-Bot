@@ -117,7 +117,7 @@ toggle(preference !== 'allow' && preference !== 'deny');
 // Only fixed labels leave this page. Do not send form values to analytics.
 if (document.querySelector('body.sprint')) {
   const record = (event, position) => {
-    if (preference === 'allow') analytics.trackEvent(event, {position});
+    if (preference === 'allow') analytics.trackEvent(event, {position, language:lang});
   };
   for (const link of document.querySelectorAll('a[data-call]')) {
     link.addEventListener('click', () => record('evidence_sprint_cta_click', link.dataset.call));

@@ -149,7 +149,10 @@
       return width < 300 ? 'compact' : 'flexible';
     };
     const startedAt = String(Date.now());
-    const setStatus = (key, error = false) => { status.textContent = school && key === 'invalid' ? school.invalid : t[key]; status.dataset.state = error ? 'error' : key; };
+    const setStatus = (key, error = false) => {
+      status.textContent = key === 'invalid' ? (school?.invalid || form.dataset.invalidCopy || t.invalid) : t[key];
+      status.dataset.state = error ? 'error' : key;
+    };
     const acceptedStatus = () => {
       if (school) {
         status.textContent = school.accepted;

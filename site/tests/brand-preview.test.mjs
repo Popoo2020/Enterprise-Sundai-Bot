@@ -1,5 +1,6 @@
 import { workflowGuides } from '../../scripts/brand-home/workflow-guides.mjs';
 import test from 'node:test';
+import {fromHtml} from 'hast-util-from-html';
 import {checkHomeViewports} from './home-viewport.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -383,14 +384,13 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
   const xml = await readFile(path.join(target,'sitemap-sundai.xml'),'utf8');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
   const routes = languages.flatMap(lang=>[
-    routeFor(lang),profileRoutes[lang],trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'partners'),routeFor(lang,'governance-quote'),
+    routeFor(lang),routeFor(lang,'evidence-sprint'),profileRoutes[lang],trustRoutes[lang],caseRoutes[lang],routeFor(lang,'read'),routeFor(lang,'partners'),routeFor(lang,'governance-quote'),
     routeFor(lang,'free-guides'),...legacyGuideSlugs.map(slug=>routeFor(lang,'free-guides',slug)),
     ...articleSlugs.map(slug=>routeFor(lang,'read',slug)),
     ...(lang === 'en' ? [subsidyGuide, ...workflowGuides].map(record => routeFor(lang,'read',record.slug)) : []),
     ...courseSlugs.map(slug=>routeFor(lang,'courses',slug)),
     ...[...servicePages,shopifyPilot,'security-questionnaires'].map(slug=>routeFor(lang,'services',slug))
   ]);
-  routes.push('/evidence-sprint/');
   assert.deepEqual(urls.slice().sort(),routes.map(route=>'https://sundaibot.com'+route).sort());
   assert.ok(urls.every(url=>!url.includes('intro-call')));
   for(const url of urls){
@@ -398,7 +398,7 @@ test('redesign sitemap covers all discovery pages and each page has reciprocal l
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
     assert.ok(html.includes('rel="canonical" href="'+url+'"'));
     const alternateLinks=[...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-    const englishOnly = new URL(url).pathname === '/evidence-sprint/' || [subsidyGuide, ...workflowGuides].some(record => new URL(url).pathname === routeFor('en','read',record.slug));
+    const englishOnly = [subsidyGuide, ...workflowGuides].some(record => new URL(url).pathname === routeFor('en','read',record.slug));
     assert.deepEqual(alternateLinks.map(m=>m[1]).sort(),englishOnly ? ['en','x-default'] : ['da','en','he','sv','x-default']);
     for(const [,language,other] of alternateLinks){
       assert.ok(urls.includes(other));
@@ -454,6 +454,44 @@ async function builtPublicSite() {
   return path.join(repo, 'dist/brand-public');
 }
 
+test('the evidence sprint keeps language choices, pricing, proof and call requests consistent', async () => {
+  const output = await builtPublicSite();
+  const elements = node => [node, ...(node.children || []).flatMap(elements)].filter(el => el.type === 'element');
+  const content = node => node.value ?? node.children.map(content).join('');
+  const sprintPaths = languages.map(lang => routeFor(lang, 'evidence-sprint')).sort();
+  const leads = new Set();
+  for (const lang of languages) {
+    const route = routeFor(lang, 'evidence-sprint');
+    const doc = fromHtml(await readFile(path.join(output, route, 'index.html'), 'utf8'));
+    const all = elements(doc);
+    const single = selector => {
+      const matches = all.filter(el => selector.startsWith('.') ?
+        el.properties.className?.includes(selector.slice(1)) : el.tagName === selector);
+      assert.equal(matches.length, 1, route + ' one ' + selector);
+      return matches[0];
+    };
+    assert.equal(single('html').properties.lang, lang, route);
+    assert.equal(single('html').properties.dir, lang === 'he' ? 'rtl' : 'ltr', route);
+    const links = elements(single('.sprint-lang')).filter(el => el.tagName === 'a');
+    assert.deepEqual(links.map(link => link.properties.href).sort(), sprintPaths, route + ' language choices');
+    const prices = elements(single('.prices')).filter(el => el.tagName === 'details');
+    assert.equal(prices.length, 4, route + ' four price disclosures');
+    for (const price of prices) {
+      assert.ok(price.children.some(el => el.tagName === 'summary' && content(el).trim()), route + ' named price');
+    }
+    assert.match(content(single('blockquote')), /mapped out our exact risk profile/, route + ' approved EASQ excerpt');
+    const forms = elements(single('.sprint')).filter(el => el.tagName === 'form');
+    assert.equal(forms.length, 1, route + ' one call form');
+    const {dataLang, dataBookingMinutes, action} = forms[0].properties;
+    assert.equal(dataLang, lang, route + ' form locale');
+    assert.equal(dataBookingMinutes, '10', route + ' call duration');
+    assert.equal(action, '/api/contact', route + ' form destination');
+    assert.equal(all.filter(el => el.properties.id === 'call').length, 1, route + ' call target');
+    leads.add(content(single('.lead')).trim());
+  }
+  assert.equal(leads.size, languages.length, 'each sprint has a localized introduction');
+});
+
 test('public pages use localized trust links and publish discoverable guides and agent services', async () => {
   const output = await builtPublicSite();
   await verifyFrameworkDestinations(output);
@@ -506,16 +544,17 @@ test('public pages use localized trust links and publish discoverable guides and
     assert.match(await publicPage(governance), /id="monthly-review"/, lang + ' monthly review destination');
     assert.doesNotMatch(home, /pizza|73\s*%|restaurant|restaurang|מסעדה/i, lang + ' homepage excludes the former case');
     const header = homeHtml.match(/<header\b[^>]*id="fr-top"[\s\S]*?<\/header>/)?.[0];
-    assert.equal(hrefs(header).filter(url => url === '/evidence-sprint/').length, 2, lang + ' sprint in desktop and mobile menus');
+    const sprintPath = routeFor(lang,'evidence-sprint');
+    assert.equal(hrefs(header).filter(url => url === sprintPath).length, 2, lang + ' sprint in desktop and mobile menus');
     const plannerLang = lang === 'he' ? 'en' : lang;
     const evidence = home.match(/<section\b[^>]*id="evidence"[\s\S]*?<\/section>/)?.[0];
     const resultSection = home.match(/<section\b[^>]*id="results"[\s\S]*?<\/section>/)?.[0];
     assert.match(resultSection, /TechBuddy/, lang + ' education partnership retained');
     assert.match(resultSection, /NIS2 Supplier Evidence Sprint/);
-    assert.deepEqual(hrefs(resultSection), ['/evidence-sprint/#call','#schools']);
+    assert.deepEqual(hrefs(resultSection), [sprintPath+'#call','#schools']);
     if (lang === 'en') assert.match(resultSection, />Request a 10-minute call<\/a>/);
     const businessIntro = home.match(/<div class="biz-question">([\s\S]*?)<\/div>/)[1];
-    assert.deepEqual(hrefs(businessIntro), ['/evidence-sprint/'], lang + ' sprint in the business introduction');
+    assert.deepEqual(hrefs(businessIntro), [sprintPath], lang + ' sprint in the business introduction');
     assert.match(businessIntro, /NIS2 Supplier Evidence Sprint/);
     const casePage = await publicPage(caseRoutes[lang]);
     const costs = main(casePage).match(/<h2 id="onboarding-costs"[^>]*>([\s\S]*?)<\/section>/)[1];
@@ -531,8 +570,8 @@ test('public pages use localized trust links and publish discoverable guides and
     assert.match(plannerPage, new RegExp('<html[^>]*lang="' + plannerLang + '"'), lang + ' planner destination language');
     if (lang === 'he') {
       const englishNotice = /(?:^|>)[^<>]*\(באנגלית\)[^<>]*(?:<|$)/;
-      assert.match(businessIntro, englishNotice, 'sprint link identifies English content');
-      assert.match(resultSection, englishNotice, 'sprint call link identifies English content');
+      assert.doesNotMatch(businessIntro, englishNotice, 'localized sprint link');
+      assert.doesNotMatch(resultSection, englishNotice, 'localized sprint call link');
       assert.match(planner[2], englishNotice, 'Hebrew planner link identifies English content');
     }
     const hub = routeFor(lang,'read');

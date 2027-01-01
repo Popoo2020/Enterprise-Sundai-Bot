@@ -82,6 +82,11 @@ async function probe() {
         }
       };
       checkWidth();
+      const sprintPath = base + 'evidence-sprint/';
+      const sprintTarget = `[href="${sprintPath}"][hreflang="${lang}"]`;
+      for (const selector of ['.fr-desk-nav .fr-drop-list a.fr-entry', '.fr-mobile-links a.fr-entry', '.biz-question > a']) {
+        check(doc.querySelectorAll(selector + sprintTarget).length === 1, 'localized sprint link in ' + selector);
+      }
       const results = get('#results');
       check(get('#evidence').nextElementSibling === results, 'results immediately follow the examples');
       const cards = [...results.querySelectorAll('article')];
@@ -93,7 +98,7 @@ async function probe() {
       cards.forEach((card, index) => {
         const link = card.querySelector('a');
         const destination = index ? link.hash === '#schools' && get('#schools') :
-          link.pathname === '/evidence-sprint/' && link.hash === '#call' && link.hreflang === 'en';
+          link.pathname === sprintPath && link.hash === '#call' && link.hreflang === lang;
         check(destination && link.getBoundingClientRect().height >= 44, 'sprint call or local school link');
         const compact = width <= 800;
         const detail = card.querySelector('.result-detail');

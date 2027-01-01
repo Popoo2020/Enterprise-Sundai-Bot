@@ -104,13 +104,13 @@ export async function buildReferencePreview(isPublic = false) {
       }
     }
 
-    await writePage(staging, 'evidence-sprint', renderSprint(), isPublic, routes);
     await mkdir(path.join(staging, 'blog'), {recursive:true});
     await writeFile(path.join(staging, 'blog', 'index.html'), renderBlogShell());
 
     for (const locale of ['en', 'he', 'sv', 'da']) {
       const prefix = locale === 'en' ? '' : locale;
       await writePage(staging, prefix, await renderHome(locale), isPublic, routes);
+      await writePage(staging, path.join(prefix, 'evidence-sprint'), renderSprint(locale), isPublic, routes);
       await writePage(staging, ericProfilePaths[locale].slice(1,-1), renderEricProfile(locale), isPublic, routes, ericProfilePaths);
       await writePage(staging, projectPaths[locale].slice(1,-1), renderProjectCase(locale), isPublic, routes, projectPaths);
       await writePage(staging, trustPaths[locale].slice(1,-1), renderTrust(locale), isPublic, routes, trustPaths);

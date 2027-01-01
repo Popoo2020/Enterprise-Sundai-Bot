@@ -19,7 +19,7 @@ const locales = {
     schoolLong:'A pilot for my school',orgLong:'A call about my organisation',pilotSub:'90 minutes with one group.',callSub:'A free 20-minute fit call.', privacy:'Privacy',terms:'Terms',a11y:'Accessibility',toTop:'Back to top',four:'All courses', legalName:'Operated by RIIMON HOLDINGS LTD', begin:'Skip to navigation destination'
   },
   he: {
-    sprint:'NIS2 Supplier Evidence Sprint (באנגלית)', sprintSub:'תוך 14 יום תקבלו תשובות שאפשר לשלב בשאלוני אבטחה נוספים.',
+    sprint:'NIS2 Supplier Evidence Sprint', sprintSub:'תוך 14 יום תקבלו תשובות שאפשר לשלב בשאלוני אבטחה נוספים.',
     schools:'קורסים',org:'שירותים לעסקים',work:'דוגמאות מהשטח',resources:'מאמרים ושאלות נפוצות',courses:'תוכניות לבתי ספר',teams:'שירותים לארגונים',
     youth:'AI ובטיחות ברשת לנוער',pupils:'בודקים סרטון חשוד ובונים אתר שאפשר להשתמש בו.',teach:'AI לצוותי הוראה',teachers:'מכינים שיעור, מלמדים ומשפרים אותו יחד עם עמיתים.',
     agents:'פיתוח סוכני AI לארגונים', agentTask:'מחברים סוכנים לידע פנימי ומחלקים משימות בין מודלים.',
@@ -31,7 +31,7 @@ const locales = {
     schoolLong:'פיילוט לבית הספר שלנו',orgLong:'שיחת היכרות לארגון שלנו',pilotSub:'90 דקות עם קבוצה אחת.',callSub:'20 דקות, ללא תשלום.',privacy:'פרטיות',terms:'תנאי שימוש',a11y:'נגישות',toTop:'חזרה לראש העמוד',four:'לכל הקורסים',legalName:'מופעל על ידי RIIMON HOLDINGS LTD',begin:'דלגו ליעד בתפריט'
   },
   sv: {
-    sprint:'NIS2 Supplier Evidence Sprint (på engelska)', sprintSub:'På 14 dagar får ni svar som ni kan återanvända i kundernas säkerhetsformulär.',
+    sprint:'NIS2 Supplier Evidence Sprint', sprintSub:'På 14 dagar får ni svar som ni kan återanvända i kundernas säkerhetsformulär.',
     schools:'Kurser',org:'Företagstjänster',work:'Våra projekt',resources:'Artiklar och frågor',courses:'Skolprogram',teams:'Tjänster för organisationer',
     youth:'AI och nätsäkerhet för unga',pupils:'Granska ett misstänkt klipp och bygg en fungerande webbplats.',teach:'AI för lärare',teachers:'Planera, genomför och förbättra en lektion tillsammans.',
     agents:'Skräddarsydda AI-agenter', agentTask:'Använd interna källor och fördela uppgifter mellan modeller.',
@@ -43,7 +43,7 @@ const locales = {
     schoolLong:'En pilot för min skola',orgLong:'Ett samtal för min organisation',pilotSub:'90 minuter med en grupp.',callSub:'Ett kostnadsfritt samtal på 20 minuter.',privacy:'Integritet',terms:'Villkor',a11y:'Tillgänglighet',toTop:'Till sidans början',four:'Alla kurser',legalName:'Drivs av RIIMON HOLDINGS LTD',begin:'Hoppa till menyval'
   },
   da: {
-    sprint:'NIS2 Supplier Evidence Sprint (på engelsk)', sprintSub:'På 14 dage får I svar, som I kan genbruge i sikkerhedsspørgeskemaer.',
+    sprint:'NIS2 Supplier Evidence Sprint', sprintSub:'På 14 dage får I svar, som I kan genbruge i sikkerhedsspørgeskemaer.',
     schools:'Kurser',org:'Erhverv',work:'Vores projekter',resources:'Artikler og spørgsmål',courses:'Skoleforløb',teams:'Ydelser til organisationer',
     youth:'AI og sikkerhed på nettet for unge',pupils:'Undersøg et mistænkeligt klip, og byg en fungerende hjemmeside.',teach:'AI for lærere',teachers:'Forbered, gennemfør og forbedr en lektion sammen.',
     agents:'Skræddersyede AI-agenter', agentTask:'Brug interne kilder, og fordel opgaver mellem modeller.',
@@ -78,7 +78,7 @@ function menuData(locale,{innerPage=false,course='',service='',booking=false,art
     sv:['Partnerprogram','Förmedla kunder eller sälj i eget namn.']
   };
   orgRows.splice(3,0,[grcCopy[lang].nav,grcCopy[lang].sub,serviceUrl(grcSlug)]);
-  orgRows.splice(4,0,[w.sprint,w.sprintSub,'/evidence-sprint/']);
+  orgRows.splice(4,0,[w.sprint,w.sprintSub,base+'evidence-sprint/',lang]);
   orgRows.push([...programme[lang],base+'partners/']);
   const articles=knowledge[lang];
   const resourceRows=[[articles.articles,guideIndex[lang].navSummary,base+'read/'],[articles.faq,articles.faqIntro,local('faq')],[w.guides,w.guidesSub,base+'free-guides/'],[w.trust,w.trustSub,trustPaths[lang]],[w.about,w.aboutSub,live('about')]];
@@ -96,7 +96,7 @@ function menuData(locale,{innerPage=false,course='',service='',booking=false,art
 }
 const chevron='<i class="fr-caret" aria-hidden="true"></i>';
 function point(index){return '<i class="fr-point fr-pt-'+index+'" aria-hidden="true"><i></i></i>';}
-function rows(items){return items.map(([name,desc,url],i)=>'<a class="fr-entry" href="'+url+'">'+point(i)+'<span><strong>'+name+'</strong><small>'+desc+'</small></span></a>').join('');}
+function rows(items){return items.map(([name,desc,url,language],i)=>'<a class="fr-entry" href="'+url+'"'+(language?' hreflang="'+language+'"':'')+'>'+point(i)+'<span><strong>'+name+'</strong><small>'+desc+'</small></span></a>').join('');}
 function displayDemo(kind){
   if(kind==='school')return '<div class="fr-picture fr-pic-receipt" aria-hidden="true"><div class="fr-paper"><b>Teen Tech AI</b><i></i><i></i><div><s>€26.00</s><strong>€24.00</strong></div></div></div>';
   return '<div class="fr-picture fr-pic-chip" aria-hidden="true"><b>SundAI</b></div>';
