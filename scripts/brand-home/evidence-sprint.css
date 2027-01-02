@@ -173,6 +173,10 @@ html:has(body.sprint){scroll-padding-top:0;-webkit-text-size-adjust:100%;text-si
   .sprint header .wrap{min-height:60px;height:auto;gap:6px}
   .sprint header img{width:112px}
   .sprint .fr-header{border-bottom:1px solid #303137}
+  /* Reserve the same space before and after the Danish language toggle loads.
+     Keep the empty gap outside the menu's click target. */
+  .sprint:lang(da) .sprint-lang{display:flex;flex:1;justify-content:flex-end;pointer-events:none}
+  .sprint:lang(da) .sprint-lang>*{pointer-events:auto}
   .sprint .sprint-lang #sprint-locales{gap:0}
   .sprint .sprint-lang a[hreflang]{font-size:.875rem}
   .sprint .fr-landing,.sprint .split{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:32px}
