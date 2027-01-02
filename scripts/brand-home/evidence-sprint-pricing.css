@@ -1,0 +1,189 @@
+/* Evidence Sprint · compare one-off work first, then optional monthly support. */
+.sprint #pricing,.sprint #after-setup{
+  --price-rule:#ffffff20;
+  --price-mint:#7ee1c2;
+  --price-blue:#a9beff;
+  --price-text:#151927;
+  --price-paper:#f5f7fb;
+  scroll-margin-block-start:0;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.sprint #pricing{
+  padding-block:clamp(46px,5.5vw,84px);
+  border-top:1px solid #ffffff20;
+  color:white;
+  background:radial-gradient(ellipse at 80% 35%,#2563ec13,transparent 60%),var(--ink);
+}
+.sprint #after-setup{
+  --price-rule:#dbe1ec;
+  padding:clamp(32px,4vw,62px) clamp(26px,3.5vw,56px);
+  margin-bottom:clamp(42px,5vw,80px);
+  background:var(--price-paper);
+  color:var(--price-text);
+  border-radius:20px;
+}
+.sprint .price-grid{
+  display:grid;
+  grid-template-areas:"heading chart" "payment chart";
+  grid-template-columns:36% 58%;
+  grid-template-rows:auto 1fr;
+  justify-content:space-between;
+  align-items:start;
+  max-width:1200px;
+  margin-inline:auto;
+  font-size:1rem;
+}
+.sprint .price-grid>*{min-width:0}
+.sprint .price-heading{grid-area:heading}
+.sprint #pricing .prices{grid-area:chart;align-self:center;padding:0}
+.sprint .price-options{grid-area:chart}
+.sprint .payment{grid-area:payment}
+.sprint .price-kicker,.sprint .pilot-date{display:flex;align-items:center;gap:9px;font-size:.96rem;font-weight:540;color:var(--price-blue)}
+.sprint .price-kicker::before{content:"";width:24px;height:2px;background:#7098ff}
+.sprint .price-grid :is(h2,h3){max-width:none;font-weight:600;letter-spacing:-.034em;line-height:1.12;text-wrap:balance;margin:0}
+.sprint .price-grid :is(h2,h3):lang(he){letter-spacing:-.025em}
+.sprint #pricing-title{font-size:clamp(2.4rem,4.1vw,3.4rem);margin-top:12px;color:white}
+.sprint #monthly-title{font-size:clamp(1.65rem,2.9vw,2.3rem);color:var(--price-text)}
+.sprint .price-grid p{margin:0;text-wrap:pretty;line-height:1.46}
+.sprint #pricing .credit{color:#d6dcea;margin:20px 0 24px;font-size:1.09rem}
+.sprint .credit bdi{font-weight:600;color:white}
+.sprint .price-grid bdi[dir=ltr]{white-space:nowrap}
+.sprint .sprint-pilot{
+  padding:19px 21px 20px;
+  border-radius:14px;
+  background:linear-gradient(115deg,#3fc99c0f,#3fc99c08);
+  border:1px solid #7ee1c242;
+}
+.sprint .pilot-date{color:var(--price-mint);font-size:.93rem}
+.sprint .sprint-pilot h3{font-size:clamp(1.32rem,2.25vw,1.63rem);margin:11px 0 8px;line-height:1.21;color:white}
+.sprint .sprint-pilot h3 bdi{color:var(--price-mint)}
+.sprint #pricing .sprint-pilot p{font-size:1rem;color:#d2d9df}
+.sprint #pricing .fr-action{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:54px;margin:21px 0 0;padding:13px;gap:12px;
+  background:var(--brand-blue);border:none;border-radius:10px;
+  color:white;text-align:center;font-size:1.06rem;line-height:1.25;font-weight:570;
+}
+.sprint #pricing .fr-action:hover{background:var(--brand-hover);transform:none}
+.sprint #pricing .fr-action svg{flex:none}
+.sprint:dir(rtl) #pricing .fr-action svg{transform:scaleX(-1)}
+
+/* Keep both plan columns in view, including on small phones. */
+.sprint .sprint-matrix{
+  overflow:hidden;
+  border-radius:18px;
+  border:1px solid #ffffff27;
+  background:#12151cf2;
+  box-shadow:0 14px 40px #0001;
+}
+.sprint .sprint-matrix table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;line-height:1.32;font-size:1rem}
+.sprint .sprint-matrix .features{width:48%}
+.sprint .sprint-matrix :is(th,td){padding:12px 8px;vertical-align:middle;text-align:center;overflow-wrap:anywhere;text-wrap:pretty;font-weight:450}
+.sprint .sprint-matrix tr>*+*{border-inline-start:1px solid var(--price-rule)}
+.sprint .sprint-matrix tr>:first-child{text-align:start;padding-inline:20px 10px}
+.sprint .sprint-matrix thead th{background:#ffffff04;padding-block:18px}
+.sprint .sprint-matrix thead th:first-child{font-weight:500;color:#d4dbea;vertical-align:middle}
+.sprint .sprint-matrix thead svg{display:block;color:var(--price-blue);margin-bottom:9px}
+.sprint .sprint-matrix thead th:last-child{background:linear-gradient(0deg,#2563ec22,#2563ec39);box-shadow:0 3px #7098ff inset}
+.sprint .sprint-matrix .name{font-size:1rem;font-weight:530}
+.sprint .sprint-matrix .name bdi{white-space:normal}
+.sprint .sprint-matrix thead strong{display:block;font-size:clamp(1.5rem,2.4vw,1.95rem);font-weight:620;letter-spacing:-.035em;line-height:1.14;margin:6px 0 4px}
+.sprint .sprint-matrix thead small{color:#c5cbd9;font-size:.88rem;font-weight:430;line-height:1.3}
+.sprint .sprint-matrix tbody :is(th,td){border-top:1px solid var(--price-rule)}
+.sprint .sprint-matrix tbody th{color:#eef1f8;font-weight:425}
+.sprint .sprint-matrix tbody td{font-size:.936rem;font-weight:460}
+.sprint .sprint-matrix tbody tr>:last-child{background:#2563ec10}
+.sprint .sprint-matrix :is(.yes,.no){margin:auto;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.sprint .sprint-matrix .yes{color:var(--price-mint);background:#3fc99c1c}
+.sprint .sprint-matrix .no{color:#8792a7}
+.sprint .sprint-matrix .sr{position:absolute;clip-path:inset(50%);overflow:hidden;height:1px;width:1px;white-space:nowrap}
+.sprint #after-setup .sprint-matrix{margin:18px 0;background:white;border:1px solid var(--price-rule);box-shadow:none}
+.sprint #after-setup :is(thead th,tbody th){color:var(--price-text)}
+.sprint #after-setup thead th:last-child{background:#e9efff;box-shadow:0 3px #2563ec inset}
+.sprint #after-setup thead small{color:#445574}
+.sprint #after-setup thead svg{color:#214eae}
+.sprint #after-setup .yes{color:#0c715e;background:#e1f5ef}
+.sprint #after-setup .no{color:#667185}
+.sprint #after-setup p{color:#4c566a;font-size:1rem;line-height:1.46;margin:0;font-weight:400}
+.sprint #after-setup .price-heading p{margin-top:12px;font-size:1.06rem}
+.sprint #after-setup p+p{margin-top:12px}
+.sprint #after-setup p bdi[lang=en]{font-weight:570;color:var(--price-text)}
+.sprint #after-setup .support-plans a{display:flex;width:fit-content;align-items:center;color:#204fc3;font-weight:550;min-height:44px;text-underline-offset:3px;text-decoration:underline}
+.sprint #after-setup :focus-visible{outline:3px solid #2563ec;outline-offset:3px}
+.sprint #after-setup details{border:0;border-top:1px solid var(--price-rule);padding:0;margin:0}
+.sprint #after-setup details:last-child{border-bottom:1px solid var(--price-rule)}
+.sprint #after-setup .price-options summary{font-size:1.075rem;line-height:1.35;font-weight:550;padding-block:16px;min-height:62px;color:var(--price-text);gap:12px;list-style:none}
+.sprint #after-setup summary::after{margin-inline:auto 6px;flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin-block:0 4px}
+.sprint #after-setup .price-options :is(summary:hover,details[open]>summary){color:#214eae}
+.sprint #after-setup details[open]>summary::after{transform:rotate(225deg);margin-block:5px 0}
+.sprint #after-setup details[open]>:last-child{padding-bottom:21px}
+.sprint #after-setup .timeline{padding:0}
+@media (max-width:960px){
+  .sprint .price-grid{display:block;max-width:590px}
+  .sprint #pricing{padding-block:30px 32px}
+  .sprint .price-kicker{font-size:.93rem}
+  .sprint #pricing-title{font-size:clamp(1.75rem,6.7vw,2.2rem);margin:7px 0 21px}
+  .sprint #pricing .credit{margin:16px 0 19px;font-size:1rem}
+  .sprint .sprint-pilot{padding:16px}
+  .sprint .sprint-pilot h3{font-size:1.33rem;margin:9px 0 6px}
+  .sprint #pricing .sprint-pilot p{font-size:.975rem}
+  .sprint #after-setup{padding-block:33px 36px}
+  .sprint .price-options{margin-top:22px}
+  .sprint #after-setup .price-heading p{margin-top:9px;font-size:1rem}
+  .sprint #monthly-title{font-size:1.55rem}
+}
+@media (max-width:760px){
+  .sprint #pricing,.sprint #after-setup{padding-inline:max(clamp(14px,4.8vw,27px),(100% - 510px)/2)}
+  .sprint #after-setup{border-radius:22px 22px 0 0;margin-bottom:0;padding-bottom:30px}
+  .sprint #after-setup .timeline details{border-bottom:none}
+  .sprint.compact .deliver{padding-bottom:30px}
+}
+@media(max-width:550px){
+  .sprint .sprint-matrix .features{width:43%}
+  .sprint .sprint-matrix{border-radius:15px}
+  .sprint .sprint-matrix table{font-size:.923rem;line-height:1.29}
+  .sprint .sprint-matrix tr>:first-child{padding-inline:12px 7px}
+  .sprint .sprint-matrix :is(th,td){padding:9px 5px}
+  .sprint .sprint-matrix thead th{padding:14px 3px 12px}
+  .sprint .sprint-matrix .name{font-size:.89rem;font-weight:520}
+  .sprint .sprint-matrix .name:lang(he){font-size:.855rem}
+  .sprint .sprint-matrix thead th+th{vertical-align:bottom}
+  .sprint .sprint-matrix thead strong{font-size:min(6.75vw,clamp(1.15rem,5.5vw,1.48rem));margin:6px 0 3px}
+  .sprint .sprint-matrix thead small{font-size:.8125rem}
+  .sprint .sprint-matrix thead svg{margin-bottom:7px;width:20px}
+  .sprint .sprint-matrix tbody td{font-size:.865rem}
+  .sprint .sprint-matrix :is(.yes,.no){width:22px;height:22px}
+  .sprint .sprint-matrix .yes svg{width:17px}
+  .sprint #pricing .fr-action{margin-top:17px}
+  .sprint #after-setup .price-options summary{font-size:1.02rem}
+}
+@media(max-width:369px){
+  .sprint #pricing,.sprint #after-setup{padding-inline:12px}
+  .sprint .sprint-matrix table{font-size:.884rem}
+  .sprint .sprint-matrix .features{width:44%}
+  .sprint .sprint-matrix :is(.name,.name:lang(he),tbody td){font-size:.822rem}
+  .sprint .sprint-matrix tr>:first-child{padding-inline:9px 6px}
+  .sprint .sprint-matrix :is(th,td){padding:9px 3px}
+  .sprint .sprint-pilot{padding:14px}
+  .sprint #pricing .fr-action{font-size:.99rem;gap:8px}
+  .sprint:is(:lang(da),:lang(sv)) #pricing .fr-action svg{display:none}
+}
+@media(hover:hover){
+  .sprint .sprint-matrix tbody tr:hover{background:#7495ef10}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes sprint-tick{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
+  @keyframes sprint-unfold{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .sprint .sprint-matrix.seen .yes path{stroke-dasharray:21;animation:sprint-tick .28s ease-out backwards}
+  .sprint .sprint-matrix tr:nth-child(2) .yes path{animation-delay:35ms}
+  .sprint .sprint-matrix tr:nth-child(3) .yes path{animation-delay:70ms}
+  .sprint .sprint-matrix tr:nth-child(4) .yes path{animation-delay:105ms}
+  .sprint .sprint-matrix tr:nth-child(5) .yes path{animation-delay:140ms}
+  .sprint .sprint-matrix tr:nth-child(n+6) .yes path{animation-delay:175ms}
+  .sprint #after-setup details[open]>:last-child{animation:sprint-unfold .2s ease-out}
+  .sprint #after-setup summary::after,.sprint #pricing .fr-action svg{transition:transform .18s ease-out}
+  .sprint .sprint-matrix tbody tr{transition:background-color .16s}
+  .sprint #pricing .fr-action:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+  .sprint:dir(rtl) #pricing .fr-action:is(:hover,:focus-visible) svg{transform:translateX(-4px) scaleX(-1)}
+}

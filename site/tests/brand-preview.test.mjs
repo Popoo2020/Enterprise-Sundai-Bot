@@ -475,35 +475,81 @@ test('the evidence sprint keeps language choices, pricing, proof and call reques
     assert.equal(single('html').properties.dir, lang === 'he' ? 'rtl' : 'ltr', route);
     const links = elements(single('.sprint-lang')).filter(el => el.tagName === 'a');
     assert.deepEqual(links.map(link => link.properties.href).sort(), sprintPaths, route + ' language choices');
-    const prices = elements(single('.prices')).filter(el => el.tagName === 'details');
-    assert.equal(prices.length, 3, route + ' review, pilot and standard setup');
     const amounts = node => content(node).replace(/[.,\s€]/g,'');
-    assert.ok(amounts(single('.offer')).includes('149'), route + ' initial review first');
-    assert.equal(single('.pricing').properties.id, 'pricing', route + ' setup link target');
-    for (const [i, n] of [149,2450,3900].entries()) {
-      const summary = prices[i].children.find(el => el.tagName === 'summary');
-      assert.ok(amounts(summary).includes(String(n)), route + ' fee ' + n);
+    const tags = (node, tag) => elements(node).filter(el => el.tagName === tag);
+    function comparePlans(section, fees, expectedRows) {
+      const tables = tags(section, 'table');
+      assert.equal(tables.length, 1, route + ' one comparison per section');
+      const table = tables[0];
+      assert.ok(!elements(table).some(el => el.properties.hidden || el.tagName === 'details'),
+        route + ' all comparison cells available together');
+      const [head, ...rows] = tags(table, 'tr');
+      const headers = tags(head, 'th');
+      assert.equal(headers.length, 3, route + ' feature label and two plans');
+      assert.ok(headers.every(el => el.properties.scope === 'col' && content(el).trim()), route + ' named columns');
+      const plans = headers.slice(1);
+      for (const [i, plan] of plans.entries()) {
+        assert.ok(tags(plan, 'span').some(el => content(el).trim()), route + ' plan name');
+        assert.deepEqual(tags(plan, 'strong').map(amounts), [String(fees[i])], route + ' fee ' + fees[i]);
+      }
+      assert.equal(rows.length, expectedRows.length, route + ' feature count');
+      for (const [index, row] of rows.entries()) {
+        const labels = tags(row, 'th');
+        assert.equal(labels.length, 1, route + ' one feature per row');
+        assert.ok(labels[0].properties.scope === 'row' && content(labels[0]).trim(), route + ' named feature');
+        const cells = tags(row, 'td');
+        assert.equal(cells.length, 2, route + ' both plans compared');
+        for (const [i, cell] of cells.entries()) {
+          const expected = expectedRows[index][i];
+          const label = route + ' ' + content(labels[0]) + ' / ' + content(plans[i]);
+          assert.ok(content(cell).trim(), label + ' readable value');
+          if (typeof expected === 'number') {
+            assert.deepEqual(content(cell).match(/\d+/g), [String(expected)], label);
+          } else if (expected !== null) {
+            assert.ok(elements(cell).some(el => el.properties.className?.includes(expected)), label);
+          }
+        }
+      }
+      return plans;
     }
-    const support = elements(single('.support-plans'));
-    assert.equal(support.filter(el=>el.tagName === 'article').length, 2, route + ' two monthly choices');
-    assert.ok(!support.some(el=>el.properties.hidden || el.tagName === 'details'), route + ' compare without interaction');
+    assert.ok(amounts(single('.offer')).includes('149'), route + ' initial review first');
+    const pricing = single('.pricing');
+    const prices = single('.prices');
+    const pilot = single('.sprint-pilot');
+    assert.equal(pricing.properties.id, 'pricing', route + ' setup link target');
+    const demo = single('.demo');
+    const sections = elements(single('main')).filter(el => el.tagName === 'section');
+    assert.equal(sections[sections.indexOf(demo) + 1], pricing, route + ' compare prices after the example');
+    assert.ok(elements(pricing).includes(prices) && elements(pricing).includes(pilot), route + ' pricing and pilot together');
+    const [, sprint] = comparePlans(prices, [149,3900], [
+      [20,null], ['yes','yes'], ['yes','yes'], ['no','yes'], ['no','yes'],
+      ['no','yes'], ['no','yes'], ['no','yes']
+    ]);
+    assert.match(content(sprint), /14/, route + ' sprint duration');
+    assert.ok(tags(pilot, 'h3').some(el => amounts(el).includes('2450') && /\p{L}/u.test(content(el))),
+      route + ' named pilot price');
+    assert.match(content(pilot), /2027/, route + ' pilot year');
+    assert.match(content(pilot), /50\s*%/, route + ' pilot deposit');
+    assert.ok(amounts(pilot).includes('1225'), route + ' deposit amount');
+    const disclosure = single('.support');
+    const support = single('.support-plans');
+    assert.equal(disclosure.tagName, 'details', route + ' optional monthly comparison');
+    assert.ok(tags(disclosure, 'summary').some(el => content(el).trim()), route + ' named disclosure');
+    assert.ok(elements(disclosure).includes(support), route + ' plans inside disclosure');
+    assert.ok(!elements(support).some(el => el.properties.hidden || el.tagName === 'details'), route + ' no nested plan controls');
+    const monthly = comparePlans(support, [149,295], [
+      [5,5], ['no',2], ['no',50], ['no','yes'], ['no','yes'], ['no',30]
+    ]);
+    const quotes = tags(support, 'a').filter(el => el.properties.dataPlan);
+    assert.equal(quotes.length, 2, route + ' two monthly quote links');
     assert.match(content(single('.corrections')), /30/, route + ' correction period');
-    for (const [code,name,fee,limits] of [['keep','Keep Current',149,[5]],['monthly','Buyer Ready',295,[50,2,5,30]]]) {
-      const plan = support.find(el=>el.properties.dataPlan === code);
-      assert.ok(plan && content(plan).includes(name), route + ' ' + name);
-      assert.ok(amounts(elements(plan).find(el=>el.tagName === 'h3')).includes(String(fee)),route + ' fee ' + code);
-      const features = elements(plan).filter(el=>['p','li'].includes(el.tagName)).map(content).join(' ');
-      for (const n of limits) assert.ok(features.match(/\d+/g).includes(String(n)),route + ' ' + code + ' limit ' + n);
-      assert.equal(elements(plan).find(el=>el.tagName === 'a').properties.href,
+    for (const [i, [code, name]] of [['keep','Keep Current'],['monthly','Buyer Ready']].entries()) {
+      assert.ok(content(monthly[i]).includes(name), route + ' ' + name);
+      assert.equal(quotes.find(el => el.properties.dataPlan === code)?.properties.href,
         routeFor(lang,'governance-quote')+'?plan='+code+'#request', route + ' quote ' + code);
     }
-    assert.match(content(prices[1]),/50\s*%/,route + ' pilot deposit');
-    assert.ok(amounts(prices[1]).includes('1225'),route + ' deposit amount');
     assert.ok(amounts(single('.separate-review')).includes('1950'),route + ' distinct assessment');
     if (lang === 'en') assert.equal(content(single('h1')), 'Is a customer security questionnaire holding up your next deal?');
-    for (const price of prices) {
-      assert.ok(price.children.some(el => el.tagName === 'summary' && content(el).trim()), route + ' named price');
-    }
     assert.match(content(single('blockquote')), /mapped out our exact risk profile/, route + ' approved EASQ excerpt');
     const forms = elements(single('.sprint')).filter(el => el.tagName === 'form');
     assert.equal(forms.length, 1, route + ' one call form');

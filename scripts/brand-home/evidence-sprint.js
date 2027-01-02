@@ -58,7 +58,6 @@
     return {fold, nodes};
   });
   const more = document.querySelector('.further');
-  const extras = document.querySelector('.extras');
   const original = [];
   const move = (node, parent, before = null) => {
     const marker = document.createComment('wide');
@@ -89,9 +88,6 @@
       }
       move(document.querySelector('.demo-intro p:last-of-type'), document.querySelector('.overview'));
       const call = document.getElementById('call');
-      const after = document.getElementById('after-setup');
-      move(after, more.parentElement, more);
-      move(extras, after);
       move(film, call.parentElement, call);
       move(film.querySelector('.film-player'), screening);
       move(film.querySelector('.film-body > p'), screening);
@@ -101,7 +97,7 @@
       for (const [panel, open] of expanded) panel.open = open;
       for (const {fold} of sources) fold.hidden = true;
     }
-    screening.hidden = more.hidden = extras.hidden = !mobile;
+    screening.hidden = more.hidden = !mobile;
     document.body.classList.toggle('compact', mobile);
   }
   updateLayout();
@@ -110,12 +106,25 @@
     if (narrow.matches && !screening.open) film.querySelector('video').pause();
   });
   const keepSection = () => {
-    const section = ['#call', '#video'].includes(location.hash) ? location.hash : '';
+    const section = ['#call', '#video', '#pricing', '#after-setup'].includes(location.hash) ? location.hash : '';
     if (section === '#video' && narrow.matches) screening.open = true;
     document.querySelectorAll('.sprint-lang a').forEach(link => { link.hash = section; });
   };
   window.addEventListener('hashchange', keepSection);
   keepSection();
+
+  // Draw the check marks once when the visitor reaches each comparison.
+  // The table and all marks are visible without animation or JavaScript.
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        seen.unobserve(entry.target);
+        entry.target.classList.add('seen');
+      }
+    }, {rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.sprint-matrix').forEach(el => seen.observe(el));
+  }
 
   const player = document.querySelector('.film-player');
   if (player) {

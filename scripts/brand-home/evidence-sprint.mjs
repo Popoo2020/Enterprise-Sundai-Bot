@@ -4,7 +4,8 @@ import {testimonials} from '../testimonials.mjs';
 import {reportUrl} from './access-report.mjs';
 import {contactEmail} from './call.mjs';
 import {sprintCopy} from './evidence-sprint-copy.mjs';
-import {grcCopy, grcPlans} from './grc-copy.mjs';
+import {grcPlans} from './grc-copy.mjs';
+import {renderPricing} from './evidence-sprint-pricing.mjs';
 
 import {mobileCopy} from './evidence-sprint-mobile.mjs';
 import {filmCopy} from './sprint-film.mjs';
@@ -12,7 +13,7 @@ import {filmCopy} from './sprint-film.mjs';
 const languageNames = {en:'English', sv:'Svenska', da:'Dansk', he:'עברית'};
 const privacy = {en:'/privacy.html', sv:'/sv/integritet.html', da:'/da/privatliv.html', he:'/privacy.html'};
 const base = lang => lang === 'en' ? '/' : '/' + lang + '/';
-const prices = [grcPlans[0][1],2450,3900];
+const reviewPrice = grcPlans[0][1];
 const ranges = ['1–2','3–7','8–11','12–14'];
 const crew = ['bot','mark','dan','sunny'];
 const icons = [
@@ -43,7 +44,6 @@ export function renderSprint(lang='en') {
   const credentials = standards(c.credentials)
     .replace(/(?:ו־)?Lead (?:Auditor|Implementer)/g, '<bdi>$&</bdi>')
     .replace(/(ול־|ל־)(<bdi dir="ltr">ISO\/IEC \d+<\/bdi>)/g, '<bdi dir="rtl">$1$2</bdi>');
-  const support = grcCopy[lang];
   const film = filmCopy[lang];
   const movie = '/assets/sprint-video/evidence-' + lang;
   const client = testimonials.find(item => item.id === 'easq');
@@ -66,6 +66,7 @@ ${lang === 'he' ? '<link rel="preload" href="/assets/brand-home/rubik-hebrew.wof
 <link rel="stylesheet" href="/assets/brand-home/frame.css">
 <link rel="stylesheet" href="/assets/brand-home/evidence-sprint.css" media="not all and (max-width: 760px)">
 <link rel="stylesheet" href="/assets/brand-home/evidence-sprint-mobile.css" media="(max-width: 760px)">
+<link rel="stylesheet" href="/assets/brand-home/evidence-sprint-pricing.css">
 <script defer src="/assets/brand-home/evidence-sprint.js"></script>
 <script defer src="/assets/upgrade-forms.js"></script>
 </head><body class="sprint">
@@ -83,7 +84,7 @@ ${lang === 'he' ? '<link rel="preload" href="/assets/brand-home/rubik-hebrew.wof
 <h1 class="fr-title">${title}</h1>
 <p class="lead"><span class="wide">${esc(c.lead)}</span><span class="phone">${esc(mobile.intro)}</span></p>
 <p class="founder-proof"><strong>${esc(c.founder)}</strong> ${credentials}</p>
-<div class="offer"><div><strong>${price(prices[0])}</strong> <span class="wide">${esc(c.each)}</span><span class="pilot wide">${esc(c.pilot)}</span><span class="phone">${esc(mobile.review)}</span></div>
+<div class="offer"><div><strong>${price(reviewPrice)}</strong> <span class="wide">${esc(c.each)}</span><span class="pilot wide">${esc(c.pilot)}</span><span class="phone">${esc(mobile.review)}</span></div>
 <div class="phone scope">${esc(mobile.scope)}<br>${esc(mobile.separate)}</div>${troll('bot')}</div>
 ${cta('hero')}
 <div class="phone sub">${esc(mobile.bring)}</div>
@@ -126,33 +127,15 @@ ${switches('answer',c.sampleTitle,[esc(c.before),esc(c.after)])}
 ${fold(mobile.source, '#answer-0 dl>div:first-child')}</div>
 <div id="answer-1"><h4>${esc(c.after)}</h4><dl>${c.sample.slice(1).map(item).join('')}</dl>
 ${fold(mobile.evidence, '#answer-1 dl>div:first-child, #answer-1 dl>div:last-child')}</div></div></div></section>
+${renderPricing(lang,price,reviewPrice,c.cta,base(lang),fold)}
 <section class="split deliver">
-<div class="phone overview"><h2>${esc(mobile.deliver)}</h2></div><div class="wide"><p class="fr-principle">${esc(c.deliverTag)}</p><h2>${esc(c.deliverTitle)}</h2></div>
+<div class="phone overview"><h2>${esc(c.deliverTag)}</h2></div><div class="wide"><p class="fr-principle">${esc(c.deliverTag)}</p><h2>${esc(c.deliverTitle)}</h2></div>
 <div>${c.deliver.map(([name,text],i)=>`<details${i===0?' open':''}><summary><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="${icons[i]}"/></svg>${esc(name)}</summary><p>${esc(text)}</p></details>`).join('')}</div></section>
-<div class="phone timeline">${fold(c.planTag,'.plan')}</div>
 <section class="plan" data-switch="0">
 <div class="plan-head"><div><p class="fr-principle">${esc(c.planTag)}</p><h2>${esc(c.planTitle)}</h2></div>
 <p>${esc(c.planIntro)}</p></div>
 ${switches('step', c.planTag, c.plan.map((_,i)=>days(i)))}
 <div aria-live="polite" class="switch-body">${c.plan.map(([name,text],i)=>`<div id="step-${i}" class="phase"><div><h4>${days(i)}</h4><h3>${esc(name)}</h3><p>${esc(text)}</p></div>${troll(crew[i], true)}</div>`).join('')}</div>
-</section>
-<section class="split pricing" id="pricing"><div><p class="fr-principle" lang="en" dir="ltr">${esc(c.pricingTag)}</p><h2>${esc(c.pricingTitle)}</h2>
-<p>${esc(c.pricingIntro)}</p>
-<p class="separate-review"><strong>${esc(c.separate)} · ${price(1950)}</strong> ${esc(c.other)}</p></div>
-<div class="prices">${c.prices.map(([name,text],i)=>`<details${i===1?' open':''}><summary><span>${esc(name)}</span><b>${price(prices[i])}</b></summary><p>${esc(text)}</p></details>`).join('')}</div>
-${cta('pricing')}<p class="phone once">${esc(mobile.included)}</p></section>
-<section class="split after-setup" id="after-setup" aria-labelledby="after-title">
-<div><h2 id="after-title">${esc(support.followTitle)}</h2><p>${esc(support.follow)}</p></div>
-<div class="support-plans">${grcPlans.map(([code,fee],i) => {
-  if (code !== 'keep' && code !== 'monthly') return '';
-  return `<article data-plan="${code}">
-    <h3><bdi lang="en">${esc(support.names[i])}</bdi><span>${price(fee)} <small>${esc(support.month)}</small></span></h3>
-    <p>${esc(support.limits[i])}</p>
-    <ul>${support.features[i].map(text=>`<li>${esc(text)}</li>`).join('')}</ul>
-    <a href="${base(lang)}governance-quote/?plan=${code}#request" aria-label="${esc(support.cta)} · ${esc(support.names[i])}">${esc(support.cta)}</a>
-  </article>`;
-}).join('')}</div>
-<div class="corrections"><h3>${esc(support.coverTitle)}</h3><p>${esc(support.cover)}</p><p>${esc(support.extra)}</p></div>
 </section>
 <section class="split faq" id="faq"><h2>${esc(c.faqTitle)}</h2>
 <div class="faq-list">${c.faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
@@ -162,11 +145,6 @@ ${cta('pricing')}<p class="phone once">${esc(mobile.included)}</p></section>
 <li>ISO/IEC 27001:2022 Lead Implementer</li>
 <li><a href="https://coursera.org/verify/EJRZ6JYOOE6U" hreflang="en">AI System Impact Assessment Guidance</a></li>
 </ul><small>${standards(c.coverage)}</small>${troll('bot', true)}</div></div></section>
-<section class="phone extras" hidden><h2>${esc(mobile.extras)}</h2>
-${fold(support.coverTitle,'.corrections')}
-${fold(mobile.monthly,'.after-setup>div:first-child, .support-plans')}
-${fold(mobile.assessment,'.separate-review')}
-</section>
 <section class="phone further" hidden><h2>${esc(mobile.further)}</h2>
 ${fold(mobile.simulation,'aside .source, aside .numbers')}
 ${fold(mobile.feedback+' Decision Review','aside figure')}
