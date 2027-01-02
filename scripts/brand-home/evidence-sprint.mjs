@@ -32,6 +32,9 @@ const switches = (id, label, entries) => `<div class="selector" data-selector hi
 
 export function renderSprint(lang='en') {
   const c = sprintCopy[lang];
+  const credentials = lang === 'he' || lang === 'en'
+    ? standards(c.credentials).replace(/(?:ו־)?Lead (?:Auditor|Implementer)/g, '<bdi>$&</bdi>')
+    : standards(c.credentials);
   const support = grcCopy[lang];
   const film = filmCopy[lang];
   const movie = '/assets/sprint-video/evidence-' + lang;
@@ -73,7 +76,7 @@ ${languageNames[lang]}<i aria-hidden="true" class="fr-caret"></i></button>
 <p class="fr-principle">${esc(c.who)}</p>
 <h1 class="fr-title">${esc(c.headline[0])} <span>${esc(c.headline[1])}</span></h1>
 <p class="lead">${esc(c.lead)}</p>
-<p class="founder-proof"><strong>${esc(c.founder)}</strong> ${standards(c.credentials)}${c.credentialSource ? '<sup aria-describedby="credential-source">*</sup>' : ''}</p>
+<p class="founder-proof"><strong>${esc(c.founder)}</strong> ${credentials}${c.credentialSource ? '<sup aria-describedby="credential-source">*</sup>' : ''}</p>
 <div class="offer"><div><strong>${price(prices[0])}</strong> <span>${esc(c.each)}</span><span class="pilot">${esc(c.pilot)}</span></div>${troll('bot')}</div>
 ${cta('hero')}
 </div>
