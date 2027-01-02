@@ -32,7 +32,9 @@ const switches = (id, label, entries) => `<div class="selector" data-selector hi
 
 export function renderSprint(lang='en') {
   const c = sprintCopy[lang];
-  const credentials = standards(c.credentials).replace(/(?:ו־)?Lead (?:Auditor|Implementer)/g, '<bdi>$&</bdi>');
+  const credentials = standards(c.credentials)
+    .replace(/(?:ו־)?Lead (?:Auditor|Implementer)/g, '<bdi>$&</bdi>')
+    .replace(/(ול־|ל־)(<bdi dir="ltr">ISO\/IEC \d+<\/bdi>)/g, '<bdi dir="rtl">$1$2</bdi>');
   const support = grcCopy[lang];
   const film = filmCopy[lang];
   const movie = '/assets/sprint-video/evidence-' + lang;
@@ -155,7 +157,7 @@ ${cta('pricing')}</section>
 <small>${esc(c.privacy)} <a href="${privacy[lang]}"${lang==='he'?' hreflang="en"':''}>${esc(c.notice)}</a></small></form></section>
 </div></main><footer class="fr-footer"><div class="wrap">${renderFrameworkStrip(lang)}
 <small class="completed"><strong>${esc(c.additional)}</strong>
-<bdi lang="en" dir="ltr"><abbr title="Certified Threat Intelligence Analyst (CTIA)">CTIA</abbr>, <abbr title="EC-Council Certified DevSecOps Engineer (E|CDE) v2">E|CDE</abbr>, DevSecOps, <abbr title="Certified Ethical Hacker (CEH) v13 AI">CEH AI v13</abbr>.</bdi>
+<bdi lang="en" dir="ltr"><abbr title="Certified Threat Intelligence Analyst (CTIA)">CTIA</abbr>, <abbr title="EC-Council Certified DevSecOps Engineer (E|CDE) v2">E|CDE</abbr>${lang === 'en' || lang === 'he' ? ' (DevSecOps)' : ', DevSecOps'}, <abbr title="Certified Ethical Hacker (CEH) v13 AI">CEH AI v13</abbr>.</bdi>
 </small>
 <bdi dir="ltr">SundAI · RIIMON HOLDINGS LTD</bdi></div></footer></body></html>`;
 }
