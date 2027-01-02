@@ -1,0 +1,87 @@
+// Mobile copy only. Amounts, terms, credentials and calls use the main sprint template.
+export const mobileCopy = {
+  en: {
+    intro: "Get reusable answers with supporting evidence in 14 days.",
+    review: "Prepaid first review",
+    scope: "Up to 20 questions · Full credit towards the sprint",
+    bring: "One anonymised question · No commitment",
+    example: "Sample security questionnaire",
+    draft: "A draft answer",
+    evidence: "Source and next step",
+    deliver: "Deliverables and timeline",
+    extras: "Other options",
+    further: "More information",
+    simulation: "Access simulation and sample report",
+    feedback: "Client feedback on",
+    monthly: "Optional ongoing support",
+    separate: "The full sprint is priced separately.",
+    source: "Source",
+    assessment: "Separate AI control assessment",
+    included: "Keep the answer pack with no monthly fee, or choose one plan."
+  },
+  sv: {
+    intro: "På 14 dagar får ni svar med källor som ni kan använda igen.",
+    review: "Första granskningen · förskott",
+    scope: "Upp till 20 frågor · Beloppet dras av vid start",
+    bring: "En avidentifierad fråga · Inga förpliktelser",
+    example: "Exempel ur ett säkerhetsformulär",
+    draft: "Ett svarsutkast",
+    evidence: "Källa och nästa steg",
+    deliver: "Leverans och tidsplan",
+    extras: "Fler alternativ",
+    further: "Mer information",
+    simulation: "Åtkomsttest och exempelrapport",
+    feedback: "Kundomdöme om",
+    monthly: "Valfritt löpande stöd",
+    separate: "Själva sprinten har ett separat pris.",
+    source: "Källa",
+    assessment: "Separat granskning av AI-kontroller",
+    included: "Ni behåller svarsbanken utan månadsavgift."
+  },
+  da: {
+    heading: [
+      "Forsinker kundens sikkerhedsskema",
+      "jeres næste aftale?"
+    ],
+    intro: "På 14 dage får I svar med kilder til brug i kundernes sikkerhedsskemaer.",
+    review: "Første gennemgang · forud",
+    scope: "Op til 20 spørgsmål · Beløbet modregnes ved start",
+    bring: "Ét anonymiseret spørgsmål · Uforpligtende",
+    example: "Eksempel fra et sikkerhedsskema",
+    draft: "Et udkast til svar",
+    evidence: "Kilde og næste skridt",
+    deliver: "Leverance og tidsplan",
+    extras: "Andre muligheder",
+    further: "Flere oplysninger",
+    simulation: "Adgangstest og eksempelrapport",
+    feedback: "Kundeudtalelse om",
+    monthly: "Valgfri løbende hjælp",
+    separate: "Det fulde forløb har en særskilt pris.",
+    source: "Kilde",
+    assessment: "Separat vurdering af AI-kontroller",
+    included: "I beholder svarbanken uden månedlig betaling."
+  },
+  he: {
+    heading: [
+      "שאלון אבטחה",
+      "מעכב לכם עסקה?"
+    ],
+    intro: "תוך 14 יום תקבלו מאגר תשובות עם אסמכתאות לשימוש חוזר מול לקוחות.",
+    review: "בדיקה ראשונית בתשלום מראש",
+    scope: "עד 20 שאלות · קיזוז מלא ממחיר הספרינט",
+    bring: "שאלה אחת ללא פרטים מזהים · ללא התחייבות",
+    example: "דוגמה משאלון אבטחה",
+    draft: "איך נראית תשובה?",
+    evidence: "המקור והשלב הבא",
+    deliver: "התוצרים ותוכנית העבודה",
+    extras: "אפשרויות נוספות",
+    further: "מידע נוסף",
+    simulation: "הדמיית גישה ודוח לדוגמה",
+    feedback: "עדות לקוח על",
+    monthly: "שירותי המשך לבחירה",
+    separate: "הספרינט המלא בתשלום נפרד.",
+    source: "המקור",
+    assessment: "בדיקה נפרדת של בקרות AI",
+    included: "המאגר נשאר אצלכם ללא תשלום חודשי."
+  }
+};

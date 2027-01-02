@@ -442,3 +442,7 @@ html:has(body.sprint){scroll-padding-top:0;-webkit-text-size-adjust:100%;text-si
   .sprint .fr-landing .founder-proof{font-size:clamp(.75rem,.96vw,1rem);letter-spacing:-.016em;margin-inline-end:max(-1.6vw,-27px)}
   .sprint:lang(sv) .fr-landing .founder-proof{font-size:clamp(.75rem,.92vw,1rem);margin-inline-end:max(-2.6vw,-39px)}
 }
+
+/* The compact-only labels live alongside their wide counterparts. */
+.sprint .phone{display:none}
+.sprint h1 .wide{color:inherit;display:contents}

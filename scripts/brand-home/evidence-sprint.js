@@ -37,29 +37,81 @@
   reduced.addEventListener('change', () => {
     if (reduced.matches) guides.forEach(img => { img.src = img.dataset.still; });
   });
-  // Start with real links. Collapse them only when there is a working toggle.
-  const languages = document.querySelector('.sprint-lang');
-  const toggle = languages.querySelector('.language-button');
+  // Use the same form, prices, evidence and media at every width. Native
+  // disclosures only collect existing content after scripting is available.
   const narrow = matchMedia('(max-width: 760px)');
-  const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
-  const resize = () => {
-    closeMenu();
-    toggle.hidden = !narrow.matches;
+  // Keep full words in a single text run for desktop font shaping.
+  // The inline variants still work with CSS alone when scripting is off.
+  const title = document.querySelector('.fr-title');
+  const responsiveTitle = title.cloneNode(true);
+  const wideTitle = title.cloneNode(true);
+  wideTitle.querySelector('.phone')?.remove();
+  wideTitle.querySelectorAll('.wide').forEach(span => span.replaceWith(...span.childNodes));
+  wideTitle.normalize();
+  const film = document.querySelector('#video');
+  const screening = film.querySelector('.screening');
+  const sources = Array.from(document.querySelectorAll('[data-collect]'), fold => {
+    const nodes = Array.from(document.querySelectorAll(fold.dataset.collect));
+    if (nodes[0].matches('.fr-frameworks')) {
+      fold.querySelector('summary span').textContent = nodes[0].querySelector('h2').textContent;
+    }
+    return {fold, nodes};
+  });
+  const more = document.querySelector('.further');
+  const extras = document.querySelector('.extras');
+  const original = [];
+  const move = (node, parent, before = null) => {
+    const marker = document.createComment('wide');
+    node.before(marker);
+    original.push(() => marker.replaceWith(node));
+    parent.insertBefore(node, before);
   };
-  toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  const panels = [...document.querySelectorAll('.deliver details, .faq-list details')];
+  const expanded = new Map();
+  function updateLayout() {
+    const mobile = narrow.matches;
+    const heading = (mobile ? responsiveTitle : wideTitle).cloneNode(true);
+    title.replaceChildren(...heading.childNodes);
+    if (mobile) {
+      for (const panel of panels) {
+        expanded.set(panel, panel.open);
+        panel.open = false;
+      }
+      for (const {fold, nodes} of sources) {
+        let container = fold;
+        if (nodes[0].parentElement.tagName === 'DL') {
+          container = document.createElement('dl');
+          fold.append(container);
+          original.push(() => container.remove());
+        }
+        for (const node of nodes) move(node, container);
+        fold.hidden = false;
+      }
+      move(document.querySelector('.demo-intro p:last-of-type'), document.querySelector('.overview'));
+      const call = document.getElementById('call');
+      const after = document.getElementById('after-setup');
+      move(after, more.parentElement, more);
+      move(extras, after);
+      move(film, call.parentElement, call);
+      move(film.querySelector('.film-player'), screening);
+      move(film.querySelector('.film-body > p'), screening);
+      screening.open = location.hash === '#video' || !film.querySelector('video').paused;
+    } else {
+      while (original.length) original.pop()();
+      for (const [panel, open] of expanded) panel.open = open;
+      for (const {fold} of sources) fold.hidden = true;
+    }
+    screening.hidden = more.hidden = extras.hidden = !mobile;
+    document.body.classList.toggle('compact', mobile);
+  }
+  updateLayout();
+  narrow.addEventListener('change', updateLayout);
+  screening.addEventListener('toggle', () => {
+    if (narrow.matches && !screening.open) film.querySelector('video').pause();
   });
-  document.addEventListener('pointerdown', e => { if (!languages.contains(e.target)) closeMenu(); });
-  languages.addEventListener('focusout', e => {
-    if (e.relatedTarget && !languages.contains(e.relatedTarget)) closeMenu();
-  });
-  languages.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeMenu(); toggle.focus(); }
-  });
-  narrow.addEventListener('change', resize);
-  resize();
   const keepSection = () => {
     const section = ['#call', '#video'].includes(location.hash) ? location.hash : '';
+    if (section === '#video' && narrow.matches) screening.open = true;
     document.querySelectorAll('.sprint-lang a').forEach(link => { link.hash = section; });
   };
   window.addEventListener('hashchange', keepSection);
